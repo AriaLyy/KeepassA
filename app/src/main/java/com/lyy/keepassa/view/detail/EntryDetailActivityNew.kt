@@ -9,7 +9,6 @@ package com.lyy.keepassa.view.detail
 
 import android.graphics.Color
 import android.graphics.drawable.BitmapDrawable
-import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -20,6 +19,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
+import androidx.core.graphics.ColorUtils as CoreColorUtils
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.alibaba.android.arouter.facade.annotation.Autowired
@@ -29,9 +29,6 @@ import com.arialyy.frame.router.Routerfit
 import com.arialyy.frame.util.ResUtil
 import com.blankj.utilcode.util.ColorUtils
 import com.blankj.utilcode.util.ToastUtils
-import com.bumptech.glide.Glide
-import com.bumptech.glide.request.RequestOptions
-import com.bumptech.glide.request.target.DrawableImageViewTarget
 import com.keepassdroid.database.PwEntryV4
 import com.keepassdroid.database.security.ProtectedBinary
 import com.lyy.keepassa.R
@@ -50,7 +47,6 @@ import com.lyy.keepassa.util.handleBottomEdge
 import com.lyy.keepassa.util.hasTOTP
 import com.lyy.keepassa.util.isCollectioned
 import com.lyy.keepassa.util.takePermission
-import com.lyy.keepassa.util.transformation.WhiteBgBlurTransformation
 import com.lyy.keepassa.view.detail.card.EntryFileCard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -157,20 +153,12 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
       }
       return
     }
-    Glide.with(this)
-      .load(IconUtil.getEntryIconDrawable(this, pwEntry))
-      .apply(RequestOptions.bitmapTransform(WhiteBgBlurTransformation(15, 2)))
-      .into(object : DrawableImageViewTarget(binding.ivBlur) {
-        override fun setResource(resource: Drawable?) {
-          super.setResource(resource)
-
-          if (!startAnim) {
-            Timber.d("not start anim")
-            return
-          }
-          startBgAnim()
-        }
-      })
+    lifecycleScope.launch {
+      binding.ivBlur.setColors(module.getBgColors(this@EntryDetailActivityNew))
+      if (startAnim) {
+        startBgAnim()
+      }
+    }
   }
 
   fun superFinish() {
@@ -309,11 +297,24 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
       binding.cardNote
     )
     binding.ivIcon.setBackgroundColor(color.first)
+    // 亮度判断用合成后的实际底色，否则带透明的默认图标色会被误判
+    val charBg = CoreColorUtils.compositeColors(color.first, ResUtil.getColor(R.color.background_color))
+    binding.tvChar.setTextColor(
+      if (KeepassAUtil.instance.isLightColor(charBg)) {
+        ResUtil.getColor(R.color.text_black_color)
+      } else {
+        Color.WHITE
+      }
+    )
 
     val cardBgColor = if (KpaUtil.isNightMode()) {
       color.second
     } else {
-      ColorUtils.setAlphaComponent(color.second, 0.6f)
+      // 强制白为主的玻璃色：80% 白 + 20% 图标色，保证主题黑字始终可读
+      ColorUtils.setAlphaComponent(
+        CoreColorUtils.blendARGB(Color.WHITE, color.first, 0.2f),
+        0.7f
+      )
     }
     cards.forEach {
       it.setBackgroundColor(cardBgColor)

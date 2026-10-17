@@ -24,13 +24,11 @@
         app:titleTextAppearance="@style/Toolbar.TitleText"
         />
 
-    <com.google.android.material.imageview.ShapeableImageView
+    <com.lyy.keepassa.widget.GlassBackgroundView
         android:id="@+id/ivBlur"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="centerCrop"
         app:layout_constraintTop_toTopOf="parent"
-        tools:background="@color/color_4E85DB"
         />
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout

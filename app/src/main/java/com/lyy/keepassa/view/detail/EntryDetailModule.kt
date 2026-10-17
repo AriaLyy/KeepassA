@@ -55,6 +55,10 @@ import kotlin.math.max
  * 条目详情
  */
 class EntryDetailModule : BaseModule() {
+  companion object {
+    private const val ANCHOR_COLOR_COUNT = 4
+  }
+
   private lateinit var pwEntry: PwEntry
 
   fun initEntry(pwEntry: PwEntry) {
@@ -147,6 +151,67 @@ class EntryDetailModule : BaseModule() {
       }
 
       return@with Pair(iconColor, bgColor)
+    }
+  }
+
+  /**
+   * 提取条目图标的多个主色，供动态毛玻璃背景的色斑使用
+   */
+  suspend fun getBgColors(context: Context): List<Int> = withContext(Dispatchers.IO) {
+    val bitmap = IconUtil.getBitmapFromDrawable(
+      context,
+      IconUtil.getEntryIconDrawable(context, pwEntry),
+      120.toPx()
+    )
+    val colors = if (bitmap == null || bitmap.isRecycled) {
+      mutableListOf<Int>()
+    } else {
+      Palette.from(bitmap)
+        .maximumColorCount(24)
+        .clearFilters()
+        .generate()
+        .swatches
+        .filter { it.population > 0 }
+        .sortedByDescending { it.population }
+        .map { it.rgb }
+        .distinct()
+        .map { boostForGlass(it) }
+        .distinct()
+        .toMutableList()
+    }
+    if (colors.size < ANCHOR_COLOR_COUNT) {
+      padGlassColors(colors)
+    }
+    colors.take(ANCHOR_COLOR_COUNT)
+  }
+
+  /**
+   * 色斑要盖在半透明白 scrim 下面，提饱和度 + 压亮度区间，保证流动时颜色可见
+   */
+  private fun boostForGlass(color: Int): Int {
+    val hsl = FloatArray(3)
+    ColorUtils.colorToHSL(color, hsl)
+    hsl[1] = (hsl[1] * 1.25f).coerceIn(0.25f, 0.8f)
+    hsl[2] = hsl[2].coerceIn(0.42f, 0.62f)
+    return ColorUtils.HSLToColor(hsl)
+  }
+
+  /**
+   * 提取色不足 4 个时（灰度图标 / 提取失败），以第一个颜色为基准做色相偏移补齐
+   */
+  private fun padGlassColors(colors: MutableList<Int>) {
+    val base = colors.firstOrNull() ?: 0xFF4E85DB.toInt()
+    val hsl = FloatArray(3)
+    for (delta in intArrayOf(35, -35, 180)) {
+      if (colors.size >= ANCHOR_COLOR_COUNT) {
+        break
+      }
+      ColorUtils.colorToHSL(base, hsl)
+      hsl[0] = (hsl[0] + delta + 360f) % 360f
+      val color = ColorUtils.HSLToColor(hsl)
+      if (!colors.contains(color)) {
+        colors.add(color)
+      }
     }
   }
 
