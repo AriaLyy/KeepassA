@@ -184,7 +184,7 @@ class GlassBackgroundView @JvmOverloads constructor(
 
   companion object {
     private const val FRAME_INTERVAL_MS = 33L
-    private val SCRIM_COLOR = 0x8CFFFFFF.toInt()
+    private val SCRIM_COLOR = 0x59FFFFFF.toInt()
     private val ANCHORS = arrayOf(
       0.20f to 0.22f,
       0.80f to 0.26f,

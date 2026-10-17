@@ -323,17 +323,17 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
     val cardBgColor = if (night) {
       color.second
     } else {
-      // 玻璃面板与流动底色的分离靠明度差 + 描边，色调只留一点点
+      // 真半透明：让流动底色透出约 40%，面板本身比底亮一档，两者共同构成玻璃感
       ColorUtils.setAlphaComponent(
         CoreColorUtils.blendARGB(Color.WHITE, color.first, 0.12f),
-        0.9f
+        0.62f
       )
     }
     cards.forEach {
       it.setBackgroundColor(cardBgColor)
       if (!night) {
         it.strokeWidth = 1.toPx()
-        it.setStrokeColor(ColorStateList.valueOf(0xB3FFFFFF.toInt()))
+        it.setStrokeColor(ColorStateList.valueOf(0xE6FFFFFF.toInt()))
       }
     }
   }
