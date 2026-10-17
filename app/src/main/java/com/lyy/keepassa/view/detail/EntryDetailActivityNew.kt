@@ -13,6 +13,7 @@ import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
 import androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -130,6 +131,14 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
     }
     handleBg(startAnim = savedInstanceState == null)
     setTopBar()
+    // 本页面是 windowIsTranslucent + makeSceneTransitionAnimation 启动，
+    // 默认返回走的 finish() 会被挂起的转场吞掉，必须和左上角箭头一样走 finishAfterTransition()
+    onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+      override fun handleOnBackPressed() {
+        isEnabled = false
+        finishAfterTransition()
+      }
+    })
     listenerSaveFile()
     module.saveRecord()
   }
