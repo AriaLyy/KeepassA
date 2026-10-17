@@ -56,7 +56,7 @@
                 android:hint="@string/hint_pass_null"
                 android:lineSpacingExtra="4sp"
                 android:textColor="@color/text_black_color"
-                android:textColorHint="@color/text_hint_color"
+                android:textColorHint="@color/text_black_grey_color"
                 android:textIsSelectable="true"
                 android:textSize="20sp"
                 android:textStyle="bold"
@@ -255,7 +255,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="A-Z"
-                    android:textColor="@color/text_hint_color"
+                    android:textColor="@color/text_black_grey_color"
                     android:textSize="@dimen/text_size_smallest"
                     />
               </LinearLayout>
@@ -299,7 +299,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="a-z"
-                    android:textColor="@color/text_hint_color"
+                    android:textColor="@color/text_black_grey_color"
                     android:textSize="@dimen/text_size_smallest"
                     />
               </LinearLayout>
@@ -343,7 +343,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="0-9"
-                    android:textColor="@color/text_hint_color"
+                    android:textColor="@color/text_black_grey_color"
                     android:textSize="@dimen/text_size_smallest"
                     />
               </LinearLayout>
@@ -387,7 +387,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="-_`~!@#$%^&amp;*+=…"
-                    android:textColor="@color/text_hint_color"
+                    android:textColor="@color/text_black_grey_color"
                     android:textSize="@dimen/text_size_smallest"
                     />
               </LinearLayout>
@@ -431,7 +431,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/hint_bracket_char"
-                    android:textColor="@color/text_hint_color"
+                    android:textColor="@color/text_black_grey_color"
                     android:textSize="@dimen/text_size_smallest"
                     />
               </LinearLayout>
