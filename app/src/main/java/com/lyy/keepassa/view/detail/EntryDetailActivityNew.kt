@@ -7,6 +7,7 @@
  */
 package com.lyy.keepassa.view.detail
 
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
@@ -48,6 +49,7 @@ import com.lyy.keepassa.util.hasTOTP
 import com.lyy.keepassa.util.isCollectioned
 import com.lyy.keepassa.util.takePermission
 import com.lyy.keepassa.view.detail.card.EntryFileCard
+import com.lyy.keepassa.widget.toPx
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -307,17 +309,22 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
       }
     )
 
-    val cardBgColor = if (KpaUtil.isNightMode()) {
+    val night = KpaUtil.isNightMode()
+    val cardBgColor = if (night) {
       color.second
     } else {
-      // 强制白为主的玻璃色：80% 白 + 20% 图标色，保证主题黑字始终可读
+      // 玻璃面板与流动底色的分离靠明度差 + 描边，色调只留一点点
       ColorUtils.setAlphaComponent(
-        CoreColorUtils.blendARGB(Color.WHITE, color.first, 0.2f),
-        0.7f
+        CoreColorUtils.blendARGB(Color.WHITE, color.first, 0.12f),
+        0.9f
       )
     }
     cards.forEach {
       it.setBackgroundColor(cardBgColor)
+      if (!night) {
+        it.strokeWidth = 1.toPx()
+        it.setStrokeColor(ColorStateList.valueOf(0xB3FFFFFF.toInt()))
+      }
     }
   }
 }
