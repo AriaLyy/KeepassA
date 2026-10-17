@@ -27,7 +27,7 @@ class EntryDifferImpl : EntryDiffer {
     val cloudV4 = cloud as? PwEntryV4
 
     return EntryDiff(
-      strings = diffMap(localStrings, cloudStrings),
+      strings = diffMap(localStrings, cloudStrings, ::sameProtectedString),
       binaries = diffBinaries(localBinaries, cloudBinaries),
       properties = if (localV4 != null && cloudV4 != null) {
         diffEntryProperties(localV4, cloudV4)
@@ -82,6 +82,14 @@ class EntryDifferImpl : EntryDiffer {
     local: Map<String, ProtectedBinary>,
     cloud: Map<String, ProtectedBinary>
   ): Map<String, ThreeWay<ProtectedBinary>> = diffMap(local, cloud, ::sameBinary)
+
+  // ProtectedString.equals 在 string 为 null 时会抛 NPE，同步比对必须空安全
+  private fun sameProtectedString(
+    local: ProtectedString,
+    cloud: ProtectedString
+  ): Boolean {
+    return local.isProtected == cloud.isProtected && local.toString() == cloud.toString()
+  }
 
   private fun diffEntryProperties(
     local: PwEntryV4,

@@ -33,6 +33,7 @@ import com.arialyy.frame.router.Routerfit
 import com.arialyy.frame.util.ResUtil
 import com.keepassdroid.database.PwGroupId
 import com.keepassdroid.database.PwGroupIdV4
+import com.keepassdroid.database.PwEntryV4
 import com.keepassdroid.database.PwIconCustom
 import com.keepassdroid.database.PwIconStandard
 import com.lyy.keepassa.R
@@ -285,7 +286,13 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
   private fun handleTotpLayout() {
     fun startOtp() {
       binding.groupOtp.isVisible = true
-      KdbUtil.startAutoGetOtp(module.pwEntry, binding.pbRound, binding.edOtp)
+      // 扫码/手动添加的 TOTP 先暂存在 strCacheMap，保存时才写入 pwEntry.strings。
+      // 这里用临时克隆叠加 strCacheMap 计算，避免未保存时 getOtpPass 读不到新字段。
+      val tempEntry = module.pwEntry.clone(true) as PwEntryV4
+      module.strCacheMap.forEach { (key, value) ->
+        tempEntry.strings[key] = value
+      }
+      KdbUtil.startAutoGetOtp(tempEntry, binding.pbRound, binding.edOtp)
     }
 
     lifecycleScope.launch {

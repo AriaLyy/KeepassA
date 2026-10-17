@@ -47,6 +47,7 @@ import com.lyy.keepassa.view.QrCodeScannerActivity
 import com.lyy.keepassa.widget.toPx
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import androidx.core.view.isGone
 
 @Route(path = "/dialog/createOtp")
 internal class CreateOtpDialog : BaseDialog<DialogCreateTotpBinding>(), View.OnClickListener {
@@ -177,7 +178,7 @@ internal class CreateOtpDialog : BaseDialog<DialogCreateTotpBinding>(), View.OnC
     }
 
 
-    if (vs != null && vs.parent != null && vs.visibility == View.GONE) {
+    if (vs != null && vs.parent != null && vs.isGone) {
       vs.inflate()
     }
   }

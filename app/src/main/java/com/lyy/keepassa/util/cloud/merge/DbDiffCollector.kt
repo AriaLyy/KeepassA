@@ -9,6 +9,7 @@ import com.keepassdroid.database.PwGroup
 import com.keepassdroid.database.PwGroupV4
 import com.keepassdroid.database.PwGroupV3
 import com.lyy.keepassa.util.cloud.PwDataMap
+import timber.log.Timber
 
 data class DbCompareLists(
   val modifyList: ArrayList<Pair<PwDataInf, PwDataInf>> = arrayListOf(),
@@ -75,7 +76,11 @@ class DbDiffCollector(
     cloud: PwEntry
   ): Boolean {
     if (local is PwEntryV4 && cloud is PwEntryV4) {
-      return differ.diff(local, cloud).hasDifferences()
+      return runCatching {
+        differ.diff(local, cloud).hasDifferences()
+      }.onFailure {
+        Timber.e(it, "比对条目内容失败, localUuid=${local.uuid}, cloudUuid=${cloud.uuid}, title=${cloud.title}")
+      }.getOrThrow()
     }
     if (local is PwEntryV3 && cloud is PwEntryV3) {
       return LegacyItemMerger.differs(local, cloud)
@@ -88,7 +93,11 @@ class DbDiffCollector(
     cloud: PwGroup
   ): Boolean {
     if (local is PwGroupV4 && cloud is PwGroupV4) {
-      return differ.diff(local, cloud).hasDifferences()
+      return runCatching {
+        differ.diff(local, cloud).hasDifferences()
+      }.onFailure {
+        Timber.e(it, "比对群组内容失败, localId=${local.id}, cloudId=${cloud.id}, name=${cloud.name}")
+      }.getOrThrow()
     }
     if (local is PwGroupV3 && cloud is PwGroupV3) {
       return LegacyItemMerger.differs(local, cloud)

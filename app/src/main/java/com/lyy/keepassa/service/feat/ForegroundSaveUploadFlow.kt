@@ -74,7 +74,9 @@ internal object ForegroundSaveUploadFlow {
       throw e
     } catch (e: Throwable) {
       Timber.e(e, "前台保存上传失败")
-      DbSyncResponse(stateCode.STATE_FAIL, e.message.orEmpty())
+      // NPE 等异常的 message 常为 null，这里带上类名+首层堆栈，避免日志无线索
+      val where = e.stackTrace.firstOrNull()?.let { "${it.className}.${it.methodName}:${it.lineNumber}" }
+      DbSyncResponse(stateCode.STATE_FAIL, "${e.javaClass.name}: ${e.message.orEmpty()} @ $where")
     }
     Timber.i(response.msg)
     val endTime = now()
