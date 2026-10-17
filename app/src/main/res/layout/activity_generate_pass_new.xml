@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     >
 
   <LinearLayout
@@ -15,238 +16,464 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:paddingEnd="16dp"
         android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp"
+        android:clipToPadding="false"
         >
 
-      <androidx.constraintlayout.widget.ConstraintLayout
+      <LinearLayout
           android:layout_width="match_parent"
-          android:layout_height="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
           >
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tlPass"
-            android:layout_width="0dp"
+        <!-- 密码卡片 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardPass"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:layout_constraintEnd_toStartOf="@+id/ivCopy"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:cardBackgroundColor="@color/color_444E85DB"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/transparent"
+            style="?attr/materialCardViewElevatedStyle"
             >
-          <com.google.android.material.textfield.TextInputEditText
-              android:id="@+id/edPass"
+
+          <LinearLayout
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
-              android:layout_marginEnd="12dp"
-              android:hint="@string/hint_pass_null"
-              android:imeOptions="actionNext"
-              android:textColor="@color/text_black_color"
-              android:textSize="@dimen/text_size_normal"
-              style="@style/KpaEditTextStyleNew"
-              />
-        </com.google.android.material.textfield.TextInputLayout>
+              android:orientation="vertical"
+              android:padding="20dp"
+              >
 
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/ivCopy"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="12dp"
-            android:background="@drawable/bg_ripple_white_selector"
-            app:layout_constraintBottom_toBottomOf="@+id/tlPass"
-            app:layout_constraintEnd_toStartOf="@+id/ivRefresh"
-            app:layout_constraintTop_toTopOf="@+id/tlPass"
-            app:srcCompat="@drawable/ic_baseline_content_copy_24"
-            />
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvPass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:hint="@string/hint_pass_null"
+                android:lineSpacingExtra="4sp"
+                android:textColor="@color/text_black_color"
+                android:textColorHint="@color/text_hint_color"
+                android:textIsSelectable="true"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                />
 
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/ivRefresh"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_ripple_white_selector"
-            app:layout_constraintBottom_toBottomOf="@+id/tlPass"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/tlPass"
-            app:srcCompat="@drawable/ic_refresh_black_24dp"
-            />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                >
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvOptions"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/options"
-            android:textColor="@color/text_black_color"
-            android:textSize="@dimen/text_size_normal"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tlPass"
-            />
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tlPassLen"
-            android:layout_width="60dp"
+              <com.google.android.material.progressindicator.LinearProgressIndicator
+                  android:id="@+id/strengthBar"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:max="100"
+                  android:progress="0"
+                  app:trackCornerRadius="3dp"
+                  app:trackThickness="6dp"
+                  />
+
+              <androidx.appcompat.widget.AppCompatTextView
+                  android:id="@+id/tvStrength"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="12dp"
+                  android:textColor="@color/strength_strong"
+                  android:textSize="13sp"
+                  tools:text="强"
+                  />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="end"
+                android:orientation="horizontal"
+                >
+
+              <androidx.appcompat.widget.AppCompatImageView
+                  android:id="@+id/ivCopy"
+                  android:layout_width="40dp"
+                  android:layout_height="40dp"
+                  android:background="?attr/selectableItemBackgroundBorderless"
+                  android:contentDescription="@string/copy_password"
+                  android:padding="8dp"
+                  app:tint="@color/text_black_color"
+                  app:srcCompat="@drawable/ic_baseline_content_copy_24"
+                  />
+
+              <androidx.appcompat.widget.AppCompatImageView
+                  android:id="@+id/ivRefresh"
+                  android:layout_width="40dp"
+                  android:layout_height="40dp"
+                  android:layout_marginStart="8dp"
+                  android:background="?attr/selectableItemBackgroundBorderless"
+                  android:contentDescription="@string/pass_regenerate"
+                  android:padding="8dp"
+                  app:tint="@color/text_black_color"
+                  app:srcCompat="@drawable/ic_refresh_black_24dp"
+                  />
+            </LinearLayout>
+          </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 长度卡片 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardLen"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tvOptions"
+            app:cardBackgroundColor="@color/color_444E85DB"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/transparent"
+            style="?attr/materialCardViewElevatedStyle"
             >
 
-          <com.google.android.material.textfield.TextInputEditText
-              android:id="@+id/edPassLen"
-              android:layout_width="60dp"
-              android:layout_height="match_parent"
-              android:layout_gravity="center_vertical"
-              android:gravity="center_horizontal"
-              android:inputType="number"
-              android:text="16"
-              />
-        </com.google.android.material.textfield.TextInputLayout>
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:padding="20dp"
+              >
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                >
 
-        <com.google.android.material.slider.Slider
-            android:id="@+id/slider"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:value="16"
-            android:valueFrom="0"
-            android:valueTo="128"
-            app:layout_constraintBottom_toBottomOf="@+id/tlPassLen"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/tlPassLen"
-            app:layout_constraintTop_toBottomOf="@+id/tvOptions"
-            app:layout_constraintTop_toTopOf="@+id/tlPassLen"
-            />
+              <androidx.appcompat.widget.AppCompatTextView
+                  android:id="@+id/tvLenTitle"
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:text="@string/pass_length"
+                  android:textColor="@color/text_black_color"
+                  android:textSize="@dimen/text_size_big"
+                  />
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvUAZ"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="A-Z"
-            android:textColor="@color/text_black_color"
-            android:textSize="@dimen/text_size_biggest"
-            app:layout_constraintBottom_toBottomOf="@+id/scUAZ"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/scUAZ"
-            />
+              <androidx.appcompat.widget.AppCompatEditText
+                  android:id="@+id/edPassLen"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:background="@null"
+                  android:cursorVisible="false"
+                  android:gravity="end"
+                  android:inputType="number"
+                  android:maxLength="3"
+                  android:minWidth="48dp"
+                  android:textColor="@color/colorPrimary"
+                  android:textSize="@dimen/text_size_bigger"
+                  android:textStyle="bold"
+                  />
+            </LinearLayout>
 
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/scUAZ"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:checked="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/slider"
-            />
+            <com.google.android.material.slider.Slider
+                android:id="@+id/slider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:value="16"
+                android:valueFrom="4"
+                android:valueTo="128"
+                android:stepSize="1"
+                />
+          </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvLAZ"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="a-z"
-            android:textColor="@color/text_black_color"
-            android:textSize="@dimen/text_size_biggest"
-            app:layout_constraintBottom_toBottomOf="@+id/scLAZ"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/scLAZ"
-            />
-
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/scLAZ"
-            android:layout_width="wrap_content"
+        <!-- 选项卡片 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardOptions"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:checked="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/scUAZ"
-            />
+            app:cardBackgroundColor="@color/color_444E85DB"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/transparent"
+            style="?attr/materialCardViewElevatedStyle"
+            >
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvNum"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0-9"
-            android:textColor="@color/text_black_color"
-            android:textSize="@dimen/text_size_biggest"
-            app:layout_constraintBottom_toBottomOf="@+id/scNum"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/scNum"
-            />
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:paddingStart="20dp"
+              android:paddingTop="16dp"
+              android:paddingEnd="20dp"
+              android:paddingBottom="8dp"
+              >
 
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/scNum"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:checked="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/scLAZ"
-            />
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvOptions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/options"
+                android:textColor="@color/text_black_color"
+                android:textSize="@dimen/text_size_big"
+                />
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvCh"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="`~!@#$%^*-_+..."
-            android:textColor="@color/text_black_color"
-            android:textSize="@dimen/text_size_biggest"
-            app:layout_constraintBottom_toBottomOf="@+id/scCh"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/scCh"
-            />
+            <LinearLayout
+                android:id="@+id/rowUAZ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                >
 
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/scCh"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:checked="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/scNum"
-            />
+              <LinearLayout
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:orientation="vertical"
+                  >
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvBracketChar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/hint_bracket_char"
-            android:textColor="@color/text_black_color"
-            android:textSize="@dimen/text_size_biggest"
-            app:layout_constraintBottom_toBottomOf="@+id/scBracketChar"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/scBracketChar"
-            />
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/upper"
+                    android:textColor="@color/text_black_color"
+                    android:textSize="@dimen/text_size_normal"
+                    />
 
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/scBracketChar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/scCh"
-            />
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="A-Z"
+                    android:textColor="@color/text_hint_color"
+                    android:textSize="@dimen/text_size_smallest"
+                    />
+              </LinearLayout>
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/tvscSpace"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/space"
-            android:textColor="@color/text_black_color"
-            android:textSize="@dimen/text_size_biggest"
-            app:layout_constraintBottom_toBottomOf="@+id/scSpace"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/scSpace"
-            />
+              <com.google.android.material.materialswitch.MaterialSwitch
+                  android:id="@+id/scUAZ"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="12dp"
+                  android:checked="true"
+                  />
+            </LinearLayout>
 
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/scSpace"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/scBracketChar"
-            />
+            <LinearLayout
+                android:id="@+id/rowLAZ"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                >
 
-      </androidx.constraintlayout.widget.ConstraintLayout>
+              <LinearLayout
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:orientation="vertical"
+                  >
 
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lower"
+                    android:textColor="@color/text_black_color"
+                    android:textSize="@dimen/text_size_normal"
+                    />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="a-z"
+                    android:textColor="@color/text_hint_color"
+                    android:textSize="@dimen/text_size_smallest"
+                    />
+              </LinearLayout>
+
+              <com.google.android.material.materialswitch.MaterialSwitch
+                  android:id="@+id/scLAZ"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="12dp"
+                  android:checked="true"
+                  />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowNum"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                >
+
+              <LinearLayout
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:orientation="vertical"
+                  >
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/numer"
+                    android:textColor="@color/text_black_color"
+                    android:textSize="@dimen/text_size_normal"
+                    />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="0-9"
+                    android:textColor="@color/text_hint_color"
+                    android:textSize="@dimen/text_size_smallest"
+                    />
+              </LinearLayout>
+
+              <com.google.android.material.materialswitch.MaterialSwitch
+                  android:id="@+id/scNum"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="12dp"
+                  android:checked="true"
+                  />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowCh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                >
+
+              <LinearLayout
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:orientation="vertical"
+                  >
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/special"
+                    android:textColor="@color/text_black_color"
+                    android:textSize="@dimen/text_size_normal"
+                    />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="-_`~!@#$%^&amp;*+=…"
+                    android:textColor="@color/text_hint_color"
+                    android:textSize="@dimen/text_size_smallest"
+                    />
+              </LinearLayout>
+
+              <com.google.android.material.materialswitch.MaterialSwitch
+                  android:id="@+id/scCh"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="12dp"
+                  android:checked="true"
+                  />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowBracket"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                >
+
+              <LinearLayout
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:orientation="vertical"
+                  >
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/bracket"
+                    android:textColor="@color/text_black_color"
+                    android:textSize="@dimen/text_size_normal"
+                    />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/hint_bracket_char"
+                    android:textColor="@color/text_hint_color"
+                    android:textSize="@dimen/text_size_smallest"
+                    />
+              </LinearLayout>
+
+              <com.google.android.material.materialswitch.MaterialSwitch
+                  android:id="@+id/scBracketChar"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="12dp"
+                  />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowSpace"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                >
+
+              <androidx.appcompat.widget.AppCompatTextView
+                  android:layout_width="0dp"
+                  android:layout_height="wrap_content"
+                  android:layout_weight="1"
+                  android:text="@string/space"
+                  android:textColor="@color/text_black_color"
+                  android:textSize="@dimen/text_size_normal"
+                  />
+
+              <com.google.android.material.materialswitch.MaterialSwitch
+                  android:id="@+id/scSpace"
+                  android:layout_width="wrap_content"
+                  android:layout_height="wrap_content"
+                  android:layout_marginStart="12dp"
+                  />
+            </LinearLayout>
+          </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+      </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
   </LinearLayout>

@@ -65,6 +65,12 @@
   <color name="ime_search_clear_icon">#757575</color>
 
 
+  <!-- 密码强度 -->
+  <color name="strength_weak">#E53935</color>
+  <color name="strength_fair">#FB8C00</color>
+  <color name="strength_strong">#43A047</color>
+
+
   <!-- 默迪卡颜色  https://www.bilibili.com/read/cv11988559-->
   <color name="color_d3ae5b">#d3ae5b</color>
 

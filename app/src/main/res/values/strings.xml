@@ -195,6 +195,11 @@ The \n database is encrypted using AES256. No one can open your database without
     <string name="pass_generater"><![CDATA[password generator]]></string>
     <string name="error_genera_params"><![CDATA[Please select at least one password generation type]]></string>
     <string name="hint_pass_null"><![CDATA[Password is empty]]></string>
+    <string name="pass_length"><![CDATA[Length]]></string>
+    <string name="strength_weak"><![CDATA[Weak]]></string>
+    <string name="strength_fair"><![CDATA[Fair]]></string>
+    <string name="strength_strong"><![CDATA[Strong]]></string>
+    <string name="pass_regenerate"><![CDATA[Regenerate]]></string>
     <string name="date"><![CDATA[Date]]></string>
     <string name="time"><![CDATA[time]]></string>
     <string name="choose_dir"><![CDATA[Save to current group]]></string>
