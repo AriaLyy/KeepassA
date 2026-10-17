@@ -136,7 +136,8 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
 
   private fun handleEdge2Edge(){
     binding.scroll.handleBottomEdge { view, i ->
-      view.updatePadding(bottom = i)
+      // 只留系统 inset 的话最后一张卡片会贴边，补一个与左右一致的 16dp
+      view.updatePadding(bottom = i + 16.toPx())
     }
   }
 
