@@ -49,7 +49,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import kotlin.math.abs
 import kotlin.math.max
+import kotlin.math.min
 
 /**
  * 条目详情
@@ -57,6 +59,8 @@ import kotlin.math.max
 class EntryDetailModule : BaseModule() {
   companion object {
     private const val ANCHOR_COLOR_COUNT = 4
+    private const val MIN_HUE_DISTANCE = 35f
+    private val HUE_OFFSETS = intArrayOf(40, -40, 180)
   }
 
   private lateinit var pwEntry: PwEntry
@@ -163,8 +167,8 @@ class EntryDetailModule : BaseModule() {
       IconUtil.getEntryIconDrawable(context, pwEntry),
       120.toPx()
     )
-    val colors = if (bitmap == null || bitmap.isRecycled) {
-      mutableListOf<Int>()
+    val candidates = if (bitmap == null || bitmap.isRecycled) {
+      listOf<Int>()
     } else {
       Palette.from(bitmap)
         .maximumColorCount(24)
@@ -177,12 +181,28 @@ class EntryDetailModule : BaseModule() {
         .distinct()
         .map { boostForGlass(it) }
         .distinct()
-        .toMutableList()
     }
-    if (colors.size < ANCHOR_COLOR_COUNT) {
-      padGlassColors(colors)
+    // 同色相只留第一个：单色图标会抽出 4 个几乎相同的颜色，流动就看不出来了
+    val colors = mutableListOf<Int>()
+    for (color in candidates) {
+      if (colors.size == ANCHOR_COLOR_COUNT) {
+        break
+      }
+      if (colors.none { hueDistance(it, color) < MIN_HUE_DISTANCE }) {
+        colors.add(color)
+      }
     }
+    padGlassColors(colors)
     colors.take(ANCHOR_COLOR_COUNT)
+  }
+
+  private fun hueDistance(color1: Int, color2: Int): Float {
+    val hsl1 = FloatArray(3)
+    val hsl2 = FloatArray(3)
+    ColorUtils.colorToHSL(color1, hsl1)
+    ColorUtils.colorToHSL(color2, hsl2)
+    val distance = abs(hsl1[0] - hsl2[0])
+    return min(distance, 360f - distance)
   }
 
   /**
@@ -191,27 +211,30 @@ class EntryDetailModule : BaseModule() {
   private fun boostForGlass(color: Int): Int {
     val hsl = FloatArray(3)
     ColorUtils.colorToHSL(color, hsl)
-    hsl[1] = (hsl[1] * 1.25f).coerceIn(0.25f, 0.8f)
-    hsl[2] = hsl[2].coerceIn(0.42f, 0.62f)
+    hsl[1] = (hsl[1] * 1.3f).coerceIn(0.35f, 0.85f)
+    hsl[2] = hsl[2].coerceIn(0.45f, 0.60f)
     return ColorUtils.HSLToColor(hsl)
   }
 
   /**
-   * 提取色不足 4 个时（灰度图标 / 提取失败），以第一个颜色为基准做色相偏移补齐
+   * 提取色不足 4 个时（灰度 / 单色图标），以已选中的颜色为基准轮流做色相偏移补齐，
+   * 保证色斑之间有色相差，流动才看得出来
    */
   private fun padGlassColors(colors: MutableList<Int>) {
-    val base = colors.firstOrNull() ?: 0xFF4E85DB.toInt()
+    if (colors.isEmpty()) {
+      colors.add(0xFF4E85DB.toInt())
+    }
+    val seedCount = colors.size
     val hsl = FloatArray(3)
-    for (delta in intArrayOf(35, -35, 180)) {
-      if (colors.size >= ANCHOR_COLOR_COUNT) {
-        break
-      }
-      ColorUtils.colorToHSL(base, hsl)
-      hsl[0] = (hsl[0] + delta + 360f) % 360f
+    var round = 0
+    while (colors.size < ANCHOR_COLOR_COUNT && round < ANCHOR_COLOR_COUNT * HUE_OFFSETS.size) {
+      ColorUtils.colorToHSL(colors[round % seedCount], hsl)
+      hsl[0] = (hsl[0] + HUE_OFFSETS[round / seedCount % HUE_OFFSETS.size] + 360f) % 360f
       val color = ColorUtils.HSLToColor(hsl)
       if (!colors.contains(color)) {
         colors.add(color)
       }
+      round++
     }
   }
 

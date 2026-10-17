@@ -129,7 +129,7 @@ class GlassBackgroundView @JvmOverloads constructor(
       blobs = emptyList()
       return
     }
-    val radius = maxOf(width, height) * 0.55f
+    val radius = maxOf(width, height) * 0.42f
     blobs = colors.take(ANCHORS.size).mapIndexed { i, color ->
       val speed = (2.0 * PI / PERIODS[i % PERIODS.size]).toFloat()
       val phase = i * 2.1f
@@ -137,8 +137,8 @@ class GlassBackgroundView @JvmOverloads constructor(
         baseX = width * ANCHORS[i].first,
         baseY = height * ANCHORS[i].second,
         radius = radius,
-        ampX = width * 0.16f,
-        ampY = height * 0.14f,
+        ampX = width * 0.32f,
+        ampY = height * 0.30f,
         speedX = speed,
         speedY = speed * 0.83f,
         phaseX = phase,
@@ -146,8 +146,8 @@ class GlassBackgroundView @JvmOverloads constructor(
         shader = RadialGradient(
           0f, 0f, radius,
           intArrayOf(
-            ColorUtils.setAlphaComponent(color, 200),
-            ColorUtils.setAlphaComponent(color, 90),
+            ColorUtils.setAlphaComponent(color, 255),
+            ColorUtils.setAlphaComponent(color, 110),
             ColorUtils.setAlphaComponent(color, 0)
           ),
           floatArrayOf(0f, 0.5f, 1f),
@@ -186,11 +186,11 @@ class GlassBackgroundView @JvmOverloads constructor(
     private const val FRAME_INTERVAL_MS = 33L
     private val SCRIM_COLOR = 0x8CFFFFFF.toInt()
     private val ANCHORS = arrayOf(
-      0.24f to 0.28f,
-      0.76f to 0.30f,
-      0.30f to 0.76f,
-      0.74f to 0.74f
+      0.20f to 0.22f,
+      0.80f to 0.26f,
+      0.24f to 0.80f,
+      0.78f to 0.76f
     )
-    private val PERIODS = floatArrayOf(17f, 23f, 13f, 19f)
+    private val PERIODS = floatArrayOf(12f, 16f, 9f, 14f)
   }
 }
