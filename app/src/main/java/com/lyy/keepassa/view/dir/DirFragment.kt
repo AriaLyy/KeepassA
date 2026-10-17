@@ -14,6 +14,7 @@ import com.lyy.keepassa.base.BaseFragment
 import com.lyy.keepassa.databinding.FragmentOnlyListBinding
 import com.lyy.keepassa.entity.SimpleItemEntity
 import com.lyy.keepassa.util.KdbUtil
+import com.lyy.keepassa.util.applyEntryListGap
 import com.lyy.keepassa.util.doOnItemClickListener
 import com.lyy.keepassa.view.SimpleEntryAdapter
 
@@ -49,6 +50,7 @@ class DirFragment : BaseFragment<FragmentOnlyListBinding>() {
     binding.list.setHasFixedSize(true)
     binding.list.layoutManager = LinearLayoutManager(context)
     binding.list.adapter = adapter
+    binding.list.applyEntryListGap()
 
     entryData.clear()
     for (group in curGroup.childGroups) {

@@ -7,7 +7,7 @@
     android:checkable="false"
     android:clickable="false"
     android:focusable="true"
-    app:cardBackgroundColor="@color/color_444E85DB"
+    app:cardBackgroundColor="@color/transparent"
     app:cardCornerRadius="12dp"
     app:cardElevation="0dp"
     style="?attr/materialCardViewFilledStyle"

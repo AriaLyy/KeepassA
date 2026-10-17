@@ -74,5 +74,11 @@
   <!-- 默迪卡颜色  https://www.bilibili.com/read/cv11988559-->
   <color name="color_d3ae5b">#d3ae5b</color>
 
+  <!-- ========== 条目列表卡片 ==========
+       卡片与背景的分离靠明度差 + 描边，色调只留一点点洗色；
+       整表统一用主色洗色，不逐行按条目图标抽色（列表一屏十几个品牌 logo，逐行抽会糊成彩虹列表） -->
+  <color name="entry_card_bg">#E6F4F8FD</color>
+  <color name="entry_card_stroke">#B3FFFFFF</color>
+  <color name="entry_badge_bg">#17E6162D</color>
 
 </resources>

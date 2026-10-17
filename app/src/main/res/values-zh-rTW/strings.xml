@@ -85,6 +85,7 @@
     <string name="attachment"><![CDATA[文件附件]]></string>
     <string name="hint_ex_property"><![CDATA[額外屬性]]></string>
     <string name="expire"><![CDATA[<font color=#FF0000>%s</font>過期]]></string>
+    <string name="entry_expired_badge"><![CDATA[已過期]]></string>
     <string name="del_group"><![CDATA[刪除群組]]></string>
     <string name="edit_group"><![CDATA[編輯群組]]></string>
     <string name="success"><![CDATA[成功]]></string>

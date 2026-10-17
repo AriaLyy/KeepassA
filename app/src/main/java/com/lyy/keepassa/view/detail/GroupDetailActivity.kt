@@ -56,6 +56,7 @@ import com.lyy.keepassa.util.EventBusHelper
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
 import com.lyy.keepassa.util.ThemeUtil
+import com.lyy.keepassa.util.applyEntryListGap
 import com.lyy.keepassa.util.checkGroupIsParent
 import com.lyy.keepassa.util.createGroup
 import com.lyy.keepassa.util.deleteGroup
@@ -430,6 +431,7 @@ class GroupDetailActivity : BaseActivity<ActivityGroupDetailBinding>() {
     binding.list.setHasFixedSize(true)
     binding.list.layoutManager = LinearLayoutManager(this)
     binding.list.adapter = adapter
+    binding.list.applyEntryListGap()
     binding.list.doOnItemClickListener { _, position, v ->
       val item = module.entryData[position]
       if (item.obj is PwGroup) {

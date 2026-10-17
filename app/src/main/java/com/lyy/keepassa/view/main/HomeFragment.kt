@@ -11,18 +11,14 @@ package com.lyy.keepassa.view.main
 
 import android.content.Context
 import android.graphics.Color
-import android.graphics.Rect
-import android.graphics.drawable.ColorDrawable
 import android.view.MotionEvent
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.app.ActivityOptionsCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.alibaba.android.arouter.facade.annotation.Route
 import com.arialyy.frame.router.Routerfit
-import com.arialyy.frame.util.DpUtils
 import com.arialyy.frame.util.ResUtil
 import com.keepassdroid.database.PwEntry
 import com.keepassdroid.database.PwGroup
@@ -45,6 +41,7 @@ import com.lyy.keepassa.util.EventBusHelper
 import com.lyy.keepassa.util.HitUtil
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
+import com.lyy.keepassa.util.applyEntryListGap
 import com.lyy.keepassa.util.cloud.DbSynUtil
 import com.lyy.keepassa.util.createGroup
 import com.lyy.keepassa.util.deleteGroup
@@ -94,11 +91,7 @@ class HomeFragment : BaseFragment<FragmentOnlyListBinding>() {
       }
     }
 
-    val div = DividerItemDecoration(context, DividerItemDecoration.VERTICAL)
-    val drawable = ColorDrawable(Color.TRANSPARENT)
-    drawable.bounds = Rect(0, 0, 200, DpUtils.dp2px(20))
-    div.setDrawable(drawable)
-    binding.list.addItemDecoration(div)
+    binding.list.applyEntryListGap()
 
     // 长按处理
     binding.list.doOnItemLongClickListener { _, position, v ->

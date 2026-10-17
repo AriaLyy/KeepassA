@@ -9,6 +9,9 @@ package com.lyy.keepassa.util
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.graphics.Color
+import android.graphics.Rect
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.text.TextUtils
 import android.view.MenuInflater
@@ -21,6 +24,7 @@ import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.preference.PreferenceManager
+import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
 import com.arialyy.frame.util.ReflectionUtil
@@ -326,6 +330,26 @@ fun PwEntryV4.copyTotp() {
   ClipboardUtil.get()
     .copyDataToClip(pass)
   HitUtil.toaskShort(ResUtil.getString(R.string.hint_copy_totp))
+}
+
+/**
+ * 条目列表的统一节奏：卡片间 10dp 间隙 + 列表顶部 12dp 留白。
+ * 间隙用透明 divider 撑出来（卡片自带圆角背景，不需要可见分隔线）。
+ * 所有用 SimpleEntryAdapter 的列表都必须调这个，别各自写死尺寸。
+ */
+fun RecyclerView.applyEntryListGap() {
+  val gap = resources.getDimensionPixelSize(R.dimen.entry_card_gap)
+  val divider = DividerItemDecoration(context, DividerItemDecoration.VERTICAL)
+  val drawable = ColorDrawable(Color.TRANSPARENT)
+  drawable.bounds = Rect(0, 0, gap, gap)
+  divider.setDrawable(drawable)
+  addItemDecoration(divider)
+  setPadding(
+    paddingLeft,
+    resources.getDimensionPixelSize(R.dimen.entry_card_padding_top),
+    paddingRight,
+    paddingBottom
+  )
 }
 
 inline fun RecyclerView.doOnItemClickListener(

@@ -122,6 +122,7 @@ The \n database is encrypted using AES256. No one can open your database without
     <string name="attachment"><![CDATA[file attachment]]></string>
     <string name="hint_ex_property"><![CDATA[Extra properties]]></string>
     <string name="expire"><![CDATA[<font color=#FF0000>%s</font>Expired]]></string>
+    <string name="entry_expired_badge"><![CDATA[Expired]]></string>
     <string name="del_group"><![CDATA[Delete group]]></string>
     <string name="edit_group"><![CDATA[Edit group]]></string>
     <string name="success"><![CDATA[success]]></string>

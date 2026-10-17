@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple"
+    >
+
+  <!-- mask 必须跟着圆角走，否则按下时水波纹会溢出卡片四角 -->
+  <item android:id="@android:id/mask">
+    <shape android:shape="rectangle">
+      <corners android:radius="@dimen/entry_card_radius" />
+      <solid android:color="@color/colorPrimary" />
+    </shape>
+  </item>
+
+  <item android:id="@android:id/background">
+    <shape android:shape="rectangle">
+      <corners android:radius="@dimen/entry_card_radius" />
+      <solid android:color="@color/entry_card_bg" />
+      <stroke
+          android:width="@dimen/entry_card_stroke"
+          android:color="@color/entry_card_stroke"
+          />
+    </shape>
+  </item>
+
+</ripple>

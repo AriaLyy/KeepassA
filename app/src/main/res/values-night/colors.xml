@@ -69,6 +69,11 @@
   <color name="ime_key_text">#6FA0E5</color>
   <color name="ime_search_clear_icon">#A8ABB3</color>
 
+  <!-- ========== 条目列表卡片(夜间按既有定案不做玻璃层，纯色平面 + 不加描边) ========== -->
+  <color name="entry_card_bg">#FF3A3A3A</color>
+  <color name="entry_card_stroke">#00000000</color>
+  <color name="entry_badge_bg">#29FF5252</color>
+
   <!-- ========== 保留不动(在深色背景上表现尚可)
        transparent / color_072231 (深青,按钮渐变起点)
        color_FCCCB7 (浅桃,TextInputLayout 描边)

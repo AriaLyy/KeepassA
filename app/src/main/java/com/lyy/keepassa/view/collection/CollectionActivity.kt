@@ -28,6 +28,7 @@ import com.lyy.keepassa.event.CollectionEventType.COLLECTION_STATE_TOTAL
 import com.lyy.keepassa.router.DialogRouter
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
+import com.lyy.keepassa.util.applyEntryListGap
 import com.lyy.keepassa.util.doOnItemClickListener
 import com.lyy.keepassa.view.SimpleEntryAdapter
 import kotlinx.coroutines.flow.collectLatest
@@ -57,6 +58,7 @@ internal class CollectionActivity : BaseActivity<ActivityCollectionBinding>() {
       it.layoutManager = LinearLayoutManager(this)
       it.setHasFixedSize(true)
       it.adapter = adapter
+      it.applyEntryListGap()
     }
 
     binding.rvList.doOnItemClickListener { _, position, v ->

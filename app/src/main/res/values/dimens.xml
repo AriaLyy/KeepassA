@@ -22,6 +22,16 @@
 
 
   <dimen name="entry_detail_item_h">48dp</dimen>
+
+  <!-- ========== 条目列表卡片 ========== -->
+  <dimen name="entry_card_h">64dp</dimen>
+  <dimen name="entry_card_radius">12dp</dimen>
+  <dimen name="entry_card_stroke">1dp</dimen>
+  <dimen name="entry_card_inset">16dp</dimen>
+  <dimen name="entry_card_gap">10dp</dimen>
+  <dimen name="entry_card_padding_top">12dp</dimen>
+  <dimen name="entry_card_icon">36dp</dimen>
+  <dimen name="entry_card_icon_padding">14dp</dimen>
   <dimen name="dle_btn_width">80dp</dimen>
 
   <dimen name="action_menu_radius">96dp</dimen>

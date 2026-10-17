@@ -35,6 +35,7 @@ import com.lyy.keepassa.event.EntryState.DELETE
 import com.lyy.keepassa.event.EntryState.MODIFY
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
+import com.lyy.keepassa.util.applyEntryListGap
 import com.lyy.keepassa.util.doOnInterceptTouchEvent
 import com.lyy.keepassa.util.updateModifyEntry
 import com.lyy.keepassa.view.SimpleEntryAdapter
@@ -69,6 +70,7 @@ class EntryListFragment : BaseFragment<FragmentEntryRecordBinding>() {
     binding.list.setHasFixedSize(true)
     binding.list.layoutManager = LinearLayoutManager(context)
     binding.list.adapter = adapter
+    binding.list.applyEntryListGap()
 
 
     RvItemClickSupport.addTo(binding.list)
