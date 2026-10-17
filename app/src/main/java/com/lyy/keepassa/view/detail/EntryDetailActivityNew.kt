@@ -332,8 +332,9 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
     cards.forEach {
       it.setBackgroundColor(cardBgColor)
       if (!night) {
-        it.strokeWidth = 1.toPx()
-        it.setStrokeColor(ColorStateList.valueOf(0xE6FFFFFF.toInt()))
+        // 宽而淡的描边=过渡带：描边压在面板与背景的分界上，避免贴纸式硬轮廓
+        it.strokeWidth = 2.toPx()
+        it.setStrokeColor(ColorStateList.valueOf(0x40FFFFFF.toInt()))
       }
     }
   }
