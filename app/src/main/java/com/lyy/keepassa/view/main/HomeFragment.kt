@@ -41,7 +41,6 @@ import com.lyy.keepassa.util.EventBusHelper
 import com.lyy.keepassa.util.HitUtil
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
-import com.lyy.keepassa.util.applyEntryListGap
 import com.lyy.keepassa.util.cloud.DbSynUtil
 import com.lyy.keepassa.util.createGroup
 import com.lyy.keepassa.util.deleteGroup
@@ -72,7 +71,9 @@ class HomeFragment : BaseFragment<FragmentOnlyListBinding>() {
 
   override fun initData() {
     EventBusHelper.reg(this)
-    adapter = SimpleEntryAdapter(requireContext(), module.itemDataList)
+    adapter = SimpleEntryAdapter(
+      requireContext(), module.itemDataList, R.layout.item_entry_home
+    )
     binding.list.layoutManager = LinearLayoutManager(context)
     binding.list.adapter = adapter
     binding.list.doOnItemClickListener { _, position, v ->
@@ -91,7 +92,9 @@ class HomeFragment : BaseFragment<FragmentOnlyListBinding>() {
       }
     }
 
-    binding.list.applyEntryListGap()
+    // 间隙走 item_entry_home 自身 marginTop，不经 applyEntryListGap：
+    // decoration 偏移在真机上时有时无（同源码两个包，一个 258px 行距一个 222px），layout margin 不依赖它
+
 
     // 长按处理
     binding.list.doOnItemLongClickListener { _, position, v ->

@@ -13,6 +13,15 @@
       android:clipToPadding="false"
       >
 
+    <!-- 条目列表的玻璃卡片要有东西可透，才有磨砂感：整屏统一的流动色斑底，
+         与详情页共用 GlassBackgroundView。色斑取品牌三色，不按条目图标抽色。
+         放在 ivTheme 之前，鹿插画仍画在色斑之上 -->
+    <com.lyy.keepassa.widget.GlassBackgroundView
+        android:id="@+id/glassBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        />
+
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/ivTheme"
         android:layout_width="match_parent"
@@ -26,7 +35,7 @@
         android:id="@+id/head_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_color"
+        android:background="@color/home_header_bg"
         android:minHeight="48dp"
         >
 
@@ -39,7 +48,7 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:background="@color/background_color"
+            android:background="@color/transparent"
             />
 
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -139,13 +148,20 @@
 
       </FrameLayout>
 
+      <!-- tabBackground 内联覆盖：共享样式 KapTabLayoutStyle 里是不透明白，
+           逐属性展开以防样式里的白色再盖回来 -->
       <com.google.android.material.tabs.TabLayout
           android:id="@+id/tab"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
+          android:background="@color/transparent"
           app:layout_scrollFlags="noScroll"
+          app:tabBackground="@color/transparent"
+          app:tabIconTint="@color/selector_tab_text"
+          app:tabIndicatorColor="@color/colorPrimary"
           app:tabInlineLabel="true"
-          style="@style/KapTabLayoutStyle"
+          app:tabSelectedTextColor="@color/colorPrimary"
+          app:tabTextColor="@color/text_gray_color"
           >
 
         <com.google.android.material.tabs.TabItem
@@ -172,12 +188,6 @@
             android:text="TOTP"
             />
       </com.google.android.material.tabs.TabLayout>
-
-      <View
-          android:layout_width="match_parent"
-          android:layout_height="1dp"
-          android:background="@color/color_33666666"
-          />
 
 
     </com.google.android.material.appbar.AppBarLayout>

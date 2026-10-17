@@ -359,15 +359,31 @@ class KeepassAUtil private constructor() {
   fun convertPwEntry2Item(entry: PwEntry): SimpleItemEntity {
     val item = SimpleItemEntity()
     item.title = entry.title
-    item.subTitle = if (entry.isRef()) {
+    if (entry.isRef()) {
       val refStr = "${BaseApp.APP.resources.getString(R.string.ref_entry)}: "
       val tempStr = "${refStr}${KdbUtil.getUserName(entry)}"
-      StringUtil.highLightStr(tempStr, refStr, ResUtil.getColor(R.color.colorPrimary), true)
+      item.subTitle =
+        StringUtil.highLightStr(tempStr, refStr, ResUtil.getColor(R.color.colorPrimary), true)
     } else {
-      entry.username
+      item.subTitle = entry.username
+      item.subIcon = subIconOf(entry.username)
     }
     item.obj = entry
     return item
+  }
+
+  /**
+   * 副标题的语义小图标只能按 UserName 的文本形态猜：KeePass 的 UserName 是自由字段，
+   * 数据库里没有类型信息可读，而库里真有人往里填邮箱和银行卡号。
+   * 引用条目前面已有「引用条目:」字样说明性质，不再叠小图标。
+   */
+  private fun subIconOf(name: CharSequence?): Int {
+    val str = name?.toString()?.trim().orEmpty()
+    return when {
+      str.contains('@') -> R.drawable.ic_sub_mail
+      str.length >= 12 && str.all { it.isDigit() } -> R.drawable.ic_sub_card
+      else -> R.drawable.ic_sub_user
+    }
   }
 
   /**

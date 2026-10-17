@@ -23,15 +23,31 @@
 
   <dimen name="entry_detail_item_h">48dp</dimen>
 
-  <!-- ========== 条目列表卡片 ========== -->
+  <!-- ========== 条目列表卡片（分组详情 / 收藏 / 目录选择共用） ========== -->
   <dimen name="entry_card_h">64dp</dimen>
   <dimen name="entry_card_radius">12dp</dimen>
-  <dimen name="entry_card_stroke">1dp</dimen>
+  <dimen name="entry_card_elevation">1dp</dimen>
   <dimen name="entry_card_inset">16dp</dimen>
-  <dimen name="entry_card_gap">10dp</dimen>
-  <dimen name="entry_card_padding_top">12dp</dimen>
+  <!-- 1dp elevation 的阴影约向四周扩散 3~6dp，间隙要留到两倍阴影扩散才不会发糊 -->
+  <dimen name="entry_card_gap">20dp</dimen>
   <dimen name="entry_card_icon">36dp</dimen>
   <dimen name="entry_card_icon_padding">14dp</dimen>
+
+  <!-- ========== 主页条目玻璃卡（只有 HomeFragment 用） ==========
+       与上面那组是两套数值：主页有流动色斑底，靠明度差 + 描边分离；
+       另外三屏是白底，只能靠阴影。合并会把其中一边做丑 -->
+  <dimen name="home_entry_card_radius">14dp</dimen>
+  <!-- 玻璃卡阴影归零：有色底上 1dp 阴影会沿卡片四角摊成灰泥点，读作脏不读作层次 -->
+  <dimen name="home_entry_card_elevation">0dp</dimen>
+  <dimen name="home_entry_card_stroke_width">1dp</dimen>
+  <dimen name="home_entry_card_inset">12dp</dimen>
+  <dimen name="home_entry_card_gap">10dp</dimen>
+  <dimen name="home_entry_card_icon">40dp</dimen>
+  <dimen name="home_entry_card_icon_padding">13dp</dimen>
+  <!-- 图标进 chip 后统一内缩，把「自带底色铺满」和「透明底单色图形」两种 favicon 归一 -->
+  <dimen name="home_entry_chip_icon_inner">8dp</dimen>
+  <dimen name="home_entry_chip_radius">12dp</dimen>
+  <dimen name="home_entry_sub_icon">12dp</dimen>
   <dimen name="dle_btn_width">80dp</dimen>
 
   <dimen name="action_menu_radius">96dp</dimen>

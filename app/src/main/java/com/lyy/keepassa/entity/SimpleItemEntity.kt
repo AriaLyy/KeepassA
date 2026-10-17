@@ -20,6 +20,11 @@ import com.lyy.keepassa.view.menu.GroupPopMenu
 class SimpleItemEntity {
   var title: CharSequence = ""
   var subTitle: CharSequence = ""
+
+  /**
+   * 副标题前置的语义小图标资源 id，0 表示不显示
+   */
+  var subIcon: Int = 0
   var content: CharSequence = ""
   var icon: Int = 0
   var id: Int = -1

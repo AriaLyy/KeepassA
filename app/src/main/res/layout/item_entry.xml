@@ -1,106 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="@dimen/entry_card_h"
     android:layout_marginStart="@dimen/entry_card_inset"
     android:layout_marginEnd="@dimen/entry_card_inset"
-    android:background="@drawable/bg_entry_card"
     android:clickable="true"
     android:descendantFocusability="blocksDescendants"
     android:focusable="true"
+    app:cardBackgroundColor="@color/entry_card_bg"
+    app:cardCornerRadius="@dimen/entry_card_radius"
+    app:cardElevation="@dimen/entry_card_elevation"
+    app:strokeWidth="0dp"
     >
 
-  <androidx.appcompat.widget.AppCompatImageView
-      android:id="@+id/icon"
-      android:layout_width="@dimen/entry_card_icon"
-      android:layout_height="@dimen/entry_card_icon"
-      android:layout_marginStart="@dimen/entry_card_icon_padding"
-      android:transitionName="@string/transition_entry_icon"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
-      app:srcCompat="@drawable/ic_android"
-      />
-
-  <!-- 尾部：过期徽章 + TOTP 倒计时环。只显示环不显示码，避免主屏长期明文展示时效性凭证 -->
-  <LinearLayout
-      android:id="@+id/trail"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginEnd="@dimen/entry_card_icon_padding"
-      android:gravity="center_vertical"
-      android:orientation="horizontal"
-      android:visibility="gone"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
+  <androidx.constraintlayout.widget.ConstraintLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
       >
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/exp_badge"
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/icon"
+        android:layout_width="@dimen/entry_card_icon"
+        android:layout_height="@dimen/entry_card_icon"
+        android:layout_marginStart="@dimen/entry_card_icon_padding"
+        android:transitionName="@string/transition_entry_icon"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_android"
+        />
+
+    <!-- 尾部：过期徽章 + TOTP 倒计时饼。只显示饼不显示码，避免主屏长期明文展示时效性凭证 -->
+    <LinearLayout
+        android:id="@+id/trail"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="8dp"
-        android:background="@drawable/bg_entry_expired_badge"
-        android:paddingStart="6dp"
-        android:paddingTop="3dp"
-        android:paddingEnd="6dp"
-        android:paddingBottom="3dp"
-        android:text="@string/entry_expired_badge"
-        android:textColor="@color/error_color"
-        android:textSize="@dimen/text_size_smallest"
+        android:layout_marginEnd="@dimen/entry_card_icon_padding"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        >
+
+      <androidx.appcompat.widget.AppCompatTextView
+          android:id="@+id/exp_badge"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginEnd="8dp"
+          android:background="@drawable/bg_entry_expired_badge"
+          android:paddingStart="6dp"
+          android:paddingTop="3dp"
+          android:paddingEnd="6dp"
+          android:paddingBottom="3dp"
+          android:text="@string/entry_expired_badge"
+          android:textColor="@color/error_color"
+          android:textSize="@dimen/text_size_smallest"
+          android:visibility="gone"
+          />
+
+      <com.lyy.keepassa.widget.OtpCountdownPie
+          android:id="@+id/otp_ring"
+          android:layout_width="18dp"
+          android:layout_height="18dp"
+          android:visibility="gone"
+          />
+
+    </LinearLayout>
+
+    <androidx.constraintlayout.helper.widget.Flow
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:layout_marginStart="@dimen/entry_card_icon_padding"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/trail"
+        app:layout_constraintStart_toEndOf="@+id/icon"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_goneMarginEnd="@dimen/entry_card_icon_padding"
+        app:constraint_referenced_ids="title, des"
         />
 
-    <com.lyy.keepassa.widget.CountdownView
-        android:id="@+id/otp_ring"
-        android:layout_width="18dp"
-        android:layout_height="18dp"
-        android:visibility="gone"
-        app:cv_bar_reached_color="@color/color_BB757575"
-        app:cv_bar_time="30"
-        app:cv_bar_unreached_color="@color/text_blue_color"
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:text="标题"
+        android:textColor="@color/text_black_color"
+        android:textSize="@dimen/text_size_normal"
         />
 
-  </LinearLayout>
 
-  <androidx.constraintlayout.helper.widget.Flow
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      android:layout_marginEnd="12dp"
-      android:layout_marginStart="@dimen/entry_card_icon_padding"
-      android:orientation="vertical"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@+id/trail"
-      app:layout_constraintStart_toEndOf="@+id/icon"
-      app:layout_constraintTop_toTopOf="parent"
-      app:layout_goneMarginEnd="@dimen/entry_card_icon_padding"
-      app:constraint_referenced_ids="title, des"
-      />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/des"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="描述描述描述描述描述描述描述"
+        android:textColor="@color/text_gray_color"
+        android:textSize="@dimen/text_size_small"
+        />
 
-  <androidx.appcompat.widget.AppCompatTextView
-      android:id="@+id/title"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      android:ellipsize="end"
-      android:maxLines="1"
-      android:singleLine="true"
-      android:text="标题"
-      android:textColor="@color/text_black_color"
-      android:textSize="@dimen/text_size_normal"
-      />
-
-
-  <androidx.appcompat.widget.AppCompatTextView
-      android:id="@+id/des"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      android:ellipsize="end"
-      android:maxLines="1"
-      android:text="描述描述描述描述描述描述描述"
-      android:textColor="@color/text_gray_color"
-      android:textSize="@dimen/text_size_small"
-      />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

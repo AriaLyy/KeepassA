@@ -35,7 +35,6 @@ import com.lyy.keepassa.event.EntryState.DELETE
 import com.lyy.keepassa.event.EntryState.MODIFY
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
-import com.lyy.keepassa.util.applyEntryListGap
 import com.lyy.keepassa.util.doOnInterceptTouchEvent
 import com.lyy.keepassa.util.updateModifyEntry
 import com.lyy.keepassa.view.SimpleEntryAdapter
@@ -66,12 +65,13 @@ class EntryListFragment : BaseFragment<FragmentEntryRecordBinding>() {
 
   override fun initData() {
     ARouter.getInstance().inject(this)
-    adapter = SimpleEntryAdapter(requireContext(), module.entryData)
+    adapter = SimpleEntryAdapter(
+      requireContext(), module.entryData, R.layout.item_entry_home
+    )
     binding.list.setHasFixedSize(true)
     binding.list.layoutManager = LinearLayoutManager(context)
     binding.list.adapter = adapter
-    binding.list.applyEntryListGap()
-
+    // 间隙走 item_entry_home 自身 marginTop，理由同 HomeFragment
 
     RvItemClickSupport.addTo(binding.list)
       .setOnItemClickListener { _, position, v ->

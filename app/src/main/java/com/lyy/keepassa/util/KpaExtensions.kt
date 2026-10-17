@@ -9,9 +9,7 @@ package com.lyy.keepassa.util
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.graphics.Color
 import android.graphics.Rect
-import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.text.TextUtils
 import android.view.MenuInflater
@@ -19,12 +17,13 @@ import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.DimenRes
 import androidx.appcompat.view.menu.MenuPopupHelper
+import androidx.core.content.ContextCompat
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.preference.PreferenceManager
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
 import com.arialyy.frame.util.ReflectionUtil
@@ -53,6 +52,7 @@ import com.lyy.keepassa.util.totp.OtpUtil
 import com.lyy.keepassa.util.totp.SecretHexType
 import com.lyy.keepassa.util.totp.TokenCalculator
 import com.lyy.keepassa.util.totp.TokenCalculator.HashAlgorithm
+import com.lyy.keepassa.widget.GlassBackgroundView
 import timber.log.Timber
 import kotlin.math.abs
 
@@ -333,23 +333,44 @@ fun PwEntryV4.copyTotp() {
 }
 
 /**
- * 条目列表的统一节奏：卡片间 10dp 间隙 + 列表顶部 12dp 留白。
- * 间隙用透明 divider 撑出来（卡片自带圆角背景，不需要可见分隔线）。
- * 所有用 SimpleEntryAdapter 的列表都必须调这个，别各自写死尺寸。
+ * 条目列表的卡片间隙，间隙值默认取 [R.dimen.entry_card_gap]。
+ * 间隙加在每个 item 顶部，第一个 item 因此自带一格顶部留白，别再给 RecyclerView 加 paddingTop。
+ * 实现直接写 ItemDecoration 偏移：早期版本借透明 divider 的 intrinsicHeight 撑间隙，
+ * 但 ColorDrawable 的量测在真机上时有时无（2026-10-17 同源码两个包，行距一次 258px 一次 222px），
+ * 换成显式 outRect 后不依赖 drawable 的量测行为。item 布局自身不要再加垂直 margin。
  */
-fun RecyclerView.applyEntryListGap() {
-  val gap = resources.getDimensionPixelSize(R.dimen.entry_card_gap)
-  val divider = DividerItemDecoration(context, DividerItemDecoration.VERTICAL)
-  val drawable = ColorDrawable(Color.TRANSPARENT)
-  drawable.bounds = Rect(0, 0, gap, gap)
-  divider.setDrawable(drawable)
-  addItemDecoration(divider)
-  setPadding(
-    paddingLeft,
-    resources.getDimensionPixelSize(R.dimen.entry_card_padding_top),
-    paddingRight,
-    paddingBottom
-  )
+fun RecyclerView.applyEntryListGap(@DimenRes gapDimen: Int = R.dimen.entry_card_gap) {
+  val gap = resources.getDimensionPixelSize(gapDimen)
+  addItemDecoration(object : RecyclerView.ItemDecoration() {
+    override fun getItemOffsets(
+      outRect: Rect,
+      view: View,
+      parent: RecyclerView,
+      state: RecyclerView.State
+    ) {
+      outRect.set(0, gap, 0, 0)
+    }
+  })
+}
+
+/**
+ * 条目列表的有色底。卡片是 62% 半透明白 + 90% 白描边，落在纯白页面上
+ * 描边等于隐形、卡片也透不出东西，所以凡承载 SimpleEntryAdapter 的屏都得铺这一层，
+ * 和 [applyEntryListGap] 一样是列表的组成部分，别在某一屏单独关掉。
+ * 夜间按既有定案不做玻璃，直接隐藏。
+ */
+fun GlassBackgroundView.bindAsEntryListBg() {
+  if (KpaUtil.isNightMode()) {
+    visibility = View.GONE
+    return
+  }
+  // widget 默认 35% 白会把色斑洗到和玻璃卡撞色（实测 ΔL=0.3），主页必须压到 10%
+  setScrimColor(ContextCompat.getColor(context, R.color.home_glass_scrim))
+  // 状态栏洗白带：头部 AppBarLayout 从状态栏下沿才开始，状态栏那段是裸色斑，
+  // 画在玻璃层自己身上，不依赖任何 inset 时序
+  setTopWash(BarUtils.getStatusBarHeight(), ContextCompat.getColor(context, R.color.home_header_bg))
+  setColors(ThemeUtil.getGlassBgColors(context))
+  visibility = View.VISIBLE
 }
 
 inline fun RecyclerView.doOnItemClickListener(

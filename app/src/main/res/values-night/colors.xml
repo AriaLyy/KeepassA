@@ -69,10 +69,21 @@
   <color name="ime_key_text">#6FA0E5</color>
   <color name="ime_search_clear_icon">#A8ABB3</color>
 
-  <!-- ========== 条目列表卡片(夜间按既有定案不做玻璃层，纯色平面 + 不加描边) ========== -->
+  <!-- ========== 条目列表卡片(夜间不做玻璃层，纯色平面 + 阴影，和浅色同构) ========== -->
   <color name="entry_card_bg">#FF3A3A3A</color>
-  <color name="entry_card_stroke">#00000000</color>
   <color name="entry_badge_bg">#29FF5252</color>
+  <color name="entry_otp_arc">#6FA0E5</color>
+  <color name="entry_otp_track">#4E5359</color>
+
+  <!-- ========== 主页条目玻璃卡(夜间按既有定案不做玻璃) ==========
+       退成实色平面、无描边，靠 #3A3A3A 与 #2E2F2F 的明度差分离。
+       描边置透明是为了复用同一个 strokeWidth 尺寸，不给夜间另开一条分支 -->
+  <color name="home_entry_card_bg">#FF3A3A3A</color>
+  <color name="home_entry_card_stroke">#00000000</color>
+  <color name="home_entry_chip_bg">#1AFFFFFF</color>
+  <color name="home_entry_chip_stroke">#0DFFFFFF</color>
+  <color name="home_glass_scrim">#1AFFFFFF</color>
+  <color name="home_header_bg">#FF2E2F2F</color>
 
   <!-- ========== 保留不动(在深色背景上表现尚可)
        transparent / color_072231 (深青,按钮渐变起点)

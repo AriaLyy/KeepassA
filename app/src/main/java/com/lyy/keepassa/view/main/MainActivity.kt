@@ -53,6 +53,7 @@ import com.lyy.keepassa.util.EventBusHelper
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
 import com.lyy.keepassa.util.ThemeUtil
+import com.lyy.keepassa.util.bindAsEntryListBg
 import com.lyy.keepassa.util.doClick
 import com.lyy.keepassa.util.handleBottomEdge
 import com.lyy.keepassa.util.loadImg
@@ -133,10 +134,12 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
   }
 
   private fun loadThemeIcon(){
-    // Glide.with(this)
-    //   .load(ThemeUtil.getThemeMainBg())
-    //   .apply(RequestOptions.bitmapTransform(WhiteBgBlurTransformation(20, 2)))
-    //   .into(binding.ivTheme)
+    binding.glassBg.bindAsEntryListBg()
+    // BaseActivity 把 root 下推了状态栏高度（glassBg 的 bounds 从 168 才开始），
+    // 玻璃层用负 margin 铺回状态栏底下；rootLayout 已设 clipToPadding=false
+    binding.glassBg.updateLayoutParams<CoordinatorLayout.LayoutParams> {
+      topMargin = -BarUtils.getStatusBarHeight()
+    }
     binding.ivTheme.loadImg(ThemeUtil.getThemeMainBg())
   }
 

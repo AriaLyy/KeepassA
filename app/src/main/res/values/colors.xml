@@ -74,11 +74,39 @@
   <!-- 默迪卡颜色  https://www.bilibili.com/read/cv11988559-->
   <color name="color_d3ae5b">#d3ae5b</color>
 
-  <!-- ========== 条目列表卡片 ==========
-       卡片与背景的分离靠明度差 + 描边，色调只留一点点洗色；
-       整表统一用主色洗色，不逐行按条目图标抽色（列表一屏十几个品牌 logo，逐行抽会糊成彩虹列表） -->
-  <color name="entry_card_bg">#E6F4F8FD</color>
-  <color name="entry_card_stroke">#B3FFFFFF</color>
+  <!-- ========== 条目列表卡片（分组详情 / 收藏 / 目录选择共用） ==========
+       不透明纯白 + 1dp 阴影做分离：卡片必须把鹿插画完全盖住，
+       留一点透明度就会把十几张近乎纯白的卡片染灰，明度差反而被吃掉。
+       描边不用——这几屏是白底，任何浅色描边对卡片填充都只有 1.2:1 左右，勾不出边还像渲染瑕疵。
+       主页是另一套玻璃卡，见下面 home_entry_* ，别把这两组数值合并 -->
+  <color name="entry_card_bg">#FFFFFFFF</color>
   <color name="entry_badge_bg">#17E6162D</color>
+  <color name="entry_otp_arc">#4E85DB</color>
+  <color name="entry_otp_track">#E3E7EC</color>
+
+  <!-- ========== 主页条目玻璃卡 ==========
+       玻璃配方与详情页同源，前提是主页底色已经铺了整屏统一的流动色斑（GlassBackgroundView）：
+       卡片 62% 白 + 6% 主题色洗色（预混成单一色值），靠明度差 + 1dp 90% 白描边与底色分离，
+       elevation 归零，不靠阴影——有色底上 1dp 阴影会沿卡片四角摊成灰泥点。
+       洗色只用整表统一的主题色，绝不按条目图标抽色：一屏十几张不同品牌 logo 会糊成彩虹列表。 -->
+  <color name="home_entry_card_bg">#9EF4F8FD</color>
+  <color name="home_entry_card_stroke">#E6FFFFFF</color>
+  <color name="home_entry_chip_bg">#99FFFFFF</color>
+  <color name="home_entry_chip_stroke">#BFFFFFFF</color>
+
+  <!-- 主页 scrim：widget 默认的 35% 白会把三原色洗到和 62% 白卡片撞在一起
+       （真机实测卡片与底色 ΔL=0.3，卡片只剩描边可见），降到 10% 让场真正显色。
+       只作用于主页，详情页仍用 widget 默认值 -->
+  <color name="home_glass_scrim">#1AFFFFFF</color>
+  <!-- 主页头部（库名行 + tab）半透玻璃底，与卡片的明度差同一档 -->
+  <!-- 主页头部：不透明浅紫白。之前用 70% 半透白，但状态栏/库名行/tab 行三段
+       底下的色斑浓度不同，同一种洗色洗出来三段色值永远对不齐（用户要求色值一致）。
+       改为实色后三段物理同色；玻璃感只保留在下方的卡片上 -->
+  <color name="home_header_bg">#F7F5FF</color>
+
+  <!-- 主屏流动底色的色斑：与下拉刷新指示器共用同一组品牌色，
+       蓝色直接取 colorPrimary，这里只补另外两色 -->
+  <color name="glass_blob_violet">#B48CFF</color>
+  <color name="glass_blob_cyan">#95DAED</color>
 
 </resources>

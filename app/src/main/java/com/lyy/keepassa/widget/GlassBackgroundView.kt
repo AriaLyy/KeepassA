@@ -41,7 +41,9 @@ class GlassBackgroundView @JvmOverloads constructor(
     val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.shader = shader }
   }
 
-  private val scrimPaint = Paint().apply { color = SCRIM_COLOR }
+  private val scrimPaint = Paint().apply { color = DEFAULT_SCRIM_COLOR }
+  private val topWashPaint = Paint()
+  private var topWashHeight = 0
   private var colors: List<Int> = emptyList()
   private var blobs: List<Blob> = emptyList()
   private var running = false
@@ -62,6 +64,26 @@ class GlassBackgroundView @JvmOverloads constructor(
       }
       Choreographer.getInstance().postFrameCallback(this)
     }
+  }
+
+  /**
+   * 色斑之上的白 scrim。默认 35% 白（详情页配方）。
+   * 场太淡时卡片透不出明度差，主页用更低的值让色斑真正显色。
+   */
+  fun setScrimColor(color: Int) {
+    scrimPaint.color = color
+    invalidate()
+  }
+
+  /**
+   * 顶部洗白带（状态栏高度）：头部 AppBarLayout 从状态栏下沿才开始，
+   * 状态栏那段露出的是未洗色的原场，和头部玻璃带接不上。
+   * 画一条与头部同色的洗白，让状态栏和头部连成一条（同色硬边界肉眼无缝）。
+   */
+  fun setTopWash(heightPx: Int, color: Int) {
+    topWashHeight = heightPx
+    topWashPaint.color = color
+    invalidate()
   }
 
   /**
@@ -103,6 +125,9 @@ class GlassBackgroundView @JvmOverloads constructor(
       canvas.restore()
     }
     canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), scrimPaint)
+    if (topWashHeight > 0) {
+      canvas.drawRect(0f, 0f, width.toFloat(), topWashHeight.toFloat(), topWashPaint)
+    }
   }
 
   override fun onAttachedToWindow() {
@@ -184,7 +209,7 @@ class GlassBackgroundView @JvmOverloads constructor(
 
   companion object {
     private const val FRAME_INTERVAL_MS = 33L
-    private val SCRIM_COLOR = 0x59FFFFFF.toInt()
+    private val DEFAULT_SCRIM_COLOR = 0x59FFFFFF.toInt()
     private val ANCHORS = arrayOf(
       0.20f to 0.22f,
       0.80f to 0.26f,

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主页专用条目卡。与 item_entry.xml 的唯一区别是视觉层：
+     主页铺了 GlassBackgroundView 流动色斑，卡片走真半透明玻璃 + 白描边、阴影归零；
+     其余三屏是白底，只能靠不透明 + 阴影。两套 id 一致，SimpleEntryAdapter 共用一份绑定逻辑 -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/entry_card_h"
+    android:layout_marginStart="@dimen/home_entry_card_inset"
+    android:layout_marginTop="@dimen/home_entry_card_gap"
+    android:layout_marginEnd="@dimen/home_entry_card_inset"
+    android:clickable="true"
+    android:descendantFocusability="blocksDescendants"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/home_entry_card_bg"
+    app:cardCornerRadius="@dimen/home_entry_card_radius"
+    app:cardElevation="@dimen/home_entry_card_elevation"
+    app:strokeColor="@color/home_entry_card_stroke"
+    app:strokeWidth="@dimen/home_entry_card_stroke_width"
+    >
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      >
+
+    <!-- favicon 一律进 chip 并内缩：原始图标有「自带底色铺满」和「透明底单色图形」两种语言，
+         直接按原尺寸排会把整列的视觉重量和色温打乱，容器统一了内容差异才不刺眼 -->
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/icon"
+        android:layout_width="@dimen/home_entry_card_icon"
+        android:layout_height="@dimen/home_entry_card_icon"
+        android:layout_marginStart="@dimen/home_entry_card_icon_padding"
+        android:background="@drawable/bg_home_entry_chip"
+        android:padding="@dimen/home_entry_chip_icon_inner"
+        android:scaleType="fitCenter"
+        android:transitionName="@string/transition_entry_icon"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_android"
+        />
+
+    <!-- 尾部：过期徽章 + TOTP 倒计时环。只显示环不显示码，避免主屏长期明文展示时效性凭证 -->
+    <LinearLayout
+        android:id="@+id/trail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/home_entry_card_icon_padding"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        >
+
+      <androidx.appcompat.widget.AppCompatTextView
+          android:id="@+id/exp_badge"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginEnd="8dp"
+          android:background="@drawable/bg_entry_expired_badge"
+          android:paddingStart="6dp"
+          android:paddingTop="3dp"
+          android:paddingEnd="6dp"
+          android:paddingBottom="3dp"
+          android:text="@string/entry_expired_badge"
+          android:textColor="@color/error_color"
+          android:textSize="@dimen/text_size_smallest"
+          android:visibility="gone"
+          />
+
+      <com.lyy.keepassa.widget.OtpCountdownRing
+          android:id="@+id/otp_ring"
+          android:layout_width="15dp"
+          android:layout_height="15dp"
+          android:visibility="gone"
+          />
+
+    </LinearLayout>
+
+    <androidx.constraintlayout.helper.widget.Flow
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:layout_marginStart="@dimen/home_entry_card_icon_padding"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/trail"
+        app:layout_constraintStart_toEndOf="@+id/icon"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_goneMarginEnd="@dimen/home_entry_card_icon_padding"
+        app:constraint_referenced_ids="title, desWrap"
+        />
+
+    <!-- 标题与副标题原来只差 1sp 且都不加粗，两行会糊成一片灰；这里靠字号差 + 字重拉开层级 -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:text="标题"
+        android:textColor="@color/text_black_color"
+        android:textSize="@dimen/text_size_big"
+        />
+
+    <LinearLayout
+        android:id="@+id/desWrap"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        >
+
+      <androidx.appcompat.widget.AppCompatImageView
+          android:id="@+id/des_icon"
+          android:layout_width="@dimen/home_entry_sub_icon"
+          android:layout_height="@dimen/home_entry_sub_icon"
+          android:layout_marginEnd="4dp"
+          app:tint="@color/text_gray_color"
+          app:srcCompat="@drawable/ic_sub_user"
+          />
+
+      <androidx.appcompat.widget.AppCompatTextView
+          android:id="@+id/des"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_weight="1"
+          android:ellipsize="end"
+          android:maxLines="1"
+          android:text="描述描述描述描述描述描述描述"
+          android:textColor="@color/text_gray_color"
+          android:textSize="@dimen/text_size_smaller"
+          />
+
+    </LinearLayout>
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

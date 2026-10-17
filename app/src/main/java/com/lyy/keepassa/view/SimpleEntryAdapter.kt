@@ -12,7 +12,9 @@ package com.lyy.keepassa.view
 import android.content.Context
 import android.graphics.Paint
 import android.view.View
+import android.widget.ImageView
 import android.widget.TextView
+import androidx.annotation.LayoutRes
 import androidx.appcompat.widget.AppCompatImageView
 import com.arialyy.frame.util.adapter.AbsHolder
 import com.arialyy.frame.util.adapter.AbsRVAdapter
@@ -26,15 +28,18 @@ import com.lyy.keepassa.util.IconUtil
 import com.lyy.keepassa.util.hasTOTP
 import com.lyy.keepassa.util.loadImg
 import com.lyy.keepassa.view.SimpleEntryAdapter.Holder
-import com.lyy.keepassa.widget.CountdownView
 import java.util.Date
 
 /**
  * list适配器
+ *
+ * 主页走 [R.layout.item_entry_home]（玻璃卡），其余屏走 [R.layout.item_entry]（白卡 + 阴影）。
+ * 两套布局的 id 一致，差异全在 XML 里，绑定逻辑只有这一份。
  */
 class SimpleEntryAdapter(
   context: Context,
-  data: List<SimpleItemEntity>
+  data: List<SimpleItemEntity>,
+  @LayoutRes private val layoutId: Int = R.layout.item_entry
 ) : AbsRVAdapter<SimpleItemEntity, Holder>(context, data) {
 
   override fun getViewHolder(
@@ -45,7 +50,7 @@ class SimpleEntryAdapter(
   }
 
   override fun setLayoutId(type: Int): Int {
-    return R.layout.item_entry
+    return layoutId
   }
 
   override fun bindData(
@@ -76,32 +81,14 @@ class SimpleEntryAdapter(
 
     holder.title.text = item.title
     holder.des.text = item.subTitle
+    holder.desIcon?.let {
+      it.setImageResource(item.subIcon)
+      it.visibility = if (item.subIcon == 0) View.GONE else View.VISIBLE
+    }
     holder.des.visibility = if (item.subTitle.isBlank()) View.GONE else View.VISIBLE
     holder.expBadge.visibility = if (isExpired) View.VISIBLE else View.GONE
     holder.otpRing.visibility = if (hasTotp) View.VISIBLE else View.GONE
-    holder.trail.visibility =
-      if (isExpired || hasTotp) View.VISIBLE else View.GONE
-
-    holder.hasTotp = hasTotp
-    if (hasTotp) {
-      holder.startRing()
-    }
-  }
-
-  /**
-   * CountdownView 在 onDetachedFromWindow 里会 cancel 掉自己的动画，
-   * 所以这里只需把 running 标记复位，重新 attach 时再拉起，不会出现两个动画叠加。
-   */
-  override fun onViewAttachedToWindow(holder: Holder) {
-    super.onViewAttachedToWindow(holder)
-    if (holder.hasTotp) {
-      holder.startRing()
-    }
-  }
-
-  override fun onViewDetachedFromWindow(holder: Holder) {
-    super.onViewDetachedFromWindow(holder)
-    holder.ringRunning = false
+    holder.trail.visibility = if (isExpired || hasTotp) View.VISIBLE else View.GONE
   }
 
   class Holder(view: View) : AbsHolder(view) {
@@ -110,18 +97,12 @@ class SimpleEntryAdapter(
     val des: TextView = view.findViewById(R.id.des)
     val trail: View = view.findViewById(R.id.trail)
     val expBadge: TextView = view.findViewById(R.id.exp_badge)
-    val otpRing: CountdownView = view.findViewById(R.id.otp_ring)
-    var hasTotp = false
-    var ringRunning = false
 
-    fun startRing() {
-      if (ringRunning) {
-        return
-      }
-      ringRunning = true
-      // 列表只显示倒计时环不显示令牌本身，避免主屏长期明文暴露时效性凭证
-      otpRing.startAnim(true) {}
-    }
+    // 两套布局里分别是饼和环，这里只切显隐，不需要知道具体类型
+    val otpRing: View = view.findViewById(R.id.otp_ring)
+
+    /** 副标题语义小图标，只有主页那套布局有 */
+    val desIcon: ImageView? = view.findViewById(R.id.des_icon)
   }
 }
 
@@ -129,4 +110,3 @@ private fun PwEntry.isExpired(): Boolean {
   val time = expiryTime ?: return false
   return expires() && time.before(Date(System.currentTimeMillis()))
 }
-
