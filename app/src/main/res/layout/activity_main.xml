@@ -31,12 +31,16 @@
         android:scaleType="fitEnd"
         />
 
+<!--  app:liftOnScroll="false" 修复闪烁问题   -->
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/head_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/home_header_bg"
         android:minHeight="48dp"
+        android:stateListAnimator="@null"
+        app:liftOnScroll="false"
+        app:elevation="0dp"
         >
 
       <FrameLayout
@@ -47,14 +51,14 @@
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="@dimen/home_toolbar_h"
             android:background="@color/transparent"
             />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/head_toolbar"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="@dimen/home_toolbar_h"
             android:clickable="true"
             android:descendantFocusability="blocksDescendants"
             android:focusable="true"

@@ -94,15 +94,19 @@
   <color name="home_entry_chip_bg">#99FFFFFF</color>
   <color name="home_entry_chip_stroke">#BFFFFFFF</color>
 
-  <!-- 主页 scrim：widget 默认的 35% 白会把三原色洗到和 62% 白卡片撞在一起
-       （真机实测卡片与底色 ΔL=0.3，卡片只剩描边可见），降到 10% 让场真正显色。
-       只作用于主页，详情页仍用 widget 默认值 -->
-  <color name="home_glass_scrim">#1AFFFFFF</color>
-  <!-- 主页头部（库名行 + tab）半透玻璃底，与卡片的明度差同一档 -->
-  <!-- 主页头部：不透明浅紫白。之前用 70% 半透白，但状态栏/库名行/tab 行三段
-       底下的色斑浓度不同，同一种洗色洗出来三段色值永远对不齐（用户要求色值一致）。
-       改为实色后三段物理同色；玻璃感只保留在下方的卡片上 -->
-  <color name="home_header_bg">#F7F5FF</color>
+  <!-- 主页 scrim：22% 白。10% 时色斑扫到高饱和相位会让整片场和玻璃卡一起变蓝
+       （2 倍速漂移下尤其明显），22% 把峰值压平——漂移靠 2 倍速的位置变化来读，
+       不靠颜色深浅。只作用于主页，详情页仍用 widget 默认 35% -->
+  <color name="home_glass_scrim">#38FFFFFF</color>
+  <!-- 顶部三段（状态栏/库名行/tab 行）共用的洗白带颜色：70% 白（真玻璃）。
+       画在玻璃层内部、高度覆盖整段头部，底部 40dp 渐隐进色斑场；
+       head_bar 与 TabLayout 自身透明，三段透出的都是同一块洗白带——
+       色值一致、滚动不闪、且保留玻璃感 -->
+  <color name="home_top_wash">#B3FFFFFF</color>
+  <!-- 主页头部：白天 head_bar 自身透明（顶部洗色由玻璃层的 topWash 统一画，
+       三段同一块洗白带，色值天然一致，滚动时库名行滑出露出的也是同一条，
+       不会闪）。夜间玻璃层隐藏，head_bar 需要自己的不透明深色底，见 values-night -->
+  <color name="home_header_bg">#00000000</color>
 
   <!-- 主屏流动底色的色斑：与下拉刷新指示器共用同一组品牌色，
        蓝色直接取 colorPrimary，这里只补另外两色 -->

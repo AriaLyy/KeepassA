@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RadialGradient
+import android.graphics.LinearGradient
 import android.graphics.Shader
 import android.os.SystemClock
 import android.provider.Settings
@@ -44,6 +45,7 @@ class GlassBackgroundView @JvmOverloads constructor(
   private val scrimPaint = Paint().apply { color = DEFAULT_SCRIM_COLOR }
   private val topWashPaint = Paint()
   private var topWashHeight = 0
+  private var blobPeriodScale = 1f
   private var colors: List<Int> = emptyList()
   private var blobs: List<Blob> = emptyList()
   private var running = false
@@ -76,13 +78,34 @@ class GlassBackgroundView @JvmOverloads constructor(
   }
 
   /**
-   * 顶部洗白带（状态栏高度）：头部 AppBarLayout 从状态栏下沿才开始，
-   * 状态栏那段露出的是未洗色的原场，和头部玻璃带接不上。
-   * 画一条与头部同色的洗白，让状态栏和头部连成一条（同色硬边界肉眼无缝）。
+   * 顶部洗白带（状态栏 + 库名行 + tab 行整段）：head_bar 与 TabLayout 自身透明，
+   * 三段透出的都是这同一块洗白带——色值一致、列表滚动时库名行滑出露出的也是它。
+   * [fadePx] 为底部渐隐长度：洗白带下缘渐隐进色斑场，避免与卡片区形成硬色阶。
    */
-  fun setTopWash(heightPx: Int, color: Int) {
+  fun setTopWash(heightPx: Int, color: Int, fadePx: Int = 0) {
     topWashHeight = heightPx
-    topWashPaint.color = color
+    if (fadePx > 0 && heightPx > fadePx) {
+      topWashPaint.shader = LinearGradient(
+        0f, (heightPx - fadePx).toFloat(), 0f, heightPx.toFloat(),
+        color, 0x00000000, Shader.TileMode.CLAMP
+      )
+    } else {
+      topWashPaint.shader = null
+      topWashPaint.color = color
+    }
+    invalidate()
+  }
+
+  /**
+   * 色斑漂移速度倍率：>1 更快。默认 1（详情页节奏）；
+   * 首页场大部分被卡片盖住，可见区域小，需要更快的漂移才读得出"在动"。
+   */
+  fun setBlobPeriodScale(scale: Float) {
+    if (scale == blobPeriodScale) {
+      return
+    }
+    blobPeriodScale = scale
+    buildBlobs()
     invalidate()
   }
 
@@ -104,6 +127,8 @@ class GlassBackgroundView @JvmOverloads constructor(
   override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
     super.onSizeChanged(w, h, oldw, oldh)
     buildBlobs()
+    // 布局完成后色斑才可用，此时补一次启动：兜住首次启动的可见性/时序竞态
+    start()
   }
 
   override fun onDraw(canvas: Canvas) {
@@ -156,7 +181,7 @@ class GlassBackgroundView @JvmOverloads constructor(
     }
     val radius = maxOf(width, height) * 0.42f
     blobs = colors.take(ANCHORS.size).mapIndexed { i, color ->
-      val speed = (2.0 * PI / PERIODS[i % PERIODS.size]).toFloat()
+      val speed = (2.0 * PI / PERIODS[i % PERIODS.size] * blobPeriodScale).toFloat()
       val phase = i * 2.1f
       Blob(
         baseX = width * ANCHORS[i].first,
@@ -183,7 +208,10 @@ class GlassBackgroundView @JvmOverloads constructor(
   }
 
   private fun start() {
-    if (running || blobs.isEmpty() || isRemoveAnimationsEnabled()) {
+    // 不检查 blobs 是否为空：首次启动时 onVisibilityChanged(false→true) 的时序
+    // 早于 onSizeChanged，这里若被空 blobs 拦下，动画循环会死掉且不再有人
+    // 重新拉起（表现就是"只有第一次启动光斑不动"）。空转的 invalidate 无害。
+    if (running || isRemoveAnimationsEnabled()) {
       return
     }
     running = true
