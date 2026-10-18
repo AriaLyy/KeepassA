@@ -1,3 +1,18 @@
+### 3.2.0 (2026/10/18)
+* new: Detail page background is now a dynamic frosted glass tinted by the entry icon; text switches between black and white on its own
+* new: Home list, group detail and the create/edit entry screens share one glass-card style; status bar and header blend into the same glass band
+* new: Redesigned password generator — monospaced password you can select and copy, plus a weak/fair/strong strength bar
+* new: Home entry cards show an "Expired" badge and a TOTP countdown ring; subtitles get a small semantic icon
+* opt: Password length slider corrected to 4-128, synced both ways with the input field and clamped when out of range
+* opt: Search dialog now uses an opaque white panel with a pill input field; stray underlines removed
+* opt: On 360dp screens the Generate button and OTP ring moved inline into the field row, ending the horizontal overflow
+* fix: System Back button did nothing on the detail page
+* fix: Cloud sync crashed while comparing entries holding an empty protected string, aborting the upload (#125)
+* fix: A TOTP added by scan or manual entry showed no token until the entry was saved (#125)
+* fix: Inconsistent gaps between list cards, some sitting flush against each other
+* fix: Background animation never started on the first launch
+
+
 ### 3.1.0 (2026/07/22)
 * new: Delete custom strings from entry advanced attributes; auto-save and sync to cloud on deletion
 * opt: targetSdk upgraded to API 36

@@ -1,3 +1,18 @@
+### 3.2.0 (2026/10/18)
+* Neu: Dynamischer Milchglas-Hintergrund auf der Detailseite, eingefärbt vom Eintragungssymbol; Text wechselt automatisch zwischen Schwarz und Weiß
+* Neu: Startliste, Gruppendetail sowie Anlegen/Bearbeiten eines Eintrags verwenden einheitliche Glaskarten; Statusleiste und Kopfbereich bilden ein durchgehendes Glasband
+* Neu: Neuer Passwortgenerator — Passwort in Monospace, markier- und kopierbar, mit Stärkebalken (schwach/normal/stark)
+* Neu: Eintragskarten der Startliste zeigen ein Badge „Abgelaufen" und einen TOTP-Countdown-Ring; Untertitel erhalten ein kleines Bedeutungssymbol
+* Opt: Slider für die Passwortlänge auf 4-128 korrigiert, bidirektional mit dem Eingabefeld synchronisiert und außerhalb des Bereichs begrenzt
+* Opt: Suchdialog mit undurchsichtig weißem Panel und Eingabe-Pille; überflüssige Unterstreichungen entfernt
+* Opt: Auf 360-dp-Bildschirmen sitzen „Generieren"-Schaltfläche und OTP-Ring nun inline im Feld, kein horizontaler Überlauf mehr
+* Fix: System-Zurück-Taste reagierte auf der Detailseite nicht
+* Fix: Cloud-Abgleich stürzte beim Vergleichen von Einträgen mit leerer geschützter Zeichenkette ab und brach den Upload ab (#125)
+* Fix: Ein per Scan oder manuell hinzugefügtes TOTP zeigte den Code erst nach dem Speichern (#125)
+* Fix: Uneinheitliche Abstände zwischen Listenkarten, einzelne Karten klebten aneinander
+* Fix: Hintergrund-Animation startete beim ersten App-Aufruf nicht
+
+
 ### 3.1.0 (2026/07/22)
 * Neu: Benutzerdefinierte Zeichenfolgen aus den erweiterten Eigenschaften eines Eintrags löschen; beim Löschen automatisch speichern und mit der Cloud synchronisieren
 * Opt: targetSdk auf API 36 aktualisiert
