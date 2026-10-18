@@ -40,7 +40,7 @@ internal class CreateEntryHandler(val context: CreateEntryActivity) : ICreateHan
     binding.tlUrl.visibility = View.GONE
     binding.tlNote.visibility = View.GONE
     binding.tlTag.visibility = View.GONE
-    binding.groupOtp.isVisible = false
+    binding.rowOtp.isVisible = false
 
     // 自动填充保存场景:从 onSaveRequest 链路带过来的预填用户名/密码
     // (DB 锁定时经 LauncherActivity/QuickUnlockActivity 解锁后转交,或 DB 已解锁时直接进入)

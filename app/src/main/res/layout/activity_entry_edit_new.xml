@@ -3,401 +3,501 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     >
-  <LinearLayout
+  <androidx.constraintlayout.widget.ConstraintLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:background="@color/white"
-      android:orientation="vertical"
+      android:background="@color/background_color"
+      android:clipToPadding="false"
       >
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/topAppBar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/white"
-        app:navigationIcon="@drawable/ic_up"
-        app:subtitleTextAppearance="@style/Toolbar.SubTitleText"
-        app:theme="@style/ToolbarMenuTheme"
-        app:titleTextAppearance="@style/Toolbar.TitleText"
-        />
-
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
+    <com.lyy.keepassa.widget.GlassBackgroundView
+        android:id="@+id/ivBlur"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/background_color"
+        app:layout_constraintTop_toTopOf="parent"
+        />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent"
         >
-      <com.google.android.material.appbar.AppBarLayout
-          android:id="@+id/appBarLayout"
+
+      <com.google.android.material.appbar.MaterialToolbar
+          android:id="@+id/topAppBar"
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
-          android:background="@color/background_color"
-          app:elevation="0dp"
-          >
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:layout_scrollFlags="scroll|enterAlways|snap|snapMargins"
-            >
-
-          <androidx.appcompat.widget.AppCompatImageView
-              android:id="@+id/ivHeadBg"
-              android:layout_width="match_parent"
-              android:layout_height="180dp"
-              app:layout_constraintStart_toStartOf="parent"
-              app:layout_constraintTop_toTopOf="parent"
-              />
-
-
-          <com.google.android.material.imageview.ShapeableImageView
-              android:id="@+id/ivIcon"
-              android:layout_width="120dp"
-              android:layout_height="120dp"
-              android:background="@color/color_444E85DB"
-              android:scaleType="centerCrop"
-              android:src="@drawable/ic_baseline_photo_camera_24_inset"
-              app:layout_constraintBottom_toBottomOf="@+id/ivHeadBg"
-              app:layout_constraintEnd_toEndOf="@id/ivHeadBg"
-              app:layout_constraintStart_toStartOf="@id/ivHeadBg"
-              app:layout_constraintTop_toTopOf="@+id/ivHeadBg"
-              app:shapeAppearance="@style/CircleStyle"
-              />
-
-          <com.lyy.keepassa.widget.BubbleTextView
-              android:id="@+id/tvEdit"
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
-              android:layout_marginTop="8dp"
-              android:gravity="center_vertical"
-              android:text="@string/icon_change"
-              android:textColor="@color/text_black_color"
-              android:textFontWeight="400"
-              android:textSize="@dimen/text_size_smallest"
-              app:layout_constraintEnd_toEndOf="@+id/ivIcon"
-              app:layout_constraintStart_toStartOf="@+id/ivIcon"
-              app:layout_constraintTop_toBottomOf="@+id/ivIcon"
-              app:left_icon="@drawable/ic_baseline_edit_24"
-              app:icon_size="18dp"
-              />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-      </com.google.android.material.appbar.AppBarLayout>
-
-      <androidx.core.widget.NestedScrollView
-          android:id="@+id/scroll"
-          android:layout_width="match_parent"
-          android:layout_height="match_parent"
-          android:layout_marginTop="12dp"
-          android:fillViewport="true"
-          app:layout_behavior="@string/appbar_scrolling_view_behavior"
-          >
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:layout_marginStart="16dp"
-            >
-
-          <com.google.android.material.textfield.TextInputLayout
-              android:id="@+id/tlTitle"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              app:endIconMode="clear_text"
-              app:startIconDrawable="@drawable/ic_title_24px"
-              >
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/hint_input_title"
-                android:imeOptions="actionNext"
-                tools:text="标题"
-                style="@style/KpaEditTextStyleNew"
-                />
-
-          </com.google.android.material.textfield.TextInputLayout>
-
-
-          <com.google.android.material.textfield.TextInputLayout
-              android:id="@+id/tlUser"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              app:startIconDrawable="@drawable/ic_user"
-              app:startIconTint="@color/color_icon_grey"
-              style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-              >
-
-            <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                android:id="@+id/edUser"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/hint_input_user_name"
-                android:imeOptions="actionNext"
-                app:backgroundTint="?attr/colorPrimary"
-                tools:text="用户名"
-                style="@style/KpaEditTextStyleNew"
-                />
-
-          </com.google.android.material.textfield.TextInputLayout>
-
-          <androidx.appcompat.widget.AppCompatImageView
-              android:id="@+id/ivGeneratePw"
-              android:layout_width="36dp"
-              android:layout_height="36dp"
-              android:layout_marginTop="14dp"
-              app:layout_constraintEnd_toEndOf="parent"
-              app:layout_constraintTop_toTopOf="@+id/tlPass"
-              app:srcCompat="@drawable/ic_baseline_casino_24"
-              />
-
-          <com.google.android.material.textfield.TextInputLayout
-              android:id="@+id/tlPass"
-              android:layout_width="330dp"
-              android:layout_height="wrap_content"
-              app:layout_constraintStart_toStartOf="parent"
-              app:counterOverflowTextAppearance="@style/InputEditTextErrorStyle"
-              app:counterTextAppearance="@style/InputEditTextOverAppearance"
-              app:errorEnabled="true"
-              app:errorTextAppearance="@style/InputEditTextErrorStyle"
-              app:helperText="@string/helper_create_pass"
-              app:helperTextTextColor="@color/text_gray_color"
-              app:passwordToggleEnabled="true"
-              app:endIconTintMode="multiply"
-              app:endIconTint="@color/color_icon_grey"
-              app:startIconDrawable="@drawable/ic_password"
-              app:startIconTint="@color/color_icon_grey"
-              >
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edPassword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/password"
-                android:imeOptions="actionNext"
-                android:inputType="textPassword"
-                tools:text="1234"
-                style="@style/KpaEditTextStyleNew"
-                />
-
-          </com.google.android.material.textfield.TextInputLayout>
-
-          <com.google.android.material.textfield.TextInputLayout
-              android:id="@+id/tlConfirm"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              app:helperTextTextColor="@color/text_gray_color"
-              app:hintTextAppearance="@style/InputEditTextHintStyle"
-              app:startIconDrawable="@drawable/ic_baseline_confirmation_number_24"
-              app:startIconTint="@color/color_icon_grey"
-              >
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/tvConfirm"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/hint_enter_password"
-                android:imeOptions="actionDone"
-                android:inputType="textPassword"
-                tools:text="标题"
-                style="@style/KpaEditTextStyleNew"
-                />
-          </com.google.android.material.textfield.TextInputLayout>
-
-          <com.google.android.material.textfield.TextInputLayout
-              android:id="@+id/tlUrl"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:visibility="gone"
-              tools:visibility="visible"
-              app:startIconDrawable="@drawable/ic_baseline_link_24"
-              app:startIconTint="@color/color_icon_grey"
-              >
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edUrl"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/hint_input_url"
-                android:imeOptions="actionNext"
-                style="@style/KpaEditTextStyleNew"
-                />
-
-          </com.google.android.material.textfield.TextInputLayout>
-
-          <com.google.android.material.textfield.TextInputLayout
-              android:id="@+id/tlNote"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:visibility="gone"
-              tools:visibility="visible"
-              app:startIconDrawable="@drawable/ic_notice"
-              app:startIconTint="@color/color_icon_grey"
-              >
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edNote"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="@string/notice"
-                android:imeOptions="actionNext"
-                tools:text="Side sheets that are modal on mobile, due to limited screen width, can become standard side sheets on tablet and desktop. The reverse is also true."
-                style="@style/KpaEditTextMultiLineStyleNew"
-                />
-
-          </com.google.android.material.textfield.TextInputLayout>
-
-
-          <com.google.android.material.textfield.TextInputLayout
-              android:id="@+id/tlOTP"
-              android:layout_width="330dp"
-              android:layout_height="wrap_content"
-              app:layout_constraintStart_toStartOf="parent"
-              app:counterOverflowTextAppearance="@style/InputEditTextErrorStyle"
-              app:counterTextAppearance="@style/InputEditTextOverAppearance"
-              app:helperTextTextColor="@color/text_gray_color"
-              app:passwordToggleEnabled="true"
-              app:endIconTintMode="multiply"
-              app:endIconTint="@color/color_icon_grey"
-              app:startIconDrawable="@drawable/ic_password"
-              app:startIconTint="@color/color_icon_grey"
-              >
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edOtp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:cursorVisible="false"
-                android:focusable="false"
-                android:focusableInTouchMode="false"
-                android:hint="@string/totp"
-                android:imeOptions="actionNext"
-                android:inputType="textPassword"
-                tools:text="1234"
-                style="@style/KpaEditTextStyleNew"
-                />
-
-          </com.google.android.material.textfield.TextInputLayout>
-
-          <com.lyy.keepassa.widget.pb.RoundProgressBarWidthNumber
-              android:id="@+id/pbRound"
-              android:layout_width="36dp"
-              android:layout_height="36dp"
-              app:layout_constraintBottom_toBottomOf="@+id/tlOTP"
-              app:layout_constraintEnd_toEndOf="parent"
-              app:layout_constraintTop_toTopOf="@+id/tlOTP"
-              app:radius="8dp"
-              app:progress_text_color="@color/text_blue_color"
-              app:progress_text_size="12sp"
-              app:progress_show_percent="false"
-              app:progress_unreached_bar_height="1dp"
-              />
-
-          <androidx.constraintlayout.widget.Group
-              android:id="@+id/groupOtp"
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
-              android:visibility="gone"
-              tools:visibility="visible"
-              app:constraint_referenced_ids="tlOTP, pbRound"
-              />
-
-          <com.google.android.material.textfield.TextInputLayout
-              android:id="@+id/tlTag"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:visibility="gone"
-              tools:visibility="visible"
-              app:startIconDrawable="@drawable/ic_tag"
-              app:startIconTint="@color/color_icon_grey"
-              app:endIconDrawable="@drawable/ic_baseline_arrow_drop_down_24"
-              >
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edTag"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:cursorVisible="false"
-                android:focusable="false"
-                android:focusableInTouchMode="false"
-                android:hint="@string/tag"
-                android:imeOptions="actionNext"
-                android:text=" "
-                style="@style/KpaEditTextStyleNew"
-                />
-
-          </com.google.android.material.textfield.TextInputLayout>
-
-          <com.google.android.material.textfield.TextInputLayout
-              android:id="@+id/tlLoseTime"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:visibility="gone"
-              tools:visibility="visible"
-              app:startIconDrawable="@drawable/ic_lose_time"
-              app:startIconTint="@color/color_icon_grey"
-              app:endIconDrawable="@drawable/ic_baseline_arrow_drop_down_24"
-              >
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edLoseTime"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:cursorVisible="false"
-                android:focusable="false"
-                android:focusableInTouchMode="false"
-                android:hint="@string/lose_time"
-                android:imeOptions="actionNext"
-                android:text=" "
-                style="@style/KpaEditTextStyleNew"
-                />
-
-          </com.google.android.material.textfield.TextInputLayout>
-
-          <com.lyy.keepassa.view.create.entry.CreateStrCard
-              android:id="@+id/cardStr"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:visibility="gone"
-              tools:visibility="visible"
-              />
-
-          <com.lyy.keepassa.view.create.entry.CreateFileCard
-              android:id="@+id/cardFile"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:visibility="gone"
-              tools:visibility="visible"
-              />
-
-          <androidx.constraintlayout.helper.widget.Flow
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
-              android:orientation="vertical"
-              app:layout_constraintStart_toStartOf="parent"
-              app:layout_constraintTop_toTopOf="parent"
-              app:flow_verticalGap="12dp"
-              app:constraint_referenced_ids="tlTitle, tlUser, tlPass, tlConfirm, tlUrl, tlNote, tlOTP, tlTag, tlLoseTime, cardStr, cardFile"
-              />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-      </androidx.core.widget.NestedScrollView>
-
-      <com.google.android.material.floatingactionbutton.FloatingActionButton
-          android:id="@+id/btnAddMore"
-          android:layout_width="wrap_content"
-          android:layout_height="wrap_content"
-          android:layout_gravity="end|bottom"
-          android:layout_margin="16dp"
-          android:contentDescription="@string/add_more"
-          app:backgroundTint="@color/colorPrimary"
-          app:srcCompat="@drawable/ic_add_24px"
-          app:rippleColor="@color/colorPrimary"
+          android:background="@color/transparent"
+          app:navigationIcon="@drawable/ic_up"
+          app:subtitleTextAppearance="@style/Toolbar.SubTitleText"
+          app:theme="@style/ToolbarMenuTheme"
+          app:titleTextAppearance="@style/Toolbar.TitleText"
           />
 
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
-  </LinearLayout>
+      <androidx.coordinatorlayout.widget.CoordinatorLayout
+          android:layout_width="match_parent"
+          android:layout_height="0dp"
+          android:layout_weight="1"
+          android:background="@color/transparent"
+          >
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBarLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/transparent"
+            app:elevation="0dp"
+            >
+
+          <androidx.constraintlayout.widget.ConstraintLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:background="@color/transparent"
+              app:layout_scrollFlags="scroll|enterAlways|snap|snapMargins"
+              >
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivIcon"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/color_444E85DB"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_baseline_photo_camera_24_inset"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearance="@style/CircleStyle"
+                />
+
+            <com.lyy.keepassa.widget.BubbleTextView
+                android:id="@+id/tvEdit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:text="@string/icon_change"
+                android:textColor="@color/text_black_color"
+                android:textFontWeight="400"
+                android:textSize="@dimen/text_size_smallest"
+                app:layout_constraintEnd_toEndOf="@+id/ivIcon"
+                app:layout_constraintStart_toStartOf="@+id/ivIcon"
+                app:layout_constraintTop_toBottomOf="@+id/ivIcon"
+                app:left_icon="@drawable/ic_baseline_edit_24"
+                app:icon_size="18dp"
+                />
+
+          </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="12dp"
+            android:background="@color/transparent"
+            android:fillViewport="true"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior"
+            >
+
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_marginStart="16dp"
+              android:layout_marginEnd="16dp"
+              android:orientation="vertical"
+              >
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBase"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checkable="false"
+                android:clickable="false"
+                app:cardBackgroundColor="@color/transparent"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                style="?attr/materialCardViewElevatedStyle"
+                >
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:orientation="vertical"
+                  android:padding="16dp"
+                  >
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tlTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:endIconMode="clear_text"
+                    app:startIconDrawable="@drawable/ic_title_24px"
+                    style="@style/EditEntryField"
+                    >
+
+                  <com.google.android.material.textfield.TextInputEditText
+                      android:id="@+id/title"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:hint="@string/hint_input_title"
+                      android:imeOptions="actionNext"
+                      tools:text="标题"
+                      android:background="@null"
+                      style="@style/KpaEditTextStyleNew"
+                      />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tlUser"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:startIconDrawable="@drawable/ic_user"
+                    app:startIconTint="@color/color_icon_grey"
+                    style="@style/EditEntryFieldDropdown"
+                    >
+
+                  <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                      android:id="@+id/edUser"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:hint="@string/hint_input_user_name"
+                      android:imeOptions="actionNext"
+                      tools:text="用户名"
+                      android:background="@null"
+                      style="@style/KpaEditTextStyleNew"
+                      />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+              </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:checkable="false"
+                android:clickable="false"
+                app:cardBackgroundColor="@color/transparent"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                style="?attr/materialCardViewElevatedStyle"
+                >
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:orientation="vertical"
+                  android:padding="16dp"
+                  >
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    >
+
+                  <com.google.android.material.textfield.TextInputLayout
+                      android:id="@+id/tlPass"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      app:counterOverflowTextAppearance="@style/InputEditTextErrorStyle"
+                      app:counterTextAppearance="@style/InputEditTextOverAppearance"
+                      app:errorEnabled="true"
+                      app:errorTextAppearance="@style/InputEditTextErrorStyle"
+                      app:helperText="@string/helper_create_pass"
+                      app:helperTextTextColor="@color/text_gray_color"
+                      app:passwordToggleEnabled="true"
+                      app:endIconTintMode="multiply"
+                      app:endIconTint="@color/color_icon_grey"
+                      app:startIconDrawable="@drawable/ic_password"
+                      app:startIconTint="@color/color_icon_grey"
+                      style="@style/EditEntryField"
+                      >
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/password"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPassword"
+                        tools:text="1234"
+                        android:background="@null"
+                        style="@style/KpaEditTextStyleNew"
+                        />
+
+                  </com.google.android.material.textfield.TextInputLayout>
+
+                  <androidx.appcompat.widget.AppCompatImageView
+                      android:id="@+id/ivGeneratePw"
+                      android:layout_width="36dp"
+                      android:layout_height="36dp"
+                      android:layout_gravity="top"
+                      android:layout_marginStart="8dp"
+                      android:layout_marginTop="14dp"
+                      app:srcCompat="@drawable/ic_baseline_casino_24"
+                      />
+
+                </LinearLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tlConfirm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:helperTextTextColor="@color/text_gray_color"
+                    app:hintTextAppearance="@style/InputEditTextHintStyle"
+                    app:startIconDrawable="@drawable/ic_baseline_confirmation_number_24"
+                    app:startIconTint="@color/color_icon_grey"
+                    style="@style/EditEntryField"
+                    >
+
+                  <com.google.android.material.textfield.TextInputEditText
+                      android:id="@+id/tvConfirm"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:hint="@string/hint_enter_password"
+                      android:imeOptions="actionDone"
+                      android:inputType="textPassword"
+                      tools:text="标题"
+                      android:background="@null"
+                      style="@style/KpaEditTextStyleNew"
+                      />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+              </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardMore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:checkable="false"
+                android:clickable="false"
+                android:visibility="gone"
+                tools:visibility="visible"
+                app:cardBackgroundColor="@color/transparent"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                style="?attr/materialCardViewElevatedStyle"
+                >
+
+              <LinearLayout
+                  android:layout_width="match_parent"
+                  android:layout_height="wrap_content"
+                  android:orientation="vertical"
+                  android:padding="16dp"
+                  >
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tlUrl"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    app:startIconDrawable="@drawable/ic_baseline_link_24"
+                    app:startIconTint="@color/color_icon_grey"
+                    style="@style/EditEntryField"
+                    >
+
+                  <com.google.android.material.textfield.TextInputEditText
+                      android:id="@+id/edUrl"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:hint="@string/hint_input_url"
+                      android:imeOptions="actionNext"
+                      android:inputType="textUri"
+                      android:background="@null"
+                      style="@style/KpaEditTextStyleNew"
+                      />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tlNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    app:startIconDrawable="@drawable/ic_notice"
+                    app:startIconTint="@color/color_icon_grey"
+                    style="@style/EditEntryField"
+                    >
+
+                  <com.google.android.material.textfield.TextInputEditText
+                      android:id="@+id/edNote"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:hint="@string/notice"
+                      android:imeOptions="actionNext"
+                      tools:text="Side sheets that are modal on mobile, due to limited screen width, can become standard side sheets on tablet and desktop. The reverse is also true."
+                      android:background="@null"
+                      style="@style/KpaEditTextMultiLineStyleNew"
+                      />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:id="@+id/rowOtp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    >
+
+                  <com.google.android.material.textfield.TextInputLayout
+                      android:id="@+id/tlOTP"
+                      android:layout_width="0dp"
+                      android:layout_height="wrap_content"
+                      android:layout_weight="1"
+                      app:counterOverflowTextAppearance="@style/InputEditTextErrorStyle"
+                      app:counterTextAppearance="@style/InputEditTextOverAppearance"
+                      app:helperTextTextColor="@color/text_gray_color"
+                      app:passwordToggleEnabled="true"
+                      app:endIconTintMode="multiply"
+                      app:endIconTint="@color/color_icon_grey"
+                      app:startIconDrawable="@drawable/ic_password"
+                      app:startIconTint="@color/color_icon_grey"
+                      style="@style/EditEntryField"
+                      >
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edOtp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:cursorVisible="false"
+                        android:focusable="false"
+                        android:focusableInTouchMode="false"
+                        android:hint="@string/totp"
+                        android:imeOptions="actionNext"
+                        android:inputType="textPassword"
+                        tools:text="1234"
+                        android:background="@null"
+                        style="@style/KpaEditTextStyleNew"
+                        />
+
+                  </com.google.android.material.textfield.TextInputLayout>
+
+                  <com.lyy.keepassa.widget.pb.RoundProgressBarWidthNumber
+                      android:id="@+id/pbRound"
+                      android:layout_width="36dp"
+                      android:layout_height="36dp"
+                      android:layout_gravity="center_vertical"
+                      android:layout_marginStart="8dp"
+                      app:radius="8dp"
+                      app:progress_text_color="@color/text_blue_color"
+                      app:progress_text_size="12sp"
+                      app:progress_show_percent="false"
+                      app:progress_unreached_bar_height="1dp"
+                      />
+
+                </LinearLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tlTag"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    app:startIconDrawable="@drawable/ic_tag"
+                    app:startIconTint="@color/color_icon_grey"
+                    app:endIconDrawable="@drawable/ic_baseline_arrow_drop_down_24"
+                    style="@style/EditEntryField"
+                    >
+
+                  <com.google.android.material.textfield.TextInputEditText
+                      android:id="@+id/edTag"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:cursorVisible="false"
+                      android:focusable="false"
+                      android:focusableInTouchMode="false"
+                      android:hint="@string/tag"
+                      android:imeOptions="actionNext"
+                      android:text=" "
+                      android:background="@null"
+                      style="@style/KpaEditTextStyleNew"
+                      />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tlLoseTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    app:startIconDrawable="@drawable/ic_lose_time"
+                    app:startIconTint="@color/color_icon_grey"
+                    app:endIconDrawable="@drawable/ic_baseline_arrow_drop_down_24"
+                    style="@style/EditEntryField"
+                    >
+
+                  <com.google.android.material.textfield.TextInputEditText
+                      android:id="@+id/edLoseTime"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:cursorVisible="false"
+                      android:focusable="false"
+                      android:focusableInTouchMode="false"
+                      android:hint="@string/lose_time"
+                      android:imeOptions="actionNext"
+                      android:text=" "
+                      android:background="@null"
+                      style="@style/KpaEditTextStyleNew"
+                      />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+              </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.lyy.keepassa.view.create.entry.CreateStrCard
+                android:id="@+id/cardStr"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                tools:visibility="visible"
+                />
+
+            <com.lyy.keepassa.view.create.entry.CreateFileCard
+                android:id="@+id/cardFile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                tools:visibility="visible"
+                />
+
+          </LinearLayout>
+
+        </androidx.core.widget.NestedScrollView>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btnAddMore"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|bottom"
+            android:layout_margin="16dp"
+            android:contentDescription="@string/add_more"
+            app:backgroundTint="@color/colorPrimary"
+            app:srcCompat="@drawable/ic_add_24px"
+            app:rippleColor="@color/colorPrimary"
+            />
+
+      </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </LinearLayout>
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

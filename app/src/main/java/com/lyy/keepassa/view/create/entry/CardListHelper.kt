@@ -8,11 +8,31 @@
 package com.lyy.keepassa.view.create.entry
 
 import android.animation.ObjectAnimator
+import android.graphics.drawable.GradientDrawable
+import android.view.View
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.animation.doOnEnd
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.lyy.keepassa.databinding.LayoutEntryCreateStrCardBinding
 import com.lyy.keepassa.util.doClick
+import com.lyy.keepassa.widget.toPx
+
+/**
+ * 自定义字段/附件卡是裸 ConstraintLayout，玻璃化后由代码涂底色：
+ * 与 MaterialCardView 卡片同配方（12dp 圆角 + 同色描边）
+ */
+internal fun View.setGlassCardTint(
+  fillColor: Int,
+  strokeColor: Int,
+  strokeWidthPx: Int
+) {
+  background = GradientDrawable().apply {
+    shape = GradientDrawable.RECTANGLE
+    cornerRadius = 12.toPx().toFloat()
+    setColor(fillColor)
+    setStroke(strokeWidthPx, strokeColor)
+  }
+}
 
 /**
  * @Author laoyuyu

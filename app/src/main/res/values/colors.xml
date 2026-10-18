@@ -2,6 +2,8 @@
 <resources>
   <color name="background_color">#FFFFFF</color>
   <color name="text_black_color">#333333</color>
+  <!-- 编辑条目页顶部洗白带：玻璃层铺到状态栏底下后，顶部这条用 70% 白压住色斑，与主页同款做法 -->
+  <color name="edit_top_wash">#B3FFFFFF</color>
 
   <!--  https://blog.csdn.net/qq_31001287/article/details/60867484-->
   <color name="colorPrimary">#4E85DB</color>  <!--状态栏-->

@@ -12,6 +12,9 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.IntentSender
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
@@ -21,6 +24,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.app.ActivityOptionsCompat
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.ColorUtils
+import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
@@ -31,6 +37,7 @@ import com.alibaba.android.arouter.facade.annotation.Route
 import com.alibaba.android.arouter.launcher.ARouter
 import com.arialyy.frame.router.Routerfit
 import com.arialyy.frame.util.ResUtil
+import com.blankj.utilcode.util.BarUtils
 import com.keepassdroid.database.PwGroupId
 import com.keepassdroid.database.PwGroupIdV4
 import com.keepassdroid.database.PwEntryV4
@@ -50,9 +57,11 @@ import com.lyy.keepassa.entity.TagBean
 import com.lyy.keepassa.entity.TrayTotpBean
 import com.lyy.keepassa.entity.toOtpStringMap
 import com.lyy.keepassa.router.DialogRouter
+import com.lyy.keepassa.util.GlassPalette
 import com.lyy.keepassa.util.IconUtil
 import com.lyy.keepassa.util.KdbUtil
 import com.lyy.keepassa.util.KeepassAUtil
+import com.lyy.keepassa.util.KpaUtil
 import com.lyy.keepassa.util.doClick
 import com.lyy.keepassa.util.handleBottomEdge
 import com.lyy.keepassa.util.hasTOTP
@@ -212,6 +221,99 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
     }
   }
 
+  /**
+   * 玻璃层要铺到状态栏底下：BaseActivity 把 root 下推了一个状态栏高度，
+   * 这里用负 margin 抵回来（root 已 clipToPadding=false），顶部再盖一条与主页同款的洗白带，
+   * 避免状态栏那一段露出裸底色或与下方色斑形成硬色阶。
+   */
+  private fun setupGlassTopEdge() {
+    binding.ivBlur.updateLayoutParams<ConstraintLayout.LayoutParams> {
+      topMargin = -BarUtils.getStatusBarHeight()
+    }
+    binding.topAppBar.doOnLayout { bar ->
+      binding.ivBlur.setTopWash(
+        BarUtils.getStatusBarHeight() + bar.height,
+        ContextCompat.getColor(this, R.color.edit_top_wash),
+        resources.getDimensionPixelSize(R.dimen.edit_top_wash_fade)
+      )
+    }
+  }
+
+  /**
+   * 玻璃背景 + 卡片涂色，与详情页同一配方（见 GlassPalette）。
+   * 夜间模式不做玻璃背景（详情页定案），只上实色卡片。
+   */
+  private fun handleBg() {
+    val night = KpaUtil.isNightMode()
+    binding.ivBlur.isVisible = !night
+    lifecycleScope.launch {
+      if (!night) {
+        binding.ivBlur.setColors(
+          GlassPalette.glassColors(this@CreateEntryActivity, iconDrawableForPalette())
+        )
+      }
+      applyCardTint(cardColorPair())
+    }
+  }
+
+  /**
+   * 当前图标对应的可提色 drawable；新建条目还没选图标时返回 null（退回固定色板）
+   */
+  private fun iconDrawableForPalette(): Drawable? {
+    if (module.customIcon?.imageData?.isNotEmpty() == true) {
+      return IconUtil.convertCustomIcon2Drawable(this, module.customIcon!!)
+    }
+    if (module.icon.iconId != 0) {
+      return ResUtil.getDrawable(IconUtil.getIconById(module.icon.iconId))
+    }
+    return null
+  }
+
+  /**
+   * 卡片底色只认自定义图标，标准图标走默认蓝——与详情页 setIcon 同一规则，
+   * 否则同一个条目在详情页和编辑页的卡片颜色会不一致
+   */
+  private fun cardColorPair(): Pair<Int, Int> {
+    val custom = module.customIcon
+    return if (custom?.imageData?.isNotEmpty() == true) {
+      GlassPalette.iconColorPair(
+        this,
+        IconUtil.convertCustomIcon2Drawable(this, custom)
+      )
+    } else {
+      GlassPalette.defaultIconColors()
+    }
+  }
+
+  private fun applyCardTint(colorPair: Pair<Int, Int>) {
+    val (iconColor, nightCardColor) = colorPair
+    val cards = arrayOf(binding.cardBase, binding.cardPass, binding.cardMore)
+    val customCards = arrayOf<View>(binding.cardStr, binding.cardFile)
+    if (KpaUtil.isNightMode()) {
+      cards.forEach {
+        it.setCardBackgroundColor(nightCardColor)
+        it.strokeWidth = 0
+      }
+      customCards.forEach {
+        it.setGlassCardTint(nightCardColor, Color.TRANSPARENT, 0)
+      }
+      return
+    }
+    // 与详情页同一配方：真半透明玻璃面板透出底色，宽而淡的白描边做过渡带
+    val cardBg = ColorUtils.setAlphaComponent(
+      ColorUtils.blendARGB(Color.WHITE, iconColor, 0.12f),
+      158
+    )
+    cards.forEach {
+      it.setCardBackgroundColor(cardBg)
+      it.strokeWidth = 2.toPx()
+      it.setStrokeColor(ColorStateList.valueOf(0x40FFFFFF.toInt()))
+    }
+    customCards.forEach {
+      it.setGlassCardTint(cardBg, 0x40FFFFFF.toInt(), 2.toPx())
+    }
+  }
+
   override fun initData(savedInstanceState: Bundle?) {
     super.initData(savedInstanceState)
     ARouter.getInstance().inject(this)
@@ -227,6 +329,8 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
 
     createHandler.bindData()
 
+    handleBg()
+    setupGlassTopEdge()
     handleTopBarLayout()
     handlePassLayout()
     handleIconClick()
@@ -264,28 +368,29 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
           Timber.d("attr is null")
           return@collectLatest
         }
-        checkAddMoreBtn()
         if (bean.state != DELETE) {
           module.strCacheMap[bean.key] = bean.str
           binding.cardStr.isVisible = true
           binding.cardStr.bindDate(module.strCacheMap)
+          checkAddMoreBtn()
           return@collectLatest
         }
 
         module.strCacheMap.remove(bean.key)
 
         if (!module.strCacheMap.hasTOTP()) {
-          binding.groupOtp.isVisible = false
+          binding.rowOtp.isVisible = false
         }
 
         binding.cardStr.removeItem(bean.key)
+        checkAddMoreBtn()
       }
     }
   }
 
   private fun handleTotpLayout() {
     fun startOtp() {
-      binding.groupOtp.isVisible = true
+      binding.rowOtp.isVisible = true
       // 扫码/手动添加的 TOTP 先暂存在 strCacheMap，保存时才写入 pwEntry.strings。
       // 这里用临时克隆叠加 strCacheMap 计算，避免未保存时 getOtpPass 读不到新字段。
       val tempEntry = module.pwEntry.clone(true) as PwEntryV4
@@ -316,6 +421,8 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
     if (module.strCacheMap.hasTOTP()) {
       startOtp()
     }
+    // 初始就有 OTP 时（编辑已有条目），startOtp 在 handlerAddMore 的显隐检查之后才跑，需补一次
+    checkAddMoreBtn()
     binding.edOtp.doClick {
       if (module.strCacheMap.hasTOTP()) {
         Routerfit.create(DialogRouter::class.java).showModifyOtpDialog(module.pwEntry.uuid)
@@ -476,6 +583,11 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
   }
 
   private fun checkAddMoreBtn() {
+    binding.cardMore.isVisible = binding.tlUrl.isVisible
+      || binding.tlNote.isVisible
+      || binding.rowOtp.isVisible
+      || binding.tlTag.isVisible
+      || binding.tlLoseTime.isVisible
     if (binding.tlLoseTime.isVisible
       && binding.cardStr.isVisible
       && binding.cardFile.isVisible
@@ -551,6 +663,7 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
           module.icon = it.second as PwIconStandard
           module.customIcon = PwIconCustom.ZERO
           binding.ivIcon.loadImgWithInset(ResUtil.getDrawable(IconUtil.getIconById(module.icon.iconId)))
+          handleBg()
           return@collectLatest
         }
 
@@ -562,6 +675,8 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
               module.customIcon!!
             )
           )
+          handleBg()
+          return@collectLatest
         }
 
         Timber.e("not support type: ${it.first}")

@@ -300,6 +300,18 @@
     <item name="android:textSize">@dimen/text_size_normal</item>
   </style>
 
+  <!-- 编辑条目页玻璃卡内输入框：outline 模式 + 0 宽描边 = 结构上不画底色也不画边框。
+       不能用 boxBackgroundMode=none——它和 dropdown / passwordToggle 等 endIcon 互斥，会直接 InflateException -->
+  <style name="EditEntryField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+    <item name="boxStrokeWidth">0dp</item>
+    <item name="boxStrokeWidthFocused">0dp</item>
+  </style>
+
+  <style name="EditEntryFieldDropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+    <item name="boxStrokeWidth">0dp</item>
+    <item name="boxStrokeWidthFocused">0dp</item>
+  </style>
+
   <!--ShapeableImageView 圆 -->
   <style name="CircleStyle">
     <item name="cornerFamily">rounded</item>
