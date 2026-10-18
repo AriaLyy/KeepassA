@@ -64,8 +64,10 @@ class OtpCountdownRing @JvmOverloads constructor(
     // RFC 6238 默认窗口；库里 5 种 compose 格式取 period 要各走一遍解析，
     // 列表只用它示意剩余时间，不值得为此把非 30s 的分支全接上
     val period = 30L
-    val remaining = period - System.currentTimeMillis() / 1000L % period
-    val remainAngle = 360f * remaining / period
+    val elapsedSec = System.currentTimeMillis() / 1000L % period
+    // 底环 = 未消耗（灰）；已消耗部分从 12 点方向顺时针以主题蓝生长
+    // （1/4 时间消耗掉右上 1/4 弧，蓝色标记的就是已消耗段）
+    val elapsedAngle = 360f * elapsedSec / period
 
     val size = min(width, height).toFloat()
     val half = size / 2f
@@ -74,7 +76,10 @@ class OtpCountdownRing @JvmOverloads constructor(
     ringPaint.color = trackColor
     canvas.drawCircle(half, half, half - inset, ringPaint)
     ringPaint.color = arcColor
-    canvas.drawArc(inset, inset, size - inset, size - inset, -90f, remainAngle, false, ringPaint)
+    canvas.drawArc(
+      inset, inset, size - inset, size - inset,
+      -90f, elapsedAngle, false, ringPaint
+    )
   }
 
   companion object {

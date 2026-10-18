@@ -10,7 +10,9 @@
 package com.lyy.keepassa.view.search
 
 import android.annotation.SuppressLint
+import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -82,6 +84,19 @@ class SearchDialog : BaseDialog<DialogSearchBinding>() {
     )
     searchAutoComplete.setTextColor(ResUtil.getColor(color.text_black_color))
     searchAutoComplete.setHintTextColor(ResUtil.getColor(color.text_hint_color))
+    // EditText 的下划线 drawable 与 AppCompat tint 双清：任何一条路都套不回下划线
+    searchAutoComplete.background = ColorDrawable(Color.TRANSPARENT)
+    searchAutoComplete.supportBackgroundTintList = ColorStateList.valueOf(Color.TRANSPARENT)
+    // SearchView 内部各层（plate/edit_frame）可能带主题背景，统一清空：
+    // 面板上不允许任何 drawable 再画出线条
+    binding.search.post {
+      listOf(
+        androidx.appcompat.R.id.search_plate,
+        androidx.appcompat.R.id.search_edit_frame
+      ).forEach { id ->
+        binding.search.findViewById<View>(id)?.background = null
+      }
+    }
     // 清除按钮图标颜色同样需要手动覆盖
     val closeBtn = binding.search.findViewById<ImageView>(androidx.appcompat.R.id.search_close_btn)
     closeBtn.setColorFilter(ResUtil.getColor(color.text_hint_color))

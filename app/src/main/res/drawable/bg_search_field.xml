@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 搜索输入胶囊：不透明白面板上的浅灰输入区，做出输入框的层次 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+  <solid android:color="#F2F3F7" />
+  <corners android:radius="12dp" />
+</shape>

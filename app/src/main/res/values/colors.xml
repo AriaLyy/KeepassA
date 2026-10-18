@@ -90,8 +90,11 @@
        elevation 归零，不靠阴影——有色底上 1dp 阴影会沿卡片四角摊成灰泥点。
        洗色只用整表统一的主题色，绝不按条目图标抽色：一屏十几张不同品牌 logo 会糊成彩虹列表。 -->
   <color name="home_entry_card_bg">#9EF4F8FD</color>
-  <color name="home_entry_card_stroke">#E6FFFFFF</color>
-  <color name="home_entry_chip_bg">#99FFFFFF</color>
+  <!-- 描边/chip 底用中性色而非白：同一套卡片 token 同时服务主页（有色场）
+       和群组详情/收藏等白底屏——白描边在白底上不可见，加深一档让白底屏
+       也能读出卡片边界 -->
+  <color name="home_entry_card_stroke">#DEDEE4</color>
+  <color name="home_entry_chip_bg">#F2F3F7</color>
   <color name="home_entry_chip_stroke">#BFFFFFFF</color>
 
   <!-- 主页 scrim：22% 白。10% 时色斑扫到高饱和相位会让整片场和玻璃卡一起变蓝

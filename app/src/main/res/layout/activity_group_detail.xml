@@ -19,6 +19,7 @@
         android:layout_height="120dp"
         android:background="@color/background_color"
         android:minHeight="@dimen/bar_height"
+        app:liftOnScroll="false" 
         >
 
       <com.google.android.material.appbar.CollapsingToolbarLayout

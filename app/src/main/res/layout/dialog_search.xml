@@ -11,29 +11,39 @@
       android:fitsSystemWindows="false"
       >
 
-    <androidx.appcompat.widget.SearchView
-        android:id="@+id/search"
+    <!-- 不透明白面板：搜索是功能弹层，底下只有遮罩无色斑，透明没有意义 -->
+    <LinearLayout
+        android:id="@+id/panel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:layout_marginHorizontal="16dp"
-        android:background="@drawable/bg_white_radius_2"
-        android:elevation="4dp"
-        android:imeOptions="actionSearch"
-        app:goIcon="@drawable/ic_search_hint"
-        app:queryHint="@string/hint_query"
-        app:searchHintIcon="@drawable/ic_search_hint"
-        app:searchIcon="@drawable/ic_view_headline_24px"
-        />
+        android:background="@drawable/bg_glass_panel"
+        android:orientation="vertical"
+        android:paddingBottom="8dp"
+        >
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/list"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignEnd="@+id/search"
-        android:layout_alignStart="@+id/search"
-        android:layout_below="@+id/search"
-        android:background="@drawable/bg_white_radius_2"
-        />
+      <androidx.appcompat.widget.SearchView
+          android:id="@+id/search"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginHorizontal="12dp"
+          android:layout_marginTop="12dp"
+          android:background="@drawable/bg_search_field"
+          android:imeOptions="actionSearch"
+          app:goIcon="@drawable/ic_search_hint"
+          app:queryHint="@string/hint_query"
+          app:searchHintIcon="@drawable/ic_search_hint"
+          app:searchIcon="@drawable/ic_view_headline_24px"
+          />
+
+      <androidx.recyclerview.widget.RecyclerView
+          android:id="@+id/list"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginHorizontal="4dp"
+          android:background="@color/transparent"
+          />
+    </LinearLayout>
   </RelativeLayout>
 </layout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 搜索弹窗面板：不透明白——搜索是功能弹层，背景有遮罩无色斑，透明没有意义 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+  <solid android:color="#FFFFFF" />
+  <corners android:radius="20dp" />
+</shape>

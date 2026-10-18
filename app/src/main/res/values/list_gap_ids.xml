@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RecyclerView 列表间距 decoration 的去重标记，供 setTag/getTag 使用 -->
+    <item name="tag_entry_list_gap" type="id" />
+</resources>

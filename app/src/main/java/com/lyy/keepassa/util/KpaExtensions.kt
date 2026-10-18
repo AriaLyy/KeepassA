@@ -340,6 +340,10 @@ fun PwEntryV4.copyTotp() {
  * 换成显式 outRect 后不依赖 drawable 的量测行为。item 布局自身不要再加垂直 margin。
  */
 fun RecyclerView.applyEntryListGap(@DimenRes gapDimen: Int = R.dimen.entry_card_gap) {
+  // 去重：同一 RecyclerView 上 decoration 叠加会让间距翻倍（群组页实测）
+  if (getTag(R.id.tag_entry_list_gap) != null) {
+    return
+  }
   val gap = resources.getDimensionPixelSize(gapDimen)
   addItemDecoration(object : RecyclerView.ItemDecoration() {
     override fun getItemOffsets(
@@ -351,6 +355,7 @@ fun RecyclerView.applyEntryListGap(@DimenRes gapDimen: Int = R.dimen.entry_card_
       outRect.set(0, gap, 0, 0)
     }
   })
+  setTag(R.id.tag_entry_list_gap, gap)
 }
 
 /**

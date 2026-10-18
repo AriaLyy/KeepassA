@@ -56,7 +56,6 @@ import com.lyy.keepassa.util.EventBusHelper
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
 import com.lyy.keepassa.util.ThemeUtil
-import com.lyy.keepassa.util.applyEntryListGap
 import com.lyy.keepassa.util.checkGroupIsParent
 import com.lyy.keepassa.util.createGroup
 import com.lyy.keepassa.util.deleteGroup
@@ -427,11 +426,11 @@ class GroupDetailActivity : BaseActivity<ActivityGroupDetailBinding>() {
   }
 
   private fun initList() {
-    adapter = SimpleEntryAdapter(this, module.entryData)
+    adapter = SimpleEntryAdapter(this, module.entryData, R.layout.item_entry_home)
     binding.list.setHasFixedSize(true)
     binding.list.layoutManager = LinearLayoutManager(this)
     binding.list.adapter = adapter
-    binding.list.applyEntryListGap()
+    // 间距走 item_entry_home 自身 marginTop，不经 applyEntryListGap
     binding.list.doOnItemClickListener { _, position, v ->
       val item = module.entryData[position]
       if (item.obj is PwGroup) {
