@@ -15,6 +15,7 @@ import android.content.IntentSender
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.Drawable
+import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
@@ -213,10 +214,15 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
   }
 
   /**
-   * 与详情页同款：不套父类 ImmersionBar 的状态栏配色，
-   * 否则 statusBarColor 会把洗白带盖成一条实色横带
+   * API 36 起必须交回父类：handleApi35 会把状态栏 inset 加在我们自己的 root 上
+   * （root clipToPadding=false），setupGlassTopEdge 的负 margin 才抵得回来。
+   * 空覆写会让 root 不下推——工具栏压到状态栏上，玻璃层与洗白带也整体错位一个状态栏高度。
+   * API < 36 仍留空：父类那条 ImmersionBar 的 statusBarColor 会把洗白带盖成实色横带。
    */
   override fun handleStatusBar() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+      super.handleStatusBar()
+    }
   }
 
   private fun handleEdge2Edge(){

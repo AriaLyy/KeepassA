@@ -16,6 +16,7 @@ import android.animation.PropertyValuesHolder
 import android.app.ActivityOptions
 import android.content.Intent
 import android.graphics.Point
+import android.os.Build
 import android.os.Bundle
 import android.transition.Transition
 import android.transition.Transition.TransitionListener
@@ -135,11 +136,18 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
   }
 
   /**
-   * 与父类默认配方一致（fitsSystemWindows 的 root 下推、导航栏底色都不动），
-   * 只把状态栏刷色改成透明：顶部不再有色带/渐变，直接透出 glassBg 的流动色斑
-   * （glassBg 已用负 margin 铺到状态栏底下）
+   * 状态栏透明只在 API < 36 上需要 ImmersionBar；API 36 起必须交回 BaseActivity 的
+   * root-padding 路线 —— glassBg 是靠「inset 加在自己的 root 上 + root clipToPadding=false」
+   * 才能用负 margin 顶到状态栏底下的，而 ImmersionBar 的 fitsSystemWindows 把 padding
+   * 加在 android.R.id.content 上，玻璃层顶不到，状态栏那一条就露出窗口底
+   * （实测色差仅 7.5，库名行 15.8 / 列表区 23.6 —— 是一条无色的白）。
+   * 洗白带画在 glassBg 内部，所以玻璃层顶不到，洗白带也跟着不在。
    */
   override fun handleStatusBar() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+      super.handleStatusBar()
+      return
+    }
     ImmersionBar.with(this)
       .statusBarColor(R.color.transparent)
       .autoDarkModeEnable(true)
