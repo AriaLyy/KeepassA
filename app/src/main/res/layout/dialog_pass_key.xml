@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 密钥选择弹层：玻璃面板 + 来源行（chip 图标 + 标题 + 描述），
+     与来源选择弹层同一套面板配方（bg_sheet_glass，20dp 顶部圆角） -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     >
@@ -12,64 +14,148 @@
         android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@drawable/bg_sheet_glass"
         android:orientation="vertical"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
         >
 
-      <TextView
+      <androidx.appcompat.widget.AppCompatTextView
           android:id="@+id/title_temp"
-          android:layout_width="match_parent"
-          android:layout_height="48dp"
-          android:background="@color/white"
-          android:gravity="center"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="20dp"
+          android:layout_marginTop="18dp"
+          android:fontFamily="sans-serif-medium"
           android:text="@string/choose_pass_key"
           android:textColor="@color/text_black_color"
-          style="@style/DialogTitleStyle"
+          android:textSize="16sp"
           />
 
       <androidx.appcompat.widget.AppCompatImageButton
           android:id="@+id/close"
-          android:layout_width="48dp"
-          android:layout_height="48dp"
-          android:layout_alignParentRight="true"
-          android:background="@drawable/bg_ripple_primary_selector"
+          android:layout_width="40dp"
+          android:layout_height="40dp"
+          android:layout_alignParentEnd="true"
+          android:layout_marginTop="9dp"
+          android:layout_marginEnd="8dp"
+          android:background="@drawable/bg_glass_tile"
+          android:contentDescription="@string/close"
           app:srcCompat="@drawable/ic_close"
-
+          app:tint="@color/text_gray_color"
           />
 
-      <View
-          android:visibility="visible"
-          android:id="@+id/line"
-          android:layout_width="match_parent"
-          android:layout_height="1dp"
-          android:layout_below="@+id/title_temp"
-          android:background="@color/line_color"
-          />
-
-      <com.lyy.keepassa.widget.SimpleItemView
+      <LinearLayout
           android:id="@+id/item_1"
           android:layout_width="match_parent"
-          android:layout_height="wrap_content"
+          android:layout_height="68dp"
           android:layout_below="@+id/title_temp"
+          android:layout_marginTop="8dp"
+          android:layout_marginStart="8dp"
+          android:layout_marginEnd="8dp"
+          android:background="@drawable/bg_glass_tile"
           android:clickable="true"
-          app:des="@string/choose_pass_key_file_des"
-          app:icon="@drawable/ic_android"
-          app:title="@string/choose_file"
-          />
+          android:focusable="true"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingStart="12dp"
+          android:paddingEnd="16dp"
+          >
 
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/home_entry_card_icon"
+            android:layout_height="@dimen/home_entry_card_icon"
+            android:background="@drawable/bg_home_entry_chip"
+            android:padding="@dimen/home_entry_chip_icon_inner"
+            android:scaleType="fitCenter"
+            app:srcCompat="@drawable/ic_android"
+            />
 
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            >
 
-      <com.lyy.keepassa.widget.SimpleItemView
+          <androidx.appcompat.widget.AppCompatTextView
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:fontFamily="sans-serif-medium"
+              android:text="@string/choose_file"
+              android:textColor="@color/text_black_color"
+              android:textSize="@dimen/text_size_big"
+              />
+
+          <androidx.appcompat.widget.AppCompatTextView
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="2dp"
+              android:text="@string/choose_pass_key_file_des"
+              android:textColor="@color/text_gray_color"
+              android:textSize="@dimen/text_size_smaller"
+              />
+
+        </LinearLayout>
+
+      </LinearLayout>
+
+      <LinearLayout
           android:id="@+id/item_2"
           android:layout_width="match_parent"
-          android:layout_height="wrap_content"
+          android:layout_height="68dp"
           android:layout_below="@+id/item_1"
+          android:layout_marginTop="8dp"
+          android:layout_marginStart="8dp"
+          android:layout_marginEnd="8dp"
+          android:layout_marginBottom="16dp"
+          android:background="@drawable/bg_glass_tile"
           android:clickable="true"
-          app:des="@string/create_pass_key_file_des"
-          app:icon="@drawable/ic_new_file"
-          app:title="@string/create_file"
-          />
+          android:focusable="true"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          android:paddingStart="12dp"
+          android:paddingEnd="16dp"
+          >
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/home_entry_card_icon"
+            android:layout_height="@dimen/home_entry_card_icon"
+            android:background="@drawable/bg_home_entry_chip"
+            android:padding="@dimen/home_entry_chip_icon_inner"
+            android:scaleType="fitCenter"
+            app:srcCompat="@drawable/ic_new_file"
+            />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            >
+
+          <androidx.appcompat.widget.AppCompatTextView
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:fontFamily="sans-serif-medium"
+              android:text="@string/create_file"
+              android:textColor="@color/text_black_color"
+              android:textSize="@dimen/text_size_big"
+              />
+
+          <androidx.appcompat.widget.AppCompatTextView
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_marginTop="2dp"
+              android:text="@string/create_pass_key_file_des"
+              android:textColor="@color/text_gray_color"
+              android:textSize="@dimen/text_size_smaller"
+              />
+
+        </LinearLayout>
+
+      </LinearLayout>
 
     </RelativeLayout>
 

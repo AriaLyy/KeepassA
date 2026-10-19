@@ -1,61 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 图标来源选择小弹窗：玻璃面板（bg_dialog_glass，20dp 全圆角）+ chip 行，
+     与来源/密钥选择弹层同一套配方；行 id 沿用 tvPhotos/tvLocal，点击逻辑不变 -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     >
+
   <androidx.appcompat.widget.LinearLayoutCompat
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
+      android:background="@drawable/bg_dialog_glass"
       android:orientation="vertical"
+      android:paddingBottom="8dp"
       style="@style/KpaDialogLayoutStyle"
       >
+
     <include
         layout="@layout/layout_dialog_title"
         android:id="@+id/ilTitle"
         app:msgTitle="@{@string/title_choose_icon}"
         />
 
-    <com.lyy.keepassa.widget.BubbleTextView
+    <LinearLayout
         android:id="@+id/tvPhotos"
         android:layout_width="match_parent"
-        android:layout_height="47dp"
-        android:background="@drawable/bg_ripple_white_selector"
-        android:drawablePadding="8dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_glass_tile"
+        android:clickable="true"
+        android:focusable="true"
         android:gravity="center_vertical"
-        android:paddingHorizontal="16dp"
-        android:text="@string/icon_select_pick"
-        android:textColor="@color/text_black_color"
-        android:textFontWeight="400"
-        android:textSize="@dimen/text_size_normal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/ilTitle"
-        app:layout_constraintTop_toTopOf="parent"
-        app:icon_size="24dp"
-        app:left_icon="@drawable/ic_baseline_camera_24"
-        style="@style/DialogTitleStyle"
-        />
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="16dp"
+        >
 
-    <com.lyy.keepassa.widget.BubbleTextView
+      <androidx.appcompat.widget.AppCompatImageView
+          android:layout_width="@dimen/home_entry_card_icon"
+          android:layout_height="@dimen/home_entry_card_icon"
+          android:background="@drawable/bg_home_entry_chip"
+          android:padding="@dimen/home_entry_chip_icon_inner"
+          android:scaleType="fitCenter"
+          app:srcCompat="@drawable/ic_baseline_camera_24"
+          />
+
+      <androidx.appcompat.widget.AppCompatTextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="12dp"
+          android:layout_weight="1"
+          android:ellipsize="end"
+          android:fontFamily="sans-serif-medium"
+          android:maxLines="1"
+          android:singleLine="true"
+          android:text="@string/icon_select_pick"
+          android:textColor="@color/text_black_color"
+          android:textSize="@dimen/text_size_big"
+          />
+
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/tvLocal"
         android:layout_width="match_parent"
-        android:layout_height="47dp"
-        android:background="@drawable/bg_ripple_white_selector"
-        android:drawablePadding="8dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_glass_tile"
+        android:clickable="true"
+        android:focusable="true"
         android:gravity="center_vertical"
-        android:paddingHorizontal="16dp"
-        android:text="@string/icon_select_db"
-        android:textColor="@color/text_black_color"
-        android:textFontWeight="400"
-        android:textSize="@dimen/text_size_normal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/ilTitle"
-        app:layout_constraintTop_toTopOf="parent"
-        app:left_icon="@drawable/ic_baseline_dashboard_24"
-        app:icon_size="24dp"
-        style="@style/DialogTitleStyle"
-        />
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="16dp"
+        >
 
+      <androidx.appcompat.widget.AppCompatImageView
+          android:layout_width="@dimen/home_entry_card_icon"
+          android:layout_height="@dimen/home_entry_card_icon"
+          android:background="@drawable/bg_home_entry_chip"
+          android:padding="@dimen/home_entry_chip_icon_inner"
+          android:scaleType="fitCenter"
+          app:srcCompat="@drawable/ic_baseline_dashboard_24"
+          />
+
+      <androidx.appcompat.widget.AppCompatTextView
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="12dp"
+          android:layout_weight="1"
+          android:ellipsize="end"
+          android:fontFamily="sans-serif-medium"
+          android:maxLines="1"
+          android:singleLine="true"
+          android:text="@string/icon_select_db"
+          android:textColor="@color/text_black_color"
+          android:textSize="@dimen/text_size_big"
+          />
+
+    </LinearLayout>
 
   </androidx.appcompat.widget.LinearLayoutCompat>
 </layout>

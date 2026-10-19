@@ -25,6 +25,10 @@
     <string name="pass_key"><![CDATA[文件金鑰]]></string>
     <string name="helper_create_pass"><![CDATA[建議使用混合密碼（大小寫英文 + 數字 +符號）]]></string>
     <string name="open_db"><![CDATA[打開資料庫]]></string>
+    <string name="change_db_subtitle"><![CDATA[選擇資料庫來源，或從歷史記錄快速開啟]]></string>
+    <string name="history_subtitle"><![CDATA[點擊快速開啟，長按可刪除]]></string>
+    <string name="history_empty"><![CDATA[還沒有開啟記錄]]></string>
+    <string name="db_source_section"><![CDATA[資料庫來源]]></string>
     <string name="db_name"><![CDATA[輸入資料庫名]]></string>
     <string name="create_db"><![CDATA[建立資料庫]]></string>
     <string name="next"><![CDATA[下一步]]></string>

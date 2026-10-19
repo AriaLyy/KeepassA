@@ -212,6 +212,13 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
     finishAfterTransition()
   }
 
+  /**
+   * 与详情页同款：不套父类 ImmersionBar 的状态栏配色，
+   * 否则 statusBarColor 会把洗白带盖成一条实色横带
+   */
+  override fun handleStatusBar() {
+  }
+
   private fun handleEdge2Edge(){
     binding.btnAddMore.handleBottomEdge { view, i ->
       view.updateLayoutParams<CoordinatorLayout.LayoutParams> {

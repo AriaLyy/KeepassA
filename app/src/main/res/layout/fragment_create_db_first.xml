@@ -1,83 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 创建数据库第一步：来源 + 数据库名，装进一整块玻璃面板。
+     背景由宿主 CreateDbActivity 的插画提供，本布局全透明 -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     >
 
-  <RelativeLayout
+  <androidx.constraintlayout.widget.ConstraintLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:background="@color/background_color"
-      android:padding="16dp"
       >
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/panel"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:orientation="vertical"
+        android:layout_marginHorizontal="@dimen/change_db_screen_inset"
+        app:cardBackgroundColor="@color/home_entry_card_bg"
+        app:cardCornerRadius="@dimen/change_db_panel_radius"
+        app:cardElevation="@dimen/home_entry_card_elevation"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.4"
+        app:strokeColor="@color/home_entry_card_stroke"
+        app:strokeWidth="@dimen/home_entry_card_stroke_width"
         >
 
-      <com.lyy.keepassa.widget.BubbleTextView
-          android:id="@+id/path_type"
-          android:layout_width="wrap_content"
-          android:layout_height="wrap_content"
-          android:drawablePadding="8dp"
-          android:gravity="center_vertical"
-          android:text="@string/afs"
-          android:textColor="@color/text_black_color"
-          android:textSize="@dimen/text_size_normal"
-          app:left_icon="@drawable/ic_android"
-          app:right_icon="@drawable/ic_help_filled"
-          />
-
-      <com.google.android.material.textfield.TextInputLayout
-          android:id="@+id/db_name_layout"
+      <androidx.constraintlayout.widget.ConstraintLayout
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
-          android:layout_marginTop="8dp"
-          android:background="@color/transparent"
-          app:errorEnabled="true"
-          app:errorIconDrawable="@drawable/ic_info_filled"
-          app:errorTextAppearance="@style/InputEditTextErrorStyle"
-          app:helperText="@string/help_create_db"
-          app:helperTextTextColor="@color/text_gray_color"
-          app:hintTextAppearance="@style/InputEditTextHintStyle"
-          style="?attr/textInputFilledStyle"
+          android:padding="16dp"
           >
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/db_name"
-            android:layout_width="match_parent"
+        <com.lyy.keepassa.widget.BubbleTextView
+            android:id="@+id/path_type"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:hint="@string/db_name"
-            android:imeOptions="actionDone"
-            android:singleLine="true"
-            android:textColor="@color/text_black_grey_color"
-            android:textColorHint="@color/text_hint_color"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:text="@string/afs"
+            android:textColor="@color/text_black_color"
             android:textSize="@dimen/text_size_normal"
-            android:transitionName="@string/transition_db_name"
-            tools:text="xxxxxx"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:left_icon="@drawable/ic_android"
+            app:right_icon="@drawable/ic_help_filled"
             />
 
-      </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/db_name_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@color/transparent"
+            app:boxBackgroundColor="@color/transparent"
+            app:boxCornerRadiusBottomEnd="@dimen/home_entry_chip_radius"
+            app:boxCornerRadiusBottomStart="@dimen/home_entry_chip_radius"
+            app:boxCornerRadiusTopEnd="@dimen/home_entry_chip_radius"
+            app:boxCornerRadiusTopStart="@dimen/home_entry_chip_radius"
+            app:errorEnabled="true"
+            app:errorIconDrawable="@drawable/ic_info_filled"
+            app:errorTextAppearance="@style/InputEditTextErrorStyle"
+            app:helperText="@string/help_create_db"
+            app:helperTextTextColor="@color/text_gray_color"
+            app:hintTextAppearance="@style/InputEditTextHintStyle"
+            app:layout_constraintTop_toBottomOf="@+id/path_type"
+            style="?attr/textInputOutlinedStyle"
+            >
 
-      <com.lyy.keepassa.widget.BubbleTextView
-          android:id="@+id/db_uri"
-          android:layout_width="match_parent"
-          android:layout_height="40dp"
-          android:layout_marginTop="16dp"
-          android:background="@drawable/bg_ripple_primary_selector"
-          android:drawablePadding="4dp"
-          android:gravity="left|center_vertical"
-          android:text="@string/hint_select_db_path"
-          android:textColor="@color/text_orange_color"
-          android:textSize="@dimen/text_size_small"
-          android:visibility="gone"
-          app:right_icon="@drawable/ic_help_filled"
-          tools:ignore="RtlHardcoded"
-          />
+          <com.google.android.material.textfield.TextInputEditText
+              android:id="@+id/db_name"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:hint="@string/db_name"
+              android:imeOptions="actionDone"
+              android:singleLine="true"
+              android:textColor="@color/text_black_grey_color"
+              android:textColorHint="@color/text_hint_color"
+              android:textSize="@dimen/text_size_normal"
+              android:transitionName="@string/transition_db_name"
+              tools:text="xxxxxx"
+              />
 
-    </LinearLayout>
-  </RelativeLayout>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.lyy.keepassa.widget.BubbleTextView
+            android:id="@+id/db_uri"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_ripple_primary_selector"
+            android:drawablePadding="4dp"
+            android:ellipsize="middle"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="8dp"
+            android:singleLine="true"
+            android:text="@string/hint_select_db_path"
+            android:textColor="@color/text_orange_color"
+            android:textSize="@dimen/text_size_small"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/db_name_layout"
+            app:right_icon="@drawable/ic_help_filled"
+            tools:visibility="visible"
+            />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

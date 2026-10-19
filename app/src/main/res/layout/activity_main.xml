@@ -36,7 +36,7 @@
         android:id="@+id/head_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/home_header_bg"
+        android:background="@color/transparent"
         android:minHeight="48dp"
         android:stateListAnimator="@null"
         app:liftOnScroll="false"

@@ -1,54 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 来源选择弹层：玻璃面板 + 来源行（40dp chip 图标 + 16sp 标题），
+     行按压走圆角涟漪，视觉与打开数据库页的来源面板一致 -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     >
 
-
   <RelativeLayout
       android:id="@+id/content"
       android:layout_width="match_parent"
-      android:layout_height="match_parent"
-      android:background="@color/background_color"
+      android:layout_height="wrap_content"
+      android:background="@drawable/bg_sheet_glass"
       android:orientation="vertical"
       app:expand_h="320dp"
       >
-    <!--      app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"-->
 
     <RelativeLayout
         android:id="@+id/head"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="56dp"
         >
 
-
-      <TextView
+      <androidx.appcompat.widget.AppCompatTextView
           android:id="@+id/title"
-          android:layout_width="match_parent"
-          android:layout_height="48dp"
-          android:background="@color/white"
-          android:gravity="center"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_centerVertical="true"
+          android:layout_marginStart="20dp"
+          android:fontFamily="sans-serif-medium"
           android:text="@string/hint_select_path_type"
           android:textColor="@color/text_black_color"
-          style="@style/DialogTitleStyle"
+          android:textSize="16sp"
           />
 
       <androidx.appcompat.widget.AppCompatImageButton
           android:id="@+id/close"
-          android:layout_width="48dp"
-          android:layout_height="48dp"
-          android:layout_alignParentRight="true"
-          android:background="@drawable/bg_ripple_primary_selector"
+          android:layout_width="40dp"
+          android:layout_height="40dp"
+          android:layout_alignParentEnd="true"
+          android:layout_centerVertical="true"
+          android:layout_marginEnd="8dp"
+          android:background="@drawable/bg_glass_tile"
+          android:contentDescription="@string/close"
           app:srcCompat="@drawable/ic_close"
-
+          app:tint="@color/text_gray_color"
           />
 
-      <View
-          android:id="@+id/line"
-          android:layout_width="match_parent"
-          android:layout_height="1dp"
-          android:layout_below="@+id/title"
-          android:background="@color/line_color"
-          />
     </RelativeLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -56,9 +52,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/head"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingBottom="16dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
         />
 
   </RelativeLayout>
-
 
 </layout>

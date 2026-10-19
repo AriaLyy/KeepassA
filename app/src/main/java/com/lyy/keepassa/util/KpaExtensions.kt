@@ -373,16 +373,8 @@ fun GlassBackgroundView.bindAsEntryListBg() {
   setScrimColor(ContextCompat.getColor(context, R.color.home_glass_scrim))
   // 首页场大部分被卡片盖住、可见区域小，漂移速度加倍才读得出"在动"
   setBlobPeriodScale(2f)
-  // 顶部洗白带：70% 半透明白（真玻璃），盖住「状态栏 + 库名行 + tab 行」整段。
-  // head_bar 与 TabLayout 自身透明，三段透出的都是这同一块洗白带——
-  // 色值一致、列表滚动时库名行滑出露出的也是它（不闪裸色斑）。
-  // 底部 40dp 渐隐进色斑场，避免与卡片区形成硬色阶
-  setTopWash(
-    BarUtils.getStatusBarHeight() + context.resources.getDimensionPixelSize(R.dimen.home_toolbar_h) +
-      context.resources.getDimensionPixelSize(R.dimen.home_tab_h),
-    ContextCompat.getColor(context, R.color.home_top_wash),
-    context.resources.getDimensionPixelSize(R.dimen.home_top_wash_fade)
-  )
+  // 顶部不再盖洗白带：状态栏 / 库名行 / tab 行直接透出流动的色斑场（真玻璃），
+  // head_bar 与 TabLayout 自身透明，滚动时露出的也是同一片色斑
   setColors(ThemeUtil.getGlassBgColors(context))
   visibility = View.VISIBLE
 }

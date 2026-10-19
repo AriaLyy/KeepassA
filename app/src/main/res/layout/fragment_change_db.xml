@@ -1,76 +1,252 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 打开数据库页：麋鹿插画底上的玻璃化重构。
+     结构自上而下：玻璃 chip 头部区 → 来源玻璃面板（2×2 来源格）→
+     历史记录独立玻璃行 → 全宽新建按钮。卡片配方与主页玻璃卡同源
+     （home_entry_card_bg / stroke，阴影归零，插画底上靠明度差 + 描边分离） -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     >
 
-
   <androidx.constraintlayout.widget.ConstraintLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:orientation="vertical"
+      android:fitsSystemWindows="true"
       tools:context=".view.launcher.LauncherActivity"
       >
 
-
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/icon"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:layout_gravity="center"
-        android:src="@mipmap/ic_launcher_round"
-        app:layout_constraintBottom_toTopOf="@+id/list"
-        app:layout_constraintEnd_toEndOf="@+id/list"
-        app:layout_constraintStart_toStartOf="@+id/list"
-        app:layout_constraintTop_toTopOf="parent"
-        />
-
-    <TextView
-        android:id="@+id/hint"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/headArea"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="@string/open_db"
-        android:textColor="@color/color_FFFFFF"
-        android:textSize="24sp"
-        app:layout_constraintBottom_toTopOf="@+id/list"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/icon"
-        />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/list"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="16dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginTop="4dp"
-        android:overScrollMode="never"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:orientation="vertical"
+        android:paddingTop="40dp"
+        android:paddingBottom="16dp"
+        android:paddingStart="@dimen/change_db_screen_inset"
+        android:paddingEnd="@dimen/change_db_screen_inset"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        />
+        >
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab"
-        android:layout_width="wrap_content"
+      <androidx.appcompat.widget.AppCompatImageView
+          android:id="@+id/ivMark"
+          android:layout_width="56dp"
+          android:layout_height="56dp"
+          android:background="@drawable/bg_home_entry_chip"
+          android:contentDescription="@string/open_db"
+          android:padding="10dp"
+          android:src="@mipmap/ic_launcher_round"
+          />
+
+      <androidx.appcompat.widget.AppCompatTextView
+          android:id="@+id/tvTitle"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="16dp"
+          android:fontFamily="sans-serif-medium"
+          android:text="@string/open_db"
+          android:textColor="@color/launcher_on_background_text"
+          android:textSize="22sp"
+          />
+
+      <androidx.appcompat.widget.AppCompatTextView
+          android:id="@+id/tvSubtitle"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="6dp"
+          android:text="@string/change_db_subtitle"
+          android:textColor="@color/launcher_on_background_text_secondary"
+          android:textSize="@dimen/text_size_smaller"
+          />
+
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/panel"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentEnd="true"
-        android:layout_marginBottom="60dp"
-        android:layout_marginEnd="20dp"
+        android:layout_marginStart="@dimen/change_db_screen_inset"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="@dimen/change_db_screen_inset"
+        app:cardBackgroundColor="@color/home_entry_card_bg"
+        app:cardCornerRadius="@dimen/change_db_panel_radius"
+        app:cardElevation="@dimen/home_entry_card_elevation"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/headArea"
+        app:strokeColor="@color/home_entry_card_stroke"
+        app:strokeWidth="@dimen/home_entry_card_stroke_width"
+        >
+
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingBottom="8dp"
+          >
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvSection"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="16dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/db_source_section"
+            android:textColor="@color/text_black_color"
+            android:textSize="@dimen/text_size_smaller"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:overScrollMode="never"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tvSection"
+            tools:itemCount="4"
+            tools:layoutManager="GridLayoutManager"
+            tools:spanCount="2"
+            />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/rowHistory"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/change_db_row_h"
+        android:layout_marginStart="@dimen/change_db_screen_inset"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="@dimen/change_db_screen_inset"
         android:clickable="true"
-        android:contentDescription="@string/create_db"
         android:focusable="true"
-        android:src="@drawable/ic_add"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:cardBackgroundColor="@color/home_entry_card_bg"
+        app:cardCornerRadius="@dimen/home_entry_card_radius"
+        app:cardElevation="@dimen/home_entry_card_elevation"
         app:layout_constraintEnd_toEndOf="parent"
-        app:backgroundTint="@color/colorPrimary"
-        app:elevation="4dp"
-        app:rippleColor="@color/ripple"
-        />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/panel"
+        app:strokeColor="@color/home_entry_card_stroke"
+        app:strokeWidth="@dimen/home_entry_card_stroke_width"
+        >
 
+      <androidx.constraintlayout.widget.ConstraintLayout
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          >
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivHistory"
+            android:layout_width="@dimen/home_entry_card_icon"
+            android:layout_height="@dimen/home_entry_card_icon"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_home_entry_chip"
+            android:contentDescription="@string/history_record"
+            android:padding="@dimen/home_entry_chip_icon_inner"
+            android:scaleType="fitCenter"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/ic_history"
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvHistory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:text="@string/history_record"
+            android:textColor="@color/text_black_color"
+            android:textSize="@dimen/text_size_big"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/ivChevron"
+            app:layout_constraintStart_toEndOf="@+id/ivHistory"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivChevron"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="14dp"
+            android:contentDescription="@null"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_gray_color"
+            app:srcCompat="@drawable/ic_chevron_right"
+            />
+
+      </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/btnCreate"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/change_db_btn_h"
+        android:layout_marginStart="@dimen/change_db_screen_inset"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="@dimen/change_db_screen_inset"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="@color/home_entry_card_bg"
+        app:cardCornerRadius="@dimen/home_entry_card_radius"
+        app:cardElevation="@dimen/home_entry_card_elevation"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/rowHistory"
+        app:strokeColor="@color/home_entry_card_stroke"
+        app:strokeWidth="@dimen/home_entry_card_stroke_width"
+        >
+
+      <LinearLayout
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_gravity="center"
+          android:gravity="center_vertical"
+          android:orientation="horizontal"
+          >
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivAdd"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:contentDescription="@null"
+            app:tint="@color/text_black_color"
+            app:srcCompat="@drawable/ic_add"
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvCreate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/create_db"
+            android:textColor="@color/text_black_color"
+            android:textSize="15sp"
+            />
+
+      </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

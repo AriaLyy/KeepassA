@@ -9,14 +9,13 @@
 
 package com.lyy.keepassa.view.create
 
+import android.graphics.Color
 import android.os.Bundle
 import android.text.TextUtils
 import android.view.View
-import android.view.ViewAnimationUtils
-import androidx.appcompat.widget.Toolbar
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.app.ActivityOptionsCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -25,6 +24,7 @@ import androidx.transition.TransitionInflater
 import com.alibaba.android.arouter.facade.annotation.Route
 import com.arialyy.frame.router.Routerfit
 import com.blankj.utilcode.util.ToastUtils
+import com.gyf.immersionbar.ImmersionBar
 import com.lyy.keepassa.R
 import com.lyy.keepassa.base.BaseActivity
 import com.lyy.keepassa.base.BaseApp
@@ -53,6 +53,7 @@ class CreateDbActivity : BaseActivity<ActivityCreateDbBinding>(), View.OnClickLi
     super.initData(savedInstanceState)
     module = ViewModelProvider(this).get(CreateDbModule::class.java)
     toolbar.setTitle(R.string.create_db)
+    transparentToolbar()
     binding.next.setOnClickListener(this)
     binding.up.setOnClickListener(this)
     firstFragment = CreateDbFirstFragment()
@@ -61,6 +62,31 @@ class CreateDbActivity : BaseActivity<ActivityCreateDbBinding>(), View.OnClickLi
     transaction.commitNow()
     listenerOpenDb()
     handleEdge2Edge()
+  }
+
+  override fun handleStatusBar() {
+    // 插画贯通到顶：状态栏透明，与 LauncherActivity 同配方
+    ImmersionBar.with(this)
+      .transparentStatusBar()
+      .transparentNavigationBar()
+      .autoDarkModeEnable(true)
+      .autoStatusBarDarkModeEnable(true, 0.2f)
+      .flymeOSStatusBarFontColor(R.color.text_black_color)
+      .autoNavigationBarDarkModeEnable(true, 0.2f)
+      .statusBarDarkFont(true, 0.2f)
+      .init()
+  }
+
+  /**
+   * layout_action_bar 原样 include，仅运行时把底色/阴影去掉、文字图标反白，
+   * 适配插画贯通的透明标题栏
+   */
+  private fun transparentToolbar() {
+    toolbar.elevation = 0f
+    toolbar.setBackgroundColor(Color.TRANSPARENT)
+    val onBg = ContextCompat.getColor(this, R.color.launcher_on_background_text)
+    toolbar.setTitleTextColor(onBg)
+    toolbar.navigationIcon?.mutate()?.setTint(onBg)
   }
 
   private fun handleEdge2Edge() {
@@ -210,24 +236,5 @@ class CreateDbActivity : BaseActivity<ActivityCreateDbBinding>(), View.OnClickLi
       )
       .commitNow()
 //    changeBg(false)
-  }
-
-  /**
-   * 切换fragment改变背景
-   */
-  private fun changeBg(toSecondFragment: Boolean) {
-    val view = findViewById<Toolbar>(R.id.kpa_toolbar)
-    val finalRadius = view.width.coerceAtLeast(view.height)
-    val anim = ViewAnimationUtils.createCircularReveal(
-      view, if (toSecondFragment) view.right else 0, 0, 0f, finalRadius.toFloat()
-    )
-    view.setBackgroundResource(
-      if (toSecondFragment) R.color.colorPrimary else R.color.white
-    )
-    anim.duration = resources.getInteger(R.integer.anim_duration_long)
-      .toLong()
-//    anim.interpolator = AccelerateInterpolator()
-    view.visibility = View.VISIBLE
-    anim.start()
   }
 }

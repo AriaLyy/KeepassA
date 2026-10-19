@@ -79,6 +79,10 @@
     <string name="pass_key">文件密钥</string>
     <string name="helper_create_pass">建议使用混合密码（大小写英文 + 数字 +符号）</string>
     <string name="open_db">打开数据库</string>
+    <string name="change_db_subtitle">选择数据库来源，或从历史记录快速打开</string>
+    <string name="history_subtitle">点击快速打开，长按可删除</string>
+    <string name="history_empty">还没有打开记录</string>
+    <string name="db_source_section">数据库来源</string>
     <string name="db_name">输入数据库名</string>
     <string name="create_db">创建数据库</string>
     <string name="next">下一步</string>

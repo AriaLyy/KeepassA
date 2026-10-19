@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 数据库打开记录页：与打开数据库页同一套插画底 + 玻璃语言。
+     麋鹿插画铺满，头部为白字标题区（返回 + 标题 + 副标题），
+     记录走玻璃卡列表（home_entry_card_bg / stroke 配方，阴影归零） -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    >
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      >
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivBg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/theme_elk_launcher_bg"
+        />
+
+    <!-- 插画底透明标题栏：容器消化状态栏 inset，layout_action_bar 原样 include，
+         背景与文字色在 Activity 里运行时反白 -->
+    <FrameLayout
+        android:id="@+id/toolBarContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
+        >
+
+      <include
+          layout="@layout/layout_action_bar"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          />
+
+    </FrameLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        android:paddingStart="@dimen/change_db_screen_inset"
+        android:paddingTop="20dp"
+        android:paddingEnd="@dimen/change_db_screen_inset"
+        android:paddingBottom="72dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolBarContainer"
+        tools:itemCount="3"
+        tools:layoutManager="LinearLayoutManager"
+        tools:listitem="@layout/item_db_history"
+        />
+
+    <!-- 空态：库内 EmptyDataFillView 自带白底会盖住插画，这里用玻璃面板空态替代，
+         id 沿用 temp，可见性切换逻辑不变 -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/temp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="40dp"
+        app:cardBackgroundColor="@color/home_entry_card_bg"
+        app:cardCornerRadius="@dimen/change_db_panel_radius"
+        app:cardElevation="@dimen/home_entry_card_elevation"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolBarContainer"
+        app:layout_constraintVertical_bias="0.42"
+        app:strokeColor="@color/home_entry_card_stroke"
+        app:strokeWidth="@dimen/home_entry_card_stroke_width"
+        >
+
+      <LinearLayout
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:gravity="center"
+          android:orientation="vertical"
+          android:paddingHorizontal="32dp"
+          android:paddingVertical="28dp"
+          >
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:contentDescription="@null"
+            app:tint="@color/text_gray_color"
+            app:srcCompat="@drawable/ic_history_record"
+            />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/history_empty"
+            android:textColor="@color/text_black_color"
+            android:textSize="15sp"
+            />
+
+      </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

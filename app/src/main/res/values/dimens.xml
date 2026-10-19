@@ -53,6 +53,12 @@
   <dimen name="home_top_wash_fade">40dp</dimen>
   <!-- 编辑条目页顶部洗白带下缘渐隐长度 -->
   <dimen name="edit_top_wash_fade">40dp</dimen>
+  <!-- ========== 打开数据库页（ChangeDbFragment，插画底 + 玻璃面板） ========== -->
+  <dimen name="change_db_screen_inset">20dp</dimen>
+  <dimen name="change_db_panel_radius">20dp</dimen>
+  <dimen name="change_db_row_h">64dp</dimen>
+  <dimen name="change_db_btn_h">52dp</dimen>
+  <dimen name="change_db_tile_h">88dp</dimen>
   <dimen name="dle_btn_width">80dp</dimen>
 
   <dimen name="action_menu_radius">96dp</dimen>
