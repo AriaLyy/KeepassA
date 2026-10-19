@@ -9,12 +9,17 @@
 
 package com.lyy.keepassa.view.create
 
+import android.content.Context
 import android.os.Bundle
 import android.view.View
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.arialyy.frame.util.adapter.AbsHolder
+import com.arialyy.frame.util.adapter.AbsRVAdapter
 import com.arialyy.frame.util.adapter.RvItemClickSupport
 import com.lyy.keepassa.R
 import com.lyy.keepassa.base.BaseBottomSheetDialogFragment
@@ -24,7 +29,7 @@ import com.lyy.keepassa.view.StorageType.AFS
 import com.lyy.keepassa.view.StorageType.DROPBOX
 import com.lyy.keepassa.view.StorageType.ONE_DRIVE
 import com.lyy.keepassa.view.StorageType.WEBDAV
-import com.lyy.keepassa.view.SimpleAdapter
+import com.lyy.keepassa.view.launcher.LauncherModule
 
 /**
  * 数据库路径选择
@@ -46,13 +51,14 @@ class PathTypeDialog(
         .get(CreateDbModule::class.java)
 
     val data: ArrayList<SimpleItemEntity> = ArrayList()
-    val adapter = SimpleAdapter(requireContext(), data)
+    val adapter = SourceAdapter(requireContext(), data)
     binding.list.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
     binding.list.adapter = adapter
     binding.content.post {
       module.getDbOpenTypeData(requireContext())
           .observe(this, Observer { items ->
-            data.addAll(items)
+            // 历史记录在主页已有独立入口，来源选择里没有对应处理分支，这里不展示
+            data.addAll(items.filter { it.id != LauncherModule.HISTORY_ID })
             adapter.notifyDataSetChanged()
           })
     }
@@ -60,18 +66,17 @@ class PathTypeDialog(
     binding.close.setOnClickListener(this)
     RvItemClickSupport.addTo(binding.list)
         .setOnItemClickListener { _, position, _ ->
-          val item = data[position]
-          when (item.icon) {
-            com.lyy.widget.R.drawable.ic_android -> {//使用系统文件管理器
+          when (data[position].id) {
+            AFS.type -> {
               module.storageType = AFS
             }
-            R.drawable.ic_dropbox -> { // dropbox
+            DROPBOX.type -> {
               module.storageType = DROPBOX
             }
-            R.drawable.ic_http -> { // webDav
+            WEBDAV.type -> {
               module.storageType = WEBDAV
             }
-            R.drawable.ic_onedrive -> { // onedrive
+            ONE_DRIVE.type -> {
               module.storageType = ONE_DRIVE
             }
           }
@@ -86,4 +91,37 @@ class PathTypeDialog(
     }
   }
 
+  /**
+   * 来源行适配器：40dp chip 图标 + 标题
+   */
+  private class SourceAdapter(
+    context: Context,
+    data: List<SimpleItemEntity>
+  ) : AbsRVAdapter<SimpleItemEntity, SourceAdapter.Holder>(context, data) {
+
+    override fun getViewHolder(
+      convertView: View?,
+      viewType: Int
+    ): Holder {
+      return Holder(convertView!!)
+    }
+
+    override fun setLayoutId(type: Int): Int {
+      return R.layout.item_path_type
+    }
+
+    override fun bindData(
+      holder: Holder?,
+      position: Int,
+      item: SimpleItemEntity?
+    ) {
+      holder!!.icon.setImageResource(item!!.icon)
+      holder.title.text = item.title
+    }
+
+    class Holder(view: View) : AbsHolder(view) {
+      val icon: AppCompatImageView = view.findViewById(R.id.icon)
+      val title: TextView = view.findViewById(R.id.title)
+    }
+  }
 }

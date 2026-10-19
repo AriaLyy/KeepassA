@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 图标选择弹层：玻璃面板（bg_sheet_glass，20dp 顶部圆角），
+     标题左对齐，右侧默认/自定义切换，网格为圆角涟漪图标格 -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     >
@@ -12,7 +14,7 @@
         android:id="@+id/llContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/background_color"
+        android:background="@drawable/bg_sheet_glass"
         android:orientation="vertical"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
         >
@@ -20,17 +22,18 @@
       <FrameLayout
           android:id="@+id/fl"
           android:layout_width="match_parent"
-          android:layout_height="48dp"
+          android:layout_height="56dp"
           >
 
-        <TextView
+        <androidx.appcompat.widget.AppCompatTextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="start|center_vertical"
-            android:layout_marginStart="24dp"
-            android:text="ICON"
-            android:textStyle="bold"
-            style="@style/KpaBigTextStyle"
+            android:layout_marginStart="20dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/title_choose_icon"
+            android:textColor="@color/text_black_color"
+            android:textSize="16sp"
             />
 
         <RadioGroup
@@ -38,7 +41,7 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_gravity="end"
-            android:layout_marginEnd="16dp"
+            android:layout_marginEnd="8dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             >
@@ -49,6 +52,7 @@
               android:layout_height="wrap_content"
               android:checked="true"
               android:text="@string/s_default"
+              android:textColor="@color/text_black_color"
               android:textSize="@dimen/text_size_normal"
               app:buttonTint="@color/colorPrimary"
               />
@@ -59,18 +63,25 @@
               android:layout_height="wrap_content"
               android:layout_marginStart="8dp"
               android:text="@string/customize"
+              android:textColor="@color/text_black_color"
               android:textSize="@dimen/text_size_normal"
               app:buttonTint="@color/colorPrimary"
               />
-        </RadioGroup>
-      </FrameLayout>
 
+        </RadioGroup>
+
+      </FrameLayout>
 
       <androidx.recyclerview.widget.RecyclerView
           android:id="@+id/rvList"
           android:layout_width="match_parent"
           android:layout_height="match_parent"
           android:layout_below="@+id/fl"
+          android:clipToPadding="false"
+          android:overScrollMode="never"
+          android:paddingBottom="16dp"
+          android:paddingStart="8dp"
+          android:paddingEnd="8dp"
           />
 
       <ViewStub
@@ -80,6 +91,7 @@
           android:layout_below="@+id/fl"
           android:layout="@layout/layout_loading"
           />
+
     </RelativeLayout>
 
   </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 玻璃面板内来源格的按压反馈：色斑底上阴影不可用，统一走圆角涟漪 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#338090A0">
+  <item android:id="@android:id/mask">
+    <shape android:shape="rectangle">
+      <corners android:radius="@dimen/home_entry_card_radius" />
+      <solid android:color="@android:color/white" />
+    </shape>
+  </item>
+</ripple>

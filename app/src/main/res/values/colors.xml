@@ -58,6 +58,8 @@
   <color name="color_bbbbbb">#bbbbbb</color>
   <color name="color_FCCCB7">#FCCCB7</color>
   <color name="launcher_on_background_text">#FFFFFF</color>
+  <!-- 插画底上的次级文字（副标题）：白 70%，底图亮暗两态同一张，无需分模式 -->
+  <color name="launcher_on_background_text_secondary">#B3FFFFFF</color>
 
   <color name="ime_keyboard_background">#E7EAED</color>
   <color name="ime_search_background">#FFFFFF</color>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 打开数据库页的来源格：玻璃面板内的无卡格，40dp chip 图标 + 13sp 标签，
+     分隔与悬浮由外层面板负责，格自身只提供圆角涟漪反馈 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/change_db_tile_h"
+    android:background="@drawable/bg_glass_tile"
+    android:clickable="true"
+    android:focusable="true"
+    >
+
+  <LinearLayout
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_gravity="center"
+      android:gravity="center_horizontal"
+      android:orientation="vertical"
+      >
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/img"
+        android:layout_width="@dimen/home_entry_card_icon"
+        android:layout_height="@dimen/home_entry_card_icon"
+        android:background="@drawable/bg_home_entry_chip"
+        android:padding="@dimen/home_entry_chip_icon_inner"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/ic_android"
+        />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:text="AFS"
+        android:textColor="@color/text_black_color"
+        android:textSize="@dimen/text_size_smaller"
+        />
+
+  </LinearLayout>
+
+</FrameLayout>

@@ -9,18 +9,26 @@
 
 package com.lyy.keepassa.view.launcher
 
+import android.content.Context
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.text.TextUtils
 import android.view.MotionEvent
 import android.view.View
+import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.arialyy.frame.util.adapter.AbsHolder
+import com.arialyy.frame.util.adapter.AbsRVAdapter
+import com.gyf.immersionbar.ImmersionBar
 import com.lyy.keepassa.R
 import com.lyy.keepassa.base.BaseActivity
 import com.lyy.keepassa.base.BaseApp
-import com.lyy.keepassa.databinding.ActivityOnlyListBinding
+import com.lyy.keepassa.databinding.ActivityOpenDbHistoryBinding
 import com.lyy.keepassa.entity.DbHistoryRecord
 import com.lyy.keepassa.entity.SimpleItemEntity
 import com.lyy.keepassa.event.ChangeDbEvent
@@ -28,7 +36,6 @@ import com.lyy.keepassa.event.DbHistoryEvent
 import com.lyy.keepassa.util.doOnInterceptTouchEvent
 import com.lyy.keepassa.util.doOnItemClickListener
 import com.lyy.keepassa.util.doOnItemLongClickListener
-import com.lyy.keepassa.view.SimpleAdapter
 import com.lyy.keepassa.view.StorageType
 import org.greenrobot.eventbus.EventBus
 import timber.log.Timber
@@ -39,22 +46,52 @@ import kotlinx.coroutines.launch
 /**
  * 数据库打开记录列表
  */
-class OpenDbHistoryActivity : BaseActivity<ActivityOnlyListBinding>() {
+class OpenDbHistoryActivity : BaseActivity<ActivityOpenDbHistoryBinding>() {
 
   private val data: ArrayList<SimpleItemEntity> = ArrayList()
-  private lateinit var adapter: SimpleAdapter
+  private lateinit var adapter: DbHistoryAdapter
   private lateinit var module: OpenDbHistoryModule
   private var curx = 0
 
   override fun setLayoutId(): Int {
-    return R.layout.activity_only_list
+    return R.layout.activity_open_db_history
+  }
+
+  override fun handleStatusBar() {
+    // 插画贯通到顶：状态栏透明，与 LauncherActivity 同配方
+    ImmersionBar.with(this)
+      .transparentStatusBar()
+      .transparentNavigationBar()
+      .autoDarkModeEnable(true)
+      .autoStatusBarDarkModeEnable(true, 0.2f)
+      .flymeOSStatusBarFontColor(R.color.text_black_color)
+      .autoNavigationBarDarkModeEnable(true, 0.2f)
+      .statusBarDarkFont(true, 0.2f)
+      .init()
+  }
+
+  /**
+   * layout_action_bar 原样 include，仅运行时把底色/阴影去掉、文字图标反白，
+   * 适配插画贯通的透明标题栏
+   */
+  private fun transparentToolbar() {
+    toolbar.elevation = 0f
+    toolbar.setBackgroundColor(Color.TRANSPARENT)
+    val onBg = ContextCompat.getColor(this, R.color.launcher_on_background_text)
+    toolbar.setTitleTextColor(onBg)
+    toolbar.setSubtitleTextColor(
+      ContextCompat.getColor(this, R.color.launcher_on_background_text_secondary)
+    )
+    toolbar.navigationIcon?.mutate()?.setTint(onBg)
   }
 
   override fun initData(savedInstanceState: Bundle?) {
     super.initData(savedInstanceState)
     module = ViewModelProvider(this)[OpenDbHistoryModule::class.java]
     toolbar.title = getString(R.string.history_record)
-    adapter = SimpleAdapter(this, data)
+    toolbar.subtitle = getString(R.string.history_subtitle)
+    transparentToolbar()
+    adapter = DbHistoryAdapter(this, data)
     binding.list.layoutManager = LinearLayoutManager(this)
     binding.list.setHasFixedSize(true)
     binding.list.adapter = adapter
@@ -134,5 +171,41 @@ class OpenDbHistoryActivity : BaseActivity<ActivityOnlyListBinding>() {
 
   override fun onDestroy() {
     super.onDestroy()
+  }
+
+  /**
+   * 历史记录玻璃卡适配器，数据仍复用 [SimpleItemEntity]（icon/标题/时间）
+   */
+  private class DbHistoryAdapter(
+    context: Context,
+    data: List<SimpleItemEntity>
+  ) : AbsRVAdapter<SimpleItemEntity, DbHistoryAdapter.Holder>(context, data) {
+
+    override fun getViewHolder(
+      convertView: View?,
+      viewType: Int
+    ): Holder {
+      return Holder(convertView!!)
+    }
+
+    override fun setLayoutId(type: Int): Int {
+      return R.layout.item_db_history
+    }
+
+    override fun bindData(
+      holder: Holder?,
+      position: Int,
+      item: SimpleItemEntity?
+    ) {
+      holder!!.icon.setImageResource(item!!.icon)
+      holder.title.text = item.title
+      holder.des.text = item.subTitle
+    }
+
+    class Holder(view: View) : AbsHolder(view) {
+      val icon: AppCompatImageView = view.findViewById(R.id.icon)
+      val title: TextView = view.findViewById(R.id.title)
+      val des: TextView = view.findViewById(R.id.des)
+    }
   }
 }

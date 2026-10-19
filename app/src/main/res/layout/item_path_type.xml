@@ -1,57 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- 来源选择行：40dp chip 图标 + 单行标题，去掉了与标题重复的副标题 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@drawable/bg_ripple_primary_selector"
+    android:layout_height="@dimen/change_db_row_h"
+    android:background="@drawable/bg_glass_tile"
     android:clickable="true"
     android:descendantFocusability="blocksDescendants"
     android:focusable="true"
-    android:paddingBottom="8dp"
-    android:paddingLeft="16dp"
-    android:paddingRight="16dp"
-    android:paddingTop="8dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingEnd="16dp"
     >
 
-  <com.google.android.material.imageview.ShapeableImageView
+  <androidx.appcompat.widget.AppCompatImageView
       android:id="@+id/icon"
-      android:layout_width="36dp"
-      android:layout_height="36dp"
-      android:layout_centerVertical="true"
-      app:layout_constraintStart_toStartOf="parent"
-      app:layout_constraintTop_toTopOf="parent"
+      android:layout_width="@dimen/home_entry_card_icon"
+      android:layout_height="@dimen/home_entry_card_icon"
+      android:background="@drawable/bg_home_entry_chip"
+      android:padding="@dimen/home_entry_chip_icon_inner"
+      android:scaleType="fitCenter"
       app:srcCompat="@drawable/ic_android"
       />
 
-  <androidx.constraintlayout.helper.widget.Flow
-      android:layout_width="0dp"
-      android:layout_height="0dp"
-      android:layout_marginStart="24dp"
-      android:orientation="vertical"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toEndOf="@+id/icon"
-      app:layout_constraintTop_toTopOf="parent"
-      app:constraint_referenced_ids="title, des"
-      />
-
-  <TextView
+  <androidx.appcompat.widget.AppCompatTextView
       android:id="@+id/title"
       android:layout_width="0dp"
       android:layout_height="wrap_content"
-      android:text="标题"
-      android:textColor="@color/black"
-      android:textSize="@dimen/text_size_normal"
+      android:layout_marginStart="12dp"
+      android:layout_weight="1"
+      android:ellipsize="end"
+      android:fontFamily="sans-serif-medium"
+      android:maxLines="1"
+      android:singleLine="true"
+      android:textColor="@color/text_black_color"
+      android:textSize="@dimen/text_size_big"
       />
 
-  <TextView
-      android:id="@+id/des"
-      android:layout_width="0dp"
-      android:layout_height="wrap_content"
-      android:text="描述描述描述描述描述描述描述"
-      android:textColor="@color/text_gray_color"
-      android:textSize="@dimen/text_size_small"
-      />
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

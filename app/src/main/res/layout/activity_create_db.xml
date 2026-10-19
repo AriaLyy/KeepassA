@@ -1,62 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
-
+<!-- 创建数据库向导外壳：与打开数据库页同一套插画底 + 玻璃语言。
+     自绘头部（返回 + 标题 + 步骤点）替代老 Toolbar，底部为主/次玻璃按钮，
+     两步表单内容在 content 中切换（共享元素 db_name） -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     >
+
   <androidx.constraintlayout.widget.ConstraintLayout
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:background="@color/background_color"
-      android:orientation="vertical"
       >
 
-    <include
-        layout="@layout/layout_action_bar"
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivBg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/theme_elk_launcher_bg"
+        />
+
+    <!-- 插画底透明标题栏：容器消化状态栏 inset，layout_action_bar 原样 include，
+         背景与文字色在 Activity 里运行时反白 -->
+    <FrameLayout
+        android:id="@+id/toolBarContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        />
+        android:fitsSystemWindows="true"
+        >
+
+      <include
+          layout="@layout/layout_action_bar"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          />
+
+    </FrameLayout>
 
     <FrameLayout
         android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@+id/flowBottom"
-        app:layout_constraintTop_toBottomOf="@+id/kpa_toolbar"
+        app:layout_constraintTop_toBottomOf="@+id/toolBarContainer"
         />
 
     <androidx.constraintlayout.helper.widget.Flow
         android:id="@+id/flowBottom"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="16dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:flow_firstHorizontalStyle="spread_inside"
         app:constraint_referenced_ids="up, next"
         />
 
-    <TextView
-        android:id="@+id/next"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:text="@string/next"
-        android:textColor="@color/selector_blue_gray_text_bg"
-        android:textSize="@dimen/text_size_big"
-        />
-
-    <TextView
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/up"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_height="48dp"
         android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="sans-serif-medium"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="96dp"
+        android:paddingHorizontal="24dp"
         android:text="@string/up"
-        android:textColor="@color/selector_blue_gray_text_bg"
-        android:textSize="@dimen/text_size_big"
+        android:textColor="@color/launcher_on_background_text"
+        android:textSize="15sp"
         android:visibility="invisible"
+        app:backgroundTint="@color/home_entry_card_bg"
+        app:cornerRadius="24dp"
+        app:rippleColor="@color/ripple"
+        app:strokeColor="@color/launcher_on_background_text_secondary"
+        app:strokeWidth="1dp"
+        />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/next"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="sans-serif-medium"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="120dp"
+        android:paddingHorizontal="24dp"
+        android:text="@string/next"
+        android:textColor="@color/white"
+        android:textSize="15sp"
+        app:backgroundTint="@color/colorPrimary"
+        app:cornerRadius="24dp"
+        app:rippleColor="@color/ripple"
         />
 
   </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
-
-

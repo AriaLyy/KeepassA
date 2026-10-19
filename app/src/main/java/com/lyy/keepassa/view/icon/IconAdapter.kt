@@ -2,7 +2,6 @@ package com.lyy.keepassa.view.icon
 
 import android.content.Context
 import android.view.View
-import android.widget.TextView
 import androidx.appcompat.widget.AppCompatImageView
 import com.arialyy.frame.util.adapter.AbsHolder
 import com.arialyy.frame.util.adapter.AbsRVAdapter
@@ -48,14 +47,10 @@ class IconAdapter(
           .error(R.drawable.ic_image_broken_24px)
           .into(holder!!.img)
     }
-    val index = item.id + 1
-    holder.num.text = index.toString()
-
   }
 
   class Holder(view: View) : AbsHolder(view) {
     val img: AppCompatImageView = view.findViewById(R.id.img)
-    val num: TextView = view.findViewById(R.id.num)
   }
 
 }

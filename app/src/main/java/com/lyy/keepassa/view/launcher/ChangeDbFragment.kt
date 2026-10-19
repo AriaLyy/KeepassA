@@ -70,13 +70,14 @@ class ChangeDbFragment : BaseFragment<FragmentChangeDbBinding>() {
     modlue = ViewModelProvider(this).get(LauncherModule::class.java)
     val data: ArrayList<SimpleItemEntity> = ArrayList()
     val adapter = Adataer(requireContext(), data)
-    binding.list.layoutManager = GridLayoutManager(requireContext(), 4)
+    binding.list.layoutManager = GridLayoutManager(requireContext(), 2)
     binding.list.adapter = adapter
 
     modlue.getDbOpenTypeData(requireContext())
       ?.observe(this, Observer { simpleItemDaos ->
         run {
-          data.addAll(simpleItemDaos)
+          // 历史记录已独立成面板下方的玻璃行，不进来源网格
+          data.addAll(simpleItemDaos.filter { it.id != LauncherModule.HISTORY_ID })
           adapter.notifyDataSetChanged()
         }
       })
@@ -115,21 +116,21 @@ class ChangeDbFragment : BaseFragment<FragmentChangeDbBinding>() {
             storageType = GOOGLE_DRIVE
             dbDelegate = OpenGoogleDriveDelegate
           }
-          LauncherModule.HISTORY_ID -> { // 历史记录
-            startActivity(
-              Intent(context, OpenDbHistoryActivity::class.java),
-              ActivityOptions.makeSceneTransitionAnimation(activity)
-                .toBundle()
-            )
-          }
         }
 
-        if (typeId != LauncherModule.HISTORY_ID) {
+        if (this::dbDelegate.isInitialized) {
           dbDelegate.startFlow(this)
           lifecycle.addObserver(dbDelegate)
         }
       }
-    binding.fab.setOnClickListener {
+    binding.rowHistory.setOnClickListener {
+      startActivity(
+        Intent(context, OpenDbHistoryActivity::class.java),
+        ActivityOptions.makeSceneTransitionAnimation(activity)
+          .toBundle()
+      )
+    }
+    binding.btnCreate.setOnClickListener {
       activity?.let { ac ->
         Routerfit.create(ActivityRouter::class.java, ac).toCreateDbActivity(
           ActivityOptionsCompat.makeSceneTransitionAnimation(ac)
@@ -165,7 +166,7 @@ class ChangeDbFragment : BaseFragment<FragmentChangeDbBinding>() {
     }
 
     override fun setLayoutId(type: Int): Int {
-      return R.layout.item_mian_content
+      return R.layout.item_db_source
     }
 
     override fun bindData(

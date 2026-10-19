@@ -37,6 +37,7 @@ import com.alibaba.android.arouter.launcher.ARouter
 import com.arialyy.frame.router.Routerfit
 import com.arialyy.frame.util.ResUtil
 import com.blankj.utilcode.util.BarUtils
+import com.gyf.immersionbar.ImmersionBar
 import com.google.android.material.tabs.TabLayoutMediator
 import com.keepassdroid.database.PwGroupV4
 import com.lyy.keepassa.R
@@ -131,6 +132,24 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
     initVpAnim()
     initMenu()
     loadThemeIcon()
+  }
+
+  /**
+   * 与父类默认配方一致（fitsSystemWindows 的 root 下推、导航栏底色都不动），
+   * 只把状态栏刷色改成透明：顶部不再有色带/渐变，直接透出 glassBg 的流动色斑
+   * （glassBg 已用负 margin 铺到状态栏底下）
+   */
+  override fun handleStatusBar() {
+    ImmersionBar.with(this)
+      .statusBarColor(R.color.transparent)
+      .autoDarkModeEnable(true)
+      .autoStatusBarDarkModeEnable(true, 0.2f)
+      .flymeOSStatusBarFontColor(R.color.text_black_color)
+      .fitsSystemWindows(true)
+      .autoNavigationBarDarkModeEnable(true, 0.2f)
+      .navigationBarColor(R.color.background_color)
+      .statusBarDarkFont(true, 0.2f)
+      .init()
   }
 
   private fun loadThemeIcon(){

@@ -62,6 +62,10 @@
     <string name="pass_key"><![CDATA[file key]]></string>
     <string name="helper_create_pass"><![CDATA[It is recommended to use a mixed password (uppercase and lowercase English + numbers + symbols)]]></string>
     <string name="open_db"><![CDATA[Open database]]></string>
+    <string name="change_db_subtitle"><![CDATA[Choose where your database lives, or open a recent one]]></string>
+    <string name="history_subtitle"><![CDATA[Tap to open, long-press to remove]]></string>
+    <string name="history_empty"><![CDATA[No open records yet]]></string>
+    <string name="db_source_section"><![CDATA[Sources]]></string>
     <string name="db_name"><![CDATA[Enter database name]]></string>
     <string name="create_db"><![CDATA[Create database]]></string>
     <string name="next"><![CDATA[Next step]]></string>
