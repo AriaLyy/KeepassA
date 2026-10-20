@@ -16,7 +16,6 @@ import android.animation.PropertyValuesHolder
 import android.app.ActivityOptions
 import android.content.Intent
 import android.graphics.Point
-import android.os.Build
 import android.os.Bundle
 import android.transition.Transition
 import android.transition.Transition.TransitionListener
@@ -38,7 +37,6 @@ import com.alibaba.android.arouter.launcher.ARouter
 import com.arialyy.frame.router.Routerfit
 import com.arialyy.frame.util.ResUtil
 import com.blankj.utilcode.util.BarUtils
-import com.gyf.immersionbar.ImmersionBar
 import com.google.android.material.tabs.TabLayoutMediator
 import com.keepassdroid.database.PwGroupV4
 import com.lyy.keepassa.R
@@ -56,6 +54,7 @@ import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
 import com.lyy.keepassa.util.ThemeUtil
 import com.lyy.keepassa.util.bindAsEntryListBg
+import com.lyy.keepassa.util.coverStatusBar
 import com.lyy.keepassa.util.doClick
 import com.lyy.keepassa.util.handleBottomEdge
 import com.lyy.keepassa.util.loadImg
@@ -136,37 +135,28 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
   }
 
   /**
-   * 状态栏透明只在 API < 36 上需要 ImmersionBar；API 36 起必须交回 BaseActivity 的
-   * root-padding 路线 —— glassBg 是靠「inset 加在自己的 root 上 + root clipToPadding=false」
-   * 才能用负 margin 顶到状态栏底下的，而 ImmersionBar 的 fitsSystemWindows 把 padding
-   * 加在 android.R.id.content 上，玻璃层顶不到，状态栏那一条就露出窗口底
-   * （实测色差仅 7.5，库名行 15.8 / 列表区 23.6 —— 是一条无色的白）。
-   * 洗白带画在 glassBg 内部，所以玻璃层顶不到，洗白带也跟着不在。
+   * 玻璃贯通状态栏：基类把真实状态栏 inset 同时给 root padding 和 [onStatusBarInset]，
+   * 玻璃层用同值负 margin 抬回去（rootLayout 已设 clipToPadding=false），洗白带跟着同一段。
+   * 主页状态栏透明，才透得出底下的玻璃而不是实色横带。
    */
-  override fun handleStatusBar() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-      super.handleStatusBar()
-      return
-    }
-    ImmersionBar.with(this)
-      .statusBarColor(R.color.transparent)
-      .autoDarkModeEnable(true)
-      .autoStatusBarDarkModeEnable(true, 0.2f)
-      .flymeOSStatusBarFontColor(R.color.text_black_color)
-      .fitsSystemWindows(true)
-      .autoNavigationBarDarkModeEnable(true, 0.2f)
-      .navigationBarColor(R.color.background_color)
-      .statusBarDarkFont(true, 0.2f)
-      .init()
+  override fun statusBarColor() = R.color.transparent
+
+  override fun glassThroughStatusBar() = true
+
+  override fun onStatusBarInset(statusBarPx: Int) {
+    binding.glassBg.coverStatusBar(
+      statusBarPx,
+      resources.getDimensionPixelSize(R.dimen.home_toolbar_h) +
+        resources.getDimensionPixelSize(R.dimen.home_tab_h),
+      R.color.home_top_wash,
+      R.dimen.home_top_wash_fade
+    )
   }
 
   private fun loadThemeIcon(){
     binding.glassBg.bindAsEntryListBg()
-    // BaseActivity 把 root 下推了状态栏高度（glassBg 的 bounds 从 168 才开始），
-    // 玻璃层用负 margin 铺回状态栏底下；rootLayout 已设 clipToPadding=false
-    binding.glassBg.updateLayoutParams<CoordinatorLayout.LayoutParams> {
-      topMargin = -BarUtils.getStatusBarHeight()
-    }
+    // API 35 以下没有 insets 回调，先按旧 dimen 估一个状态栏高度铺上；35 起回调会用真实值覆盖
+    onStatusBarInset(BarUtils.getStatusBarHeight())
     binding.ivTheme.loadImg(ThemeUtil.getThemeMainBg())
   }
 

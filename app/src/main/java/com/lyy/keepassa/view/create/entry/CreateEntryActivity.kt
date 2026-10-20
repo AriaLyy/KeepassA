@@ -20,12 +20,11 @@ import android.os.Bundle
 import android.text.InputType
 import android.view.View
 import android.widget.ArrayAdapter
+import android.widget.LinearLayout
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.app.ActivityOptionsCompat
-import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
@@ -63,6 +62,7 @@ import com.lyy.keepassa.util.IconUtil
 import com.lyy.keepassa.util.KdbUtil
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
+import com.lyy.keepassa.util.coverStatusBar
 import com.lyy.keepassa.util.doClick
 import com.lyy.keepassa.util.handleBottomEdge
 import com.lyy.keepassa.util.hasTOTP
@@ -214,15 +214,25 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
   }
 
   /**
-   * API 36 起必须交回父类：handleApi35 会把状态栏 inset 加在我们自己的 root 上
-   * （root clipToPadding=false），setupGlassTopEdge 的负 margin 才抵得回来。
-   * 空覆写会让 root 不下推——工具栏压到状态栏上，玻璃层与洗白带也整体错位一个状态栏高度。
-   * API < 36 仍留空：父类那条 ImmersionBar 的 statusBarColor 会把洗白带盖成实色横带。
+   * API 35 起交回父类：基类把「真实状态栏 inset」加在我们自己的 root padding 上
+   * （root clipToPadding=false），玻璃层的负 margin 才抵得回来，同一个值再从
+   * [onStatusBarInset] 送进来。空覆写会让 root 不下推——工具栏压到状态栏上，
+   * 玻璃层与洗白带也整体错位一个状态栏高度。
+   * API 35 以下仍留空：父类那条 ImmersionBar 的 statusBarColor 会把洗白带盖成实色横带，
+   * 这条页靠布局里 topAppBar 的 24dp 兜底顶开状态栏。
    */
   override fun handleStatusBar() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
       super.handleStatusBar()
     }
+  }
+
+  override fun glassThroughStatusBar() = true
+
+  override fun onStatusBarInset(statusBarPx: Int) {
+    // root padding 已经顶开状态栏，XML 里那条 24dp 兜底 margin 撤掉，别叠两份
+    binding.topAppBar.updateLayoutParams<LinearLayout.LayoutParams> { topMargin = 0 }
+    setupGlassTopEdge(statusBarPx)
   }
 
   private fun handleEdge2Edge(){
@@ -235,19 +245,18 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
   }
 
   /**
-   * 玻璃层要铺到状态栏底下：BaseActivity 把 root 下推了一个状态栏高度，
-   * 这里用负 margin 抵回来（root 已 clipToPadding=false），顶部再盖一条与主页同款的洗白带，
-   * 避免状态栏那一段露出裸底色或与下方色斑形成硬色阶。
+   * 玻璃层抬到状态栏底下 + 顶部洗白带盖住「状态栏 + 工具栏」，与主页同一配方
+   * （见 [coverStatusBar]）。工具栏高度要 layout 后才知道，量到再补一次。
    */
-  private fun setupGlassTopEdge() {
-    binding.ivBlur.updateLayoutParams<ConstraintLayout.LayoutParams> {
-      topMargin = -BarUtils.getStatusBarHeight()
-    }
+  private fun setupGlassTopEdge(statusBarPx: Int) {
+    binding.ivBlur.coverStatusBar(
+      statusBarPx, binding.topAppBar.height,
+      R.color.edit_top_wash, R.dimen.edit_top_wash_fade
+    )
     binding.topAppBar.doOnLayout { bar ->
-      binding.ivBlur.setTopWash(
-        BarUtils.getStatusBarHeight() + bar.height,
-        ContextCompat.getColor(this, R.color.edit_top_wash),
-        resources.getDimensionPixelSize(R.dimen.edit_top_wash_fade)
+      binding.ivBlur.coverStatusBar(
+        statusBarPx, bar.height,
+        R.color.edit_top_wash, R.dimen.edit_top_wash_fade
       )
     }
   }
@@ -343,7 +352,10 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
     createHandler.bindData()
 
     handleBg()
-    setupGlassTopEdge()
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+      // 35 以下基类不下推 root、也没有 insets 回调：按旧 dimen 估一个状态栏高度先铺上
+      setupGlassTopEdge(BarUtils.getStatusBarHeight())
+    }
     handleTopBarLayout()
     handlePassLayout()
     handleIconClick()

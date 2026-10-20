@@ -17,12 +17,14 @@ import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.ColorRes
 import androidx.annotation.DimenRes
 import androidx.appcompat.view.menu.MenuPopupHelper
 import androidx.core.content.ContextCompat
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
 import androidx.preference.PreferenceManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.OnItemTouchListener
@@ -373,19 +375,32 @@ fun GlassBackgroundView.bindAsEntryListBg() {
   setScrimColor(ContextCompat.getColor(context, R.color.home_glass_scrim))
   // 首页场大部分被卡片盖住、可见区域小，漂移速度加倍才读得出"在动"
   setBlobPeriodScale(2f)
-  // 顶部洗白带：70% 半透明白（磨砂玻璃），盖住「状态栏 + 库名行 + tab 行」整段。
-  // head_bar 与 TabLayout 自身透明，三段透出的都是这同一块洗白带——色值一致、
-  // 列表滚动时库名行滑出露出的也是它（不闪裸色斑）。
-  // 底部 40dp 渐隐进色斑场，避免与卡片区形成硬色阶。
-  // 状态栏已由 MainActivity.handleStatusBar 刷成透明，所以这条带能一直铺到状态栏底下。
-  setTopWash(
-    BarUtils.getStatusBarHeight() + context.resources.getDimensionPixelSize(R.dimen.home_toolbar_h) +
-      context.resources.getDimensionPixelSize(R.dimen.home_tab_h),
-    ContextCompat.getColor(context, R.color.home_top_wash),
-    context.resources.getDimensionPixelSize(R.dimen.home_top_wash_fade)
-  )
+  // 顶部洗白带由宿主页面按真实状态栏 inset 调 [coverStatusBar]
   setColors(ThemeUtil.getGlassBgColors(context))
   visibility = View.VISIBLE
+}
+
+/**
+ * 顶部洗白带：70% 半透明白（磨砂玻璃），盖住「状态栏 + 工具栏/库名行」整段，
+ * 底部渐隐进色斑场，避免与下方卡片形成硬色阶。透明的那两段（head_bar / 工具栏）
+ * 透出的都是这同一块带，列表滚动时库名行滑出露出的也是它（不闪裸色斑）。
+ *
+ * 玻璃层铺到状态栏底下：基类把 root 下推了 [statusBarPx]（见 BaseActivity.onStatusBarInset），
+ * 这里用同值负 margin 抵回来，所以宿主 root 必须 clipToPadding=false。
+ * washUnderPx 是状态栏以下还要盖住的高度（工具栏，或库名行 + tab 行）。
+ */
+fun GlassBackgroundView.coverStatusBar(
+  statusBarPx: Int,
+  washUnderPx: Int,
+  @ColorRes washColor: Int,
+  @DimenRes fadeDimen: Int
+) {
+  updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = -statusBarPx }
+  setTopWash(
+    statusBarPx + washUnderPx,
+    ContextCompat.getColor(context, washColor),
+    context.resources.getDimensionPixelSize(fadeDimen)
+  )
 }
 
 inline fun RecyclerView.doOnItemClickListener(

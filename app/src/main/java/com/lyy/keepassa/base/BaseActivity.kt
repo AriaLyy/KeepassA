@@ -103,7 +103,7 @@ abstract class BaseActivity<VB : ViewDataBinding> : AbsActivity<VB>() {
   open fun handleStatusBar() {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM){
       ImmersionBar.with(this)
-        .statusBarColor(R.color.background_color)
+        .statusBarColor(statusBarColor())
         .autoDarkModeEnable(true)
         .autoStatusBarDarkModeEnable(true, 0.2f) //自动状态栏字体变色，必须指定状态栏颜色才可以自动变色哦
         .flymeOSStatusBarFontColor(R.color.text_black_color)
@@ -125,8 +125,30 @@ abstract class BaseActivity<VB : ViewDataBinding> : AbsActivity<VB>() {
   private fun handleApi35(){
     binding?.root?.handleTopEdge { v, h ->
       v.updatePadding(top = h)
+      if (glassThroughStatusBar()) onStatusBarInset(h)
     }
   }
+
+  /**
+   * 状态栏底色（ColorRes）。玻璃页覆写为透明，让铺到状态栏底下的玻璃透出来，
+   * 免得在页面里再抄一份 ImmersionBar 配方。
+   */
+  open fun statusBarColor(): Int = R.color.background_color
+
+  /**
+   * 玻璃层要铺到状态栏底下的页面打开这个开关：基类在把状态栏 inset 加到 root padding 的
+   * 同一处，把同一个值回调给 [onStatusBarInset]，页面只管抬自己的玻璃层。
+   * 别在页面里各写一份 BarUtils.getStatusBarHeight() —— 那读的是框架旧 dimen
+   * status_bar_height（24dp），API 37 刘海机上真实 inset 是 51.8dp，按旧值抬玻璃层
+   * 就抬不到位，状态栏那一条露裸底色。
+   */
+  open fun glassThroughStatusBar(): Boolean = false
+
+  /**
+   * 与 root top padding 同源的真实状态栏 inset（0 = 状态栏已隐藏）。
+   * 只在 API 35 起的 insets 派发里回调，API 35 以下仍走各页面原来的路子。
+   */
+  open fun onStatusBarInset(statusBarPx: Int) = Unit
 
   override fun attachBaseContext(newBase: Context?) {
     super.attachBaseContext(LanguageUtil.setLanguage(newBase!!, BaseApp.currentLang))
