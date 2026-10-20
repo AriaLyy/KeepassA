@@ -14,6 +14,7 @@ import android.animation.ObjectAnimator
 import android.content.Context
 import android.view.View
 import android.view.ViewAnimationUtils
+import androidx.core.animation.doOnCancel
 import androidx.core.animation.doOnEnd
 import androidx.core.animation.doOnStart
 import androidx.lifecycle.liveData
@@ -64,13 +65,23 @@ class MainModule : BaseModule() {
       Timber.e("root view is destroy")
       return
     }
+    val screenWidth = ScreenUtils.getScreenWidth()
+    val screenHeight = ScreenUtils.getScreenHeight()
+    // 屏幕尺寸拿不到时（多窗口/初始化时序），reveal 的起止半径都会是 0，
+    // root 会被裁成一个看不见的圆 → 白屏。直接跳过动画并保证可见。
+    if (screenWidth <= 0 || screenHeight <= 0) {
+      Timber.e("reveal skip: invalid screen ${screenWidth}x${screenHeight}")
+      binding.root.alpha = 1f
+      finishPreHomeActivities()
+      return
+    }
     val vAnim = AnimatorSet()
     val revealAnimal = ViewAnimationUtils.createCircularReveal(
       binding.root,
-      ScreenUtils.getScreenWidth() / 2,
-      ScreenUtils.getScreenHeight() / 2,
+      screenWidth / 2,
+      screenHeight / 2,
       0.toFloat(),
-      max(ScreenUtils.getScreenWidth().toFloat(), ScreenUtils.getScreenHeight().toFloat())
+      max(screenWidth.toFloat(), screenHeight.toFloat())
     )
 
     val contentAnim2 = ObjectAnimator.ofFloat(binding.root, View.ALPHA, 0f, 1f)
@@ -80,15 +91,30 @@ class MainModule : BaseModule() {
       binding.root.alpha = 0f
     }
     vAnim.doOnEnd {
-      ActivityUtils.getActivityList().forEach {
-        if (KpaUtil.isHomeActivity(it)) {
-          ActivityUtils.finishActivity(it)
-        }
-      }
+      Timber.d("reveal end")
+      finishPreHomeActivities()
+    }
+    // 400ms 内窗口被遮挡/切后台，AnimatorSet 会走 cancel 而不是 end：
+    // alpha 停在 doOnStart 设的 0f，首页就永久白屏（只有 doOnEnd 会把它带回 1）
+    vAnim.doOnCancel {
+      Timber.e("reveal CANCEL: restore alpha")
+      binding.root.alpha = 1f
+      finishPreHomeActivities()
     }
     vAnim.playTogether(revealAnimal, contentAnim2)
     vAnim.interpolator = InterpolatorConstance.easeInCubic
     vAnim.start()
+  }
+
+  /**
+   * 首页揭示完成后收尾：关掉解锁链路上的前置页（Launcher/快捷解锁/建库/历史）
+   */
+  private fun finishPreHomeActivities() {
+    ActivityUtils.getActivityList().forEach {
+      if (KpaUtil.isHomeActivity(it)) {
+        ActivityUtils.finishActivity(it)
+      }
+    }
   }
 
   fun getAddIcon(): VectorDrawableCompat? {
