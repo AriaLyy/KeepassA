@@ -98,15 +98,13 @@ class OpenDbHistoryActivity : BaseActivity<ActivityOpenDbHistoryBinding>() {
 
     module.getDbOpenRecordList(this)
       .observe(this, Observer { list ->
+        // liveData 在页面每次回到前台都会重跑，先清再灌，别把记录灌成双份
+        data.clear()
         if (!list.isNullOrEmpty()) {
           data.addAll(list)
-          adapter.notifyDataSetChanged()
         }
-        if (data.size > 0) {
-          binding.temp.visibility = View.GONE
-        } else {
-          binding.temp.visibility = View.VISIBLE
-        }
+        adapter.notifyDataSetChanged()
+        binding.temp.visibility = if (data.isEmpty()) View.VISIBLE else View.GONE
       })
 
     binding.list.doOnItemClickListener { _, position, _ ->

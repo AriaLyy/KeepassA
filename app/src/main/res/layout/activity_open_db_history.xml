@@ -61,12 +61,14 @@
         />
 
     <!-- 空态：库内 EmptyDataFillView 自带白底会盖住插画，这里用玻璃面板空态替代，
-         id 沿用 temp，可见性切换逻辑不变 -->
+         id 沿用 temp，可见性切换逻辑不变。默认 gone：记录要等 IO + 每条 URI 查一次
+         文件名才有结论，先亮出来会在有记录时闪一条「还没有打开记录」 -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/temp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="40dp"
+        android:visibility="gone"
         app:cardBackgroundColor="@color/home_entry_card_bg"
         app:cardCornerRadius="@dimen/change_db_panel_radius"
         app:cardElevation="@dimen/home_entry_card_elevation"
