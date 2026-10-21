@@ -1,35 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 沧海主题的角落装饰图，对位麋鹿主题的 theme_elk_main_bg（右下、alpha 0.2、fitEnd）。 -->
+<!-- 沧海主题的角落虚影：与麋鹿（三只鹿剪影）、狐狸（两只狐狸剪影）同规格的
+     单色剪影带，625x281 与两张 webp 同尺寸，首页/群组页按 alpha 0.2 贴右下。
+     构图取自 theme_sea_launcher_bg：左侧两层远山、圆月、帆船、三条浪带、前景沙丘与草。
+     墨色用 theme_sea_brand_dark，日间 #1F6E6E / 夜间 #14494C 自动跟日夜切换 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="320dp"
-    android:height="144dp"
-    android:viewportWidth="320"
-    android:viewportHeight="144">
+    android:width="625dp"
+    android:height="281dp"
+    android:viewportWidth="625"
+    android:viewportHeight="281">
 
+  <!-- 远山（底边落在海平线 y=150） -->
   <path
-      android:fillColor="@color/theme_sea_brand"
-      android:pathData="M0,104 C40,88 70,120 110,104 C150,88 180,120 220,104 C260,88 290,120 320,104 L320,144 L0,144 Z"
-      android:fillAlpha="0.35" />
+      android:fillColor="@color/theme_sea_brand_dark"
+      android:pathData="M0,150 L0,122 L38,102 L78,118 L118,90 L158,112 L198,126 L238,140 L280,147 L326,150 Z" />
 
+  <!-- 第二层山脊，与主山之间留负空间，靠间隙分层次而不是靠颜色 -->
   <path
-      android:fillColor="@color/theme_sea_link"
-      android:pathData="M0,118 C45,104 80,132 125,118 C170,104 205,132 250,118 C285,107 300,126 320,118 L320,144 L0,144 Z"
-      android:fillAlpha="0.5" />
+      android:fillColor="@color/theme_sea_brand_dark"
+      android:pathData="M338,150 L378,132 L418,143 L456,150 Z" />
 
+  <!-- 圆月 -->
   <path
-      android:fillColor="@color/theme_sea_blob_2"
-      android:pathData="M196,34 L226,44 L198,52 Z"
-      android:fillAlpha="0.6" />
+      android:fillColor="@color/theme_sea_brand_dark"
+      android:pathData="M482,52 A30,30 0 1,0 482,112 A30,30 0 1,0 482,52 Z" />
 
+  <!-- 帆船：桅帆 + 船身 -->
   <path
-      android:strokeColor="@color/theme_sea_link"
-      android:strokeWidth="2"
-      android:strokeAlpha="0.5"
-      android:pathData="M196,52 L228,52" />
+      android:fillColor="@color/theme_sea_brand_dark"
+      android:pathData="M556,124 L556,150 L574,150 Z" />
+  <path
+      android:fillColor="@color/theme_sea_brand_dark"
+      android:pathData="M548,152 L584,152 L579,160 L553,160 Z" />
 
+  <!-- 三条浪带 -->
   <path
-      android:fillColor="@color/theme_sea_on_launcher_bg"
-      android:pathData="M262,22 A18,18 0 1,0 262,22.1 Z"
-      android:fillAlpha="0.6" />
+      android:strokeColor="@color/theme_sea_brand_dark"
+      android:strokeWidth="13"
+      android:pathData="M0,184 L90,176 L190,186 L300,176 L410,186 L520,176 L625,182" />
+  <path
+      android:strokeColor="@color/theme_sea_brand_dark"
+      android:strokeWidth="15"
+      android:pathData="M0,210 L90,202 L190,212 L300,202 L410,212 L520,202 L625,208" />
+  <path
+      android:strokeColor="@color/theme_sea_brand_dark"
+      android:strokeWidth="12"
+      android:pathData="M0,234 L90,228 L190,238 L300,228 L410,238 L520,228 L625,234" />
+
+  <!-- 前景沙丘 -->
+  <path
+      android:fillColor="@color/theme_sea_brand_dark"
+      android:pathData="M0,262 L80,250 L170,258 L260,246 L360,256 L470,244 L560,252 L625,246 L625,281 L0,281 Z" />
+
+  <!-- 沙丘上的三丛草 -->
+  <path
+      android:strokeColor="@color/theme_sea_brand_dark"
+      android:strokeWidth="3"
+      android:pathData="M60,260 L53,246 M60,260 L58,240 M60,260 L64,244 M60,260 L70,248" />
+  <path
+      android:strokeColor="@color/theme_sea_brand_dark"
+      android:strokeWidth="3"
+      android:pathData="M150,260 L143,246 M150,260 L148,240 M150,260 L154,244 M150,260 L160,248" />
+  <path
+      android:strokeColor="@color/theme_sea_brand_dark"
+      android:strokeWidth="3"
+      android:pathData="M250,260 L243,246 M250,260 L248,240 M250,260 L254,244 M250,260 L260,248" />
 
 </vector>

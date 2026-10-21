@@ -46,4 +46,26 @@
   <color name="theme_sea_on_launcher_bg_secondary">#B3FFFFFF</color>
   <color name="theme_sea_splash_bg">#FFFFFF</color>
 
+
+  <!-- ========== 狐狸（插画取色：狐狸橙 #E2841F + 桦树蓝灰） ========== -->
+  <color name="theme_fox_brand">#E2841F</color>
+  <color name="theme_fox_brand_dark">#B45F10</color>
+  <color name="theme_fox_accent">#E2841F</color>
+  <color name="theme_fox_link">#B45F10</color>
+  <color name="theme_fox_shell">#44E2841F</color>
+  <color name="theme_fox_shell_strong">#52E2841F</color>
+  <color name="theme_fox_otp_arc">#E2841F</color>
+  <color name="theme_fox_otp_track">#EDE4DA</color>
+  <color name="theme_fox_ime_key_text">#B45F10</color>
+  <color name="theme_fox_blob_1">#E2841F</color>
+  <color name="theme_fox_blob_2">#9CC3DE</color>
+  <color name="theme_fox_blob_3">#F2C48B</color>
+  <color name="theme_fox_glass_scrim">#38FFFFFF</color>
+  <color name="theme_fox_top_wash">#B3FFFFFF</color>
+  <color name="theme_fox_home_card_wash">#9EFDF8F1</color>
+  <!-- 插画上半是亮蓝灰 #5B8DA8，白字对比只有 3:1，压不住，所以这套改用深青墨字 -->
+  <color name="theme_fox_on_launcher_bg">#FF10303F</color>
+  <color name="theme_fox_on_launcher_bg_secondary">#B310303F</color>
+  <color name="theme_fox_splash_bg">#A4BBC8</color>
+
 </resources>

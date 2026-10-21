@@ -433,6 +433,12 @@ The \n database is encrypted using AES256. No one can open your database without
     <string name="theme_pkg_dialog_title"><![CDATA[Choose a theme]]></string>
     <string name="theme_pkg_elk"><![CDATA[Elk]]></string>
     <string name="theme_pkg_sea"><![CDATA[Sea]]></string>
+    <string name="theme_pkg_fox"><![CDATA[Fox]]></string>
+    <string name="theme_guide_title"><![CDATA[Switch themes in app]]></string>
+    <string name="theme_guide_desc"><![CDATA[The welcome screen, home and group pages can now use a different illustration and color palette together. Tap a card below to try it right away.]]></string>
+    <string name="theme_guide_path"><![CDATA[You can also change it later in Settings - UI settings - Theme.]]></string>
+    <string name="theme_guide_action"><![CDATA[All themes]]></string>
+    <string name="theme_guide_using"><![CDATA[In use]]></string>
     <string name="open_setting"><![CDATA[Open settings]]></string>
     <string-array name="sek_ley_theme_style_entries">
         <item><![CDATA[Follow the system]]></item>

@@ -13,7 +13,7 @@
         android:id="@+id/llContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/bg_sheet_glass"
+        android:background="@drawable/bg_sheet_solid"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
         >
 

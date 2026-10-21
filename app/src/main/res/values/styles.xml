@@ -157,6 +157,57 @@
     <item name="android:windowIsTranslucent">true</item>
   </style>
 
+  <style name="Theme.Kpa.Fox" parent="BaseTheme">
+    <item name="colorPrimary">@color/theme_fox_brand</item>
+    <item name="colorPrimaryDark">@color/theme_fox_brand_dark</item>
+    <item name="colorAccent">@color/theme_fox_accent</item>
+    <item name="kpaBrand">@color/theme_fox_brand</item>
+    <item name="kpaBrandDark">@color/theme_fox_brand_dark</item>
+    <item name="kpaBrandAccent">@color/theme_fox_accent</item>
+    <item name="kpaBrandText">@color/theme_fox_link</item>
+    <item name="kpaBrandShell">@color/theme_fox_shell</item>
+    <item name="kpaBrandShellStrong">@color/theme_fox_shell_strong</item>
+    <item name="kpaOtpArc">@color/theme_fox_otp_arc</item>
+    <item name="kpaOtpTrack">@color/theme_fox_otp_track</item>
+    <item name="kpaImeKeyText">@color/theme_fox_ime_key_text</item>
+    <item name="kpaGlassBlob1">@color/theme_fox_blob_1</item>
+    <item name="kpaGlassBlob2">@color/theme_fox_blob_2</item>
+    <item name="kpaGlassBlob3">@color/theme_fox_blob_3</item>
+    <item name="kpaGlassScrim">@color/theme_fox_glass_scrim</item>
+    <item name="kpaTopWash">@color/theme_fox_top_wash</item>
+    <item name="kpaHomeCardWash">@color/theme_fox_home_card_wash</item>
+    <item name="kpaOnLauncherBg">@color/theme_fox_on_launcher_bg</item>
+    <item name="kpaOnLauncherBgSecondary">@color/theme_fox_on_launcher_bg_secondary</item>
+    <item name="kpaSplashBg">@color/theme_fox_splash_bg</item>
+    <item name="kpaLauncherBg">@drawable/theme_fox_launcher_bg</item>
+    <item name="kpaMainBg">@drawable/theme_fox_main_bg</item>
+    <item name="kpaThemePreview">@drawable/theme_fox_launcher_bg</item>
+  </style>
+
+  <style name="Theme.Kpa.Fox.Splash" parent="Theme.Kpa.Fox">
+    <item name="android:windowAnimationStyle">@style/notAnimation</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    <item name="windowSplashScreenBackground">@color/theme_fox_splash_bg</item>
+    <item name="postSplashScreenTheme">@style/Theme.Kpa.Fox</item>
+    <item name="windowSplashScreenAnimationDuration">1000</item>
+  </style>
+
+  <style name="Theme.Kpa.Fox.Dialog" parent="Theme.Kpa.Fox">
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowIsFloating">true</item>
+    <item name="android:backgroundDimEnabled">true</item>
+    <item name="windowActionBar">false</item>
+    <item name="android:windowFullscreen">true</item>
+  </style>
+
+  <style name="Theme.Kpa.Fox.NoAnim" parent="Theme.Kpa.Fox">
+    <item name="android:windowAnimationStyle">@null</item>
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:colorBackgroundCacheHint">@null</item>
+    <item name="android:windowIsTranslucent">true</item>
+  </style>
+
   <style name="SplashTheme" parent="Theme.SplashScreen">
     <item name="android:windowAnimationStyle">@style/notAnimation</item>
     <item name="windowNoTitle">true</item>
@@ -413,13 +464,17 @@
   </style>
 
   <!-- 编辑条目页玻璃卡内输入框：outline 模式 + 0 宽描边 = 结构上不画底色也不画边框。
-       不能用 boxBackgroundMode=none——它和 dropdown / passwordToggle 等 endIcon 互斥，会直接 InflateException -->
+       不能用 boxBackgroundMode=none——它和 dropdown / passwordToggle 等 endIcon 互斥，会直接 InflateException。
+       boxBackgroundMode 必须显式写：官方链上它定义在 Base.Widget 层，个别系统（小米 Android 16）解析丢失
+       会落到 Design.TextInputLayout 的 none，与 dropdown 组合构造即崩（Crashlytics b2b5fe49） -->
   <style name="EditEntryField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+    <item name="boxBackgroundMode">outline</item>
     <item name="boxStrokeWidth">0dp</item>
     <item name="boxStrokeWidthFocused">0dp</item>
   </style>
 
   <style name="EditEntryFieldDropdown" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+    <item name="boxBackgroundMode">outline</item>
     <item name="boxStrokeWidth">0dp</item>
     <item name="boxStrokeWidthFocused">0dp</item>
   </style>

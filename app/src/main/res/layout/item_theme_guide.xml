@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card"
+    android:layout_width="132dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    app:cardBackgroundColor="@color/entry_card_bg"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/home_entry_card_stroke"
+    app:strokeWidth="1dp"
+    >
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingBottom="8dp"
+      >
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        >
+
+      <androidx.appcompat.widget.AppCompatImageView
+          android:id="@+id/ivPreview"
+          android:layout_width="match_parent"
+          android:layout_height="76dp"
+          android:layout_marginTop="6dp"
+          android:scaleType="centerCrop"
+          />
+
+      <androidx.appcompat.widget.AppCompatTextView
+          android:id="@+id/tvUsing"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_gravity="top|end"
+          android:layout_margin="6dp"
+          android:background="@drawable/bg_ime_key"
+          android:paddingStart="6dp"
+          android:paddingEnd="6dp"
+          android:text="@string/theme_guide_using"
+          android:textColor="?attr/kpaBrand"
+          android:textSize="@dimen/text_size_smallest"
+          />
+
+    </FrameLayout>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/text_black_color"
+        android:textSize="@dimen/text_size_normal"
+        />
+
+  </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

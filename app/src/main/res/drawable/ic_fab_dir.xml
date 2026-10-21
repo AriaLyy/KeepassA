@@ -7,7 +7,7 @@
       android:fillColor="@color/white"
       android:pathData="M975,774.77H49V220.37h857.09c38.11,0 69.04,30.93 69.04,69.04v485.37h-0.14zM627.71,220.37c0,-63.93 -51.78,-115.71 -115.71,-115.71H49v115.71h578.71" />
   <path
-      android:fillColor="@color/colorPrimary"
+      android:fillColor="?attr/kpaBrand"
       android:pathData="M164.72,620.26V273.11h694.56v347.14h-694.56z" />
   <path
       android:fillColor="@color/white"

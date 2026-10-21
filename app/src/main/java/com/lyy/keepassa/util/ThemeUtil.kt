@@ -50,6 +50,16 @@ object ThemeUtil {
         Variant.DIALOG to R.style.Theme_Kpa_Sea_Dialog,
         Variant.NO_ANIM to R.style.Theme_Kpa_Sea_NoAnim
       )
+    ),
+    FOX(
+      "fox",
+      R.string.theme_pkg_fox,
+      mapOf(
+        Variant.BASE to R.style.Theme_Kpa_Fox,
+        Variant.SPLASH to R.style.Theme_Kpa_Fox_Splash,
+        Variant.DIALOG to R.style.Theme_Kpa_Fox_Dialog,
+        Variant.NO_ANIM to R.style.Theme_Kpa_Fox_NoAnim
+      )
     );
 
     companion object {

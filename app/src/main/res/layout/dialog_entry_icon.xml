@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 图标选择弹层：玻璃面板（bg_sheet_glass，20dp 顶部圆角），
+<!-- 图标选择弹层：实色面板（bg_sheet_solid，20dp 顶部圆角），
      标题左对齐，右侧默认/自定义切换，网格为圆角涟漪图标格 -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -14,7 +14,7 @@
         android:id="@+id/llContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/bg_sheet_glass"
+        android:background="@drawable/bg_sheet_solid"
         android:orientation="vertical"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
         >

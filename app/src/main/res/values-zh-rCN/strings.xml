@@ -447,6 +447,12 @@
     <string name="theme_pkg_dialog_title">选择主题</string>
     <string name="theme_pkg_elk">麋鹿</string>
     <string name="theme_pkg_sea">沧海</string>
+    <string name="theme_pkg_fox">狐狸</string>
+    <string name="theme_guide_title">主题可以换了</string>
+    <string name="theme_guide_desc">启动页、首页和群组页现在能整套换插画与配色。点下面的卡片，立刻就能换给你看。</string>
+    <string name="theme_guide_path">之后也可以在 设置 → UI 设置 → 主题 里更换。</string>
+    <string name="theme_guide_action">全部主题</string>
+    <string name="theme_guide_using">使用中</string>
     <string name="open_setting">打开设置</string>
     <string-array name="sek_ley_theme_style_entries">
         <item>跟随系统</item>

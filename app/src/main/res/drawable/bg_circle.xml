@@ -3,7 +3,7 @@
     android:shape="oval"
     >
 
-    <solid android:color="@color/colorPrimary"/>
+    <solid android:color="?attr/kpaBrand"/>
 
     <size
         android:width="100dp"

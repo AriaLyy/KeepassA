@@ -42,4 +42,25 @@
   <color name="theme_sea_on_launcher_bg_secondary">#B3FFFFFF</color>
   <color name="theme_sea_splash_bg">#232827</color>
 
+
+  <!-- ========== 狐狸 ========== -->
+  <color name="theme_fox_brand">#E2841F</color>
+  <color name="theme_fox_brand_dark">#7A3E0C</color>
+  <color name="theme_fox_accent">#F0A05A</color>
+  <color name="theme_fox_link">#F0A05A</color>
+  <color name="theme_fox_shell">#44F0A05A</color>
+  <color name="theme_fox_shell_strong">#52F0A05A</color>
+  <color name="theme_fox_otp_arc">#F0A05A</color>
+  <color name="theme_fox_otp_track">#4E463E</color>
+  <color name="theme_fox_ime_key_text">#F0A05A</color>
+  <color name="theme_fox_blob_1">#F0A05A</color>
+  <color name="theme_fox_blob_2">#9CC3DE</color>
+  <color name="theme_fox_blob_3">#F2C48B</color>
+  <color name="theme_fox_glass_scrim">#1AFFFFFF</color>
+  <color name="theme_fox_top_wash">#B3FFFFFF</color>
+  <color name="theme_fox_home_card_wash">#FF3A3A3A</color>
+  <color name="theme_fox_on_launcher_bg">#FF10303F</color>
+  <color name="theme_fox_on_launcher_bg_secondary">#B310303F</color>
+  <color name="theme_fox_splash_bg">#22282C</color>
+
 </resources>

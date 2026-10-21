@@ -44,6 +44,7 @@ import com.lyy.keepassa.view.main.chain.DonateChain
 import com.lyy.keepassa.view.main.chain.IMainDialogInterceptor
 import com.lyy.keepassa.view.main.chain.NotifyPermissionsChain
 import com.lyy.keepassa.view.main.chain.ReviewChain
+import com.lyy.keepassa.view.main.chain.ThemeGuideChain
 import com.lyy.keepassa.view.main.chain.VersionLogChain
 import com.lyy.keepassa.widget.BubbleTextView
 import com.lyy.keepassa.widget.BubbleTextView.OnIconClickListener
@@ -172,6 +173,7 @@ class MainModule : BaseModule() {
       }
       val list = arrayListOf<IMainDialogInterceptor>().apply {
         add(VersionLogChain())
+        add(ThemeGuideChain())
         add(DevBirthdayChain())
         add(DonateChain())
         add(ReviewChain())
