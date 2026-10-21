@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  主题色板（日间）。每套主题一组 theme_<id>_*，值由 Theme.Kpa.<Id> 映射到 kpa* attr。
+  夜间同名条目在 values-night/colors_theme.xml 里覆盖，因此样式不需要再分日/夜两套。
+  新增一套主题＝这里加一组色 + 那里加一组色 + styles.xml 加一对 Theme.Kpa.*，别在页面里写死色值。
+-->
+<resources>
+
+  <!-- ========== 麋鹿（默认主题，色值与迁移前的 @color 一一对应） ========== -->
+  <color name="theme_elk_brand">#4E85DB</color>
+  <color name="theme_elk_brand_dark">#4E85DB</color>
+  <color name="theme_elk_accent">#4E85DB</color>
+  <color name="theme_elk_link">#4E85DB</color>
+  <color name="theme_elk_shell">#444E85DB</color>
+  <color name="theme_elk_shell_strong">#524E85DB</color>
+  <color name="theme_elk_otp_arc">#4E85DB</color>
+  <color name="theme_elk_otp_track">#E3E7EC</color>
+  <color name="theme_elk_ime_key_text">#4E85DB</color>
+  <color name="theme_elk_blob_1">#4E85DB</color>
+  <color name="theme_elk_blob_2">#B48CFF</color>
+  <color name="theme_elk_blob_3">#95DAED</color>
+  <color name="theme_elk_glass_scrim">#38FFFFFF</color>
+  <color name="theme_elk_top_wash">#B3FFFFFF</color>
+  <color name="theme_elk_home_card_wash">#9EF4F8FD</color>
+  <color name="theme_elk_on_launcher_bg">#FFFFFF</color>
+  <color name="theme_elk_on_launcher_bg_secondary">#B3FFFFFF</color>
+  <color name="theme_elk_splash_bg">#FFFFFF</color>
+
+  <!-- ========== 沧海（青绿系，与麋鹿同构图的第二套插画） ========== -->
+  <color name="theme_sea_brand">#2E8C8C</color>
+  <color name="theme_sea_brand_dark">#1F6E6E</color>
+  <color name="theme_sea_accent">#2E8C8C</color>
+  <color name="theme_sea_link">#1F7A7A</color>
+  <color name="theme_sea_shell">#442E8C8C</color>
+  <color name="theme_sea_shell_strong">#522E8C8C</color>
+  <color name="theme_sea_otp_arc">#2E8C8C</color>
+  <color name="theme_sea_otp_track">#E2EAE9</color>
+  <color name="theme_sea_ime_key_text">#1F7A7A</color>
+  <color name="theme_sea_blob_1">#2E8C8C</color>
+  <color name="theme_sea_blob_2">#F0C987</color>
+  <color name="theme_sea_blob_3">#A8D8C9</color>
+  <color name="theme_sea_glass_scrim">#38FFFFFF</color>
+  <color name="theme_sea_top_wash">#B3FFFFFF</color>
+  <color name="theme_sea_home_card_wash">#9EF1F9F7</color>
+  <color name="theme_sea_on_launcher_bg">#FFFFFF</color>
+  <color name="theme_sea_on_launcher_bg_secondary">#B3FFFFFF</color>
+  <color name="theme_sea_splash_bg">#FFFFFF</color>
+
+</resources>

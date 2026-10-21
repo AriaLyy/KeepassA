@@ -65,5 +65,29 @@
     <attr name="dsb_indicatorSeparation" format="integer|dimension" />
   </declare-styleable>
 
+  <!-- ========== 主题令牌 ==========
+       每套主题在 Theme.Kpa.* 里给这些 attr 赋值，色值见 colors_theme.xml（日/夜各一份）。
+       页面一律用 ?attr/ 取值，不要再直接引用 @color，否则换主题不跟着变。 -->
+  <attr name="kpaBrand" format="color" />
+  <attr name="kpaBrandDark" format="color" />
+  <attr name="kpaBrandAccent" format="color" />
+  <attr name="kpaBrandText" format="color" />
+  <attr name="kpaBrandShell" format="color" />
+  <attr name="kpaBrandShellStrong" format="color" />
+  <attr name="kpaOtpArc" format="color" />
+  <attr name="kpaOtpTrack" format="color" />
+  <attr name="kpaImeKeyText" format="color" />
+  <attr name="kpaGlassBlob1" format="color" />
+  <attr name="kpaGlassBlob2" format="color" />
+  <attr name="kpaGlassBlob3" format="color" />
+  <attr name="kpaGlassScrim" format="color" />
+  <attr name="kpaTopWash" format="color" />
+  <attr name="kpaHomeCardWash" format="color" />
+  <attr name="kpaOnLauncherBg" format="color" />
+  <attr name="kpaOnLauncherBgSecondary" format="color" />
+  <attr name="kpaSplashBg" format="color" />
+  <attr name="kpaLauncherBg" format="reference" />
+  <attr name="kpaMainBg" format="reference" />
+  <attr name="kpaThemePreview" format="reference" />
 
 </resources>

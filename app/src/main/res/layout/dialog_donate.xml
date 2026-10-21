@@ -16,7 +16,7 @@
         android:drawablePadding="4dp"
         android:gravity="center_vertical"
         android:text="@string/donate"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         style="@style/DialogTitleStyle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

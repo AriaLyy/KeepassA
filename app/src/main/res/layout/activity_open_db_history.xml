@@ -21,7 +21,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/theme_elk_launcher_bg"
+        app:srcCompat="?attr/kpaLauncherBg"
         />
 
     <!-- 插画底透明标题栏：容器消化状态栏 inset，layout_action_bar 原样 include，
@@ -69,7 +69,7 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="40dp"
         android:visibility="gone"
-        app:cardBackgroundColor="@color/home_entry_card_bg"
+        app:cardBackgroundColor="?attr/kpaHomeCardWash"
         app:cardCornerRadius="@dimen/change_db_panel_radius"
         app:cardElevation="@dimen/home_entry_card_elevation"
         app:layout_constraintBottom_toBottomOf="parent"

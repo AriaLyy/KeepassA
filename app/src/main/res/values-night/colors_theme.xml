@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主题色板（夜间），覆盖 values/colors_theme.xml 的同名条目。 -->
+<resources>
+
+  <!-- ========== 麋鹿（值对应迁移前 values-night/colors.xml 的同名 @color） ========== -->
+  <color name="theme_elk_brand">#4E85DB</color>
+  <color name="theme_elk_brand_dark">#2C5BA8</color>
+  <color name="theme_elk_accent">#6FA0E5</color>
+  <color name="theme_elk_link">#6FA0E5</color>
+  <color name="theme_elk_shell">#446FA0E5</color>
+  <color name="theme_elk_shell_strong">#526FA0E5</color>
+  <color name="theme_elk_otp_arc">#6FA0E5</color>
+  <color name="theme_elk_otp_track">#4E5359</color>
+  <color name="theme_elk_ime_key_text">#6FA0E5</color>
+  <color name="theme_elk_blob_1">#6FA0E5</color>
+  <color name="theme_elk_blob_2">#B48CFF</color>
+  <color name="theme_elk_blob_3">#95DAED</color>
+  <color name="theme_elk_glass_scrim">#1AFFFFFF</color>
+  <color name="theme_elk_top_wash">#B3FFFFFF</color>
+  <color name="theme_elk_home_card_wash">#FF3A3A3A</color>
+  <color name="theme_elk_on_launcher_bg">#FFFFFF</color>
+  <color name="theme_elk_on_launcher_bg_secondary">#B3FFFFFF</color>
+  <color name="theme_elk_splash_bg">#2E2F2F</color>
+
+  <!-- ========== 沧海 ========== -->
+  <color name="theme_sea_brand">#2E8C8C</color>
+  <color name="theme_sea_brand_dark">#14494C</color>
+  <color name="theme_sea_accent">#62C2BB</color>
+  <color name="theme_sea_link">#62C2BB</color>
+  <color name="theme_sea_shell">#4462C2BB</color>
+  <color name="theme_sea_shell_strong">#5262C2BB</color>
+  <color name="theme_sea_otp_arc">#62C2BB</color>
+  <color name="theme_sea_otp_track">#454E52</color>
+  <color name="theme_sea_ime_key_text">#62C2BB</color>
+  <color name="theme_sea_blob_1">#62C2BB</color>
+  <color name="theme_sea_blob_2">#E0BC86</color>
+  <color name="theme_sea_blob_3">#9CCBBE</color>
+  <color name="theme_sea_glass_scrim">#1AFFFFFF</color>
+  <color name="theme_sea_top_wash">#B3FFFFFF</color>
+  <color name="theme_sea_home_card_wash">#FF333A39</color>
+  <color name="theme_sea_on_launcher_bg">#FFFFFF</color>
+  <color name="theme_sea_on_launcher_bg_secondary">#B3FFFFFF</color>
+  <color name="theme_sea_splash_bg">#232827</color>
+
+</resources>

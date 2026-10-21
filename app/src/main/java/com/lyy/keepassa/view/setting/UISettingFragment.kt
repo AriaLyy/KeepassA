@@ -25,6 +25,7 @@ import com.lyy.keepassa.event.CheckEnvEvent
 import com.lyy.keepassa.event.ShowTOTPEvent
 import com.lyy.keepassa.router.DialogRouter
 import com.lyy.keepassa.util.BarUtil
+import com.lyy.keepassa.util.ThemeUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
@@ -46,6 +47,7 @@ class UISettingFragment : PreferenceFragmentCompat() {
     handleShowStatusBar()
     handleShowMainTotpTab()
     handleThemStyle()
+    handleThemePkg()
     handleTip()
   }
 
@@ -94,6 +96,18 @@ class UISettingFragment : PreferenceFragmentCompat() {
       }
 
       return@setOnPreferenceChangeListener true
+    }
+  }
+
+  /**
+   * handle theme package（应用内切换主题图片与色板）
+   */
+  private fun handleThemePkg() {
+    val pre = findPreference<Preference>(getString(R.string.set_key_theme_pkg))
+    pre?.summary = getString(ThemeUtil.current(requireContext()).nameRes)
+    pre?.setOnPreferenceClickListener {
+      Routerfit.create(DialogRouter::class.java).showThemePickerDialog()
+      return@setOnPreferenceClickListener true
     }
   }
 

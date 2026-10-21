@@ -39,6 +39,7 @@ import com.lyy.keepassa.service.autofill.W3cHints
 import com.lyy.keepassa.util.HitUtil
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
+import com.lyy.keepassa.util.ThemeUtil
 import com.lyy.keepassa.util.cloud.DbSynUtil
 import com.lyy.keepassa.util.doOnItemClickListener
 import com.lyy.keepassa.view.dialog.OnMsgBtClickListener
@@ -75,6 +76,8 @@ internal class CommonSearchActivity : BaseActivity<ActivityAutoFillEntrySearchBi
   @Autowired(name = "onlySearch")
   @JvmField
   var onlySearch: Boolean = false
+
+  override fun themeVariant(): ThemeUtil.Variant = ThemeUtil.Variant.DIALOG
 
   override fun setLayoutId(): Int {
     return R.layout.activity_auto_fill_entry_search

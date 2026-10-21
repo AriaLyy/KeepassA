@@ -17,7 +17,7 @@ import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import androidx.annotation.ColorRes
+import androidx.annotation.ColorInt
 import androidx.annotation.DimenRes
 import androidx.appcompat.view.menu.MenuPopupHelper
 import androidx.core.content.ContextCompat
@@ -372,7 +372,7 @@ fun GlassBackgroundView.bindAsEntryListBg() {
     return
   }
   // widget 默认 35% 白会把色斑洗到和玻璃卡撞色（实测 ΔL=0.3），主页必须压到 10%
-  setScrimColor(ContextCompat.getColor(context, R.color.home_glass_scrim))
+  setScrimColor(ThemeUtil.glassScrim(context))
   // 首页场大部分被卡片盖住、可见区域小，漂移速度加倍才读得出"在动"
   setBlobPeriodScale(2f)
   // 顶部洗白带由宿主页面按真实状态栏 inset 调 [coverStatusBar]
@@ -392,13 +392,13 @@ fun GlassBackgroundView.bindAsEntryListBg() {
 fun GlassBackgroundView.coverStatusBar(
   statusBarPx: Int,
   washUnderPx: Int,
-  @ColorRes washColor: Int,
+  @ColorInt washColor: Int,
   @DimenRes fadeDimen: Int
 ) {
   updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = -statusBarPx }
   setTopWash(
     statusBarPx + washUnderPx,
-    ContextCompat.getColor(context, washColor),
+    washColor,
     context.resources.getDimensionPixelSize(fadeDimen)
   )
 }

@@ -30,7 +30,7 @@
         android:layout_height="48dp"
         android:gravity="center_vertical"
         android:text="@{TextUtils.isEmpty(dialog.msgTitle) ? @string/hint : dialog.msgTitle}"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"

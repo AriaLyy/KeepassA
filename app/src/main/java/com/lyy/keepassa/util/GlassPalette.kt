@@ -19,6 +19,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
 import kotlin.math.min
+import com.lyy.keepassa.util.ThemeUtil
+import com.lyy.keepassa.base.BaseApp
 
 /**
  * 玻璃化页面的配色来源：从条目图标提取色斑主色与卡片色。
@@ -40,7 +42,7 @@ object GlassPalette {
       val temp =
         IconUtil.getBitmapFromDrawable(context, icon, 40.toPx())
       if (temp == null || temp.isRecycled) {
-        return@with Pair(Color.WHITE, ResUtil.getColor(R.color.color_444E85DB))
+        return@with Pair(Color.WHITE, ThemeUtil.brandShell(BaseApp.APP))
       }
       val sw = Palette.from(temp)
         .maximumColorCount(16)
@@ -53,7 +55,7 @@ object GlassPalette {
         sw.darkVibrantSwatch != null -> sw.darkVibrantSwatch!!.rgb
         sw.lightVibrantSwatch != null -> sw.lightVibrantSwatch!!.rgb
         sw.vibrantSwatch != null -> sw.vibrantSwatch!!.rgb
-        else -> ResUtil.getColor(R.color.color_444E85DB)
+        else -> ThemeUtil.brandShell(BaseApp.APP)
       }
 
       val bgColor = if (KpaUtil.isNightMode()) {
@@ -71,7 +73,7 @@ object GlassPalette {
    * 与详情页 setIcon 的缺省分支同值，保证两页观感一致
    */
   fun defaultIconColors(): Pair<Int, Int> {
-    val defColor = ResUtil.getColor(R.color.color_444E85DB)
+    val defColor = ThemeUtil.brandShell(BaseApp.APP)
     return Pair(defColor, defColor)
   }
 

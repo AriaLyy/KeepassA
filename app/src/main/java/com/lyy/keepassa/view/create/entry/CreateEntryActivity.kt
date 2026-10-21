@@ -67,6 +67,7 @@ import com.lyy.keepassa.util.doClick
 import com.lyy.keepassa.util.handleBottomEdge
 import com.lyy.keepassa.util.hasTOTP
 import com.lyy.keepassa.util.loadImg
+import com.lyy.keepassa.util.ThemeUtil
 import com.lyy.keepassa.util.loadImgWithInset
 import com.lyy.keepassa.util.takePermission
 import com.lyy.keepassa.util.totp.OtpEnum
@@ -251,12 +252,12 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
   private fun setupGlassTopEdge(statusBarPx: Int) {
     binding.ivBlur.coverStatusBar(
       statusBarPx, binding.topAppBar.height,
-      R.color.edit_top_wash, R.dimen.edit_top_wash_fade
+      ThemeUtil.topWash(this), R.dimen.edit_top_wash_fade
     )
     binding.topAppBar.doOnLayout { bar ->
       binding.ivBlur.coverStatusBar(
         statusBarPx, bar.height,
-        R.color.edit_top_wash, R.dimen.edit_top_wash_fade
+        ThemeUtil.topWash(this), R.dimen.edit_top_wash_fade
       )
     }
   }

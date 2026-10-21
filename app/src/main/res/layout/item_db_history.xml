@@ -9,7 +9,7 @@
     android:layout_marginBottom="10dp"
     android:clickable="true"
     android:focusable="true"
-    app:cardBackgroundColor="@color/home_entry_card_bg"
+    app:cardBackgroundColor="?attr/kpaHomeCardWash"
     app:cardCornerRadius="@dimen/home_entry_card_radius"
     app:cardElevation="@dimen/home_entry_card_elevation"
     app:strokeColor="@color/home_entry_card_stroke"

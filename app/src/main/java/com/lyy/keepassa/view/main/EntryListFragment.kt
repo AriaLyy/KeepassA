@@ -41,6 +41,7 @@ import com.lyy.keepassa.view.SimpleEntryAdapter
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import com.lyy.keepassa.util.ThemeUtil
 
 @Route(path = "/main/fragment/entry")
 class EntryListFragment : BaseFragment<FragmentEntryRecordBinding>() {
@@ -146,11 +147,7 @@ class EntryListFragment : BaseFragment<FragmentEntryRecordBinding>() {
   }
 
   private fun initRefresh() {
-    binding.swipe.setColorSchemeColors(
-      Color.parseColor("#4E85DB"),
-      Color.parseColor("#B48CFF"),
-      Color.parseColor("#95DAED")
-    )
+    binding.swipe.setColorSchemeColors(*ThemeUtil.getGlassBgColors(requireContext()).toIntArray())
     binding.swipe.setOnRefreshListener {
       setData()
     }

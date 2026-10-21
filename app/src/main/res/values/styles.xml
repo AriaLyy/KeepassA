@@ -43,6 +43,118 @@
     <item name="android:windowActivityTransitions">true</item>
     <item name="android:windowLightStatusBar">?isLightTheme</item>
     <item name="android:windowAnimationStyle">@style/notAnimation</item>
+
+    <!-- 主题令牌的兜底值（=麋鹿）。放在基座里是为了让 ?attr/kpa* 在没有主题包样式的上下文
+         里也解析得出来：Application（IME 服务走 app 主题）、没 setStyle 的对话框、
+         清单里挂 DialogActivityStyle / Theme.notAnimation 的页面首帧。
+         Theme.Kpa.* 会把它们按各自色板覆盖掉 -->
+    <item name="kpaBrand">@color/theme_elk_brand</item>
+    <item name="kpaBrandDark">@color/theme_elk_brand_dark</item>
+    <item name="kpaBrandAccent">@color/theme_elk_accent</item>
+    <item name="kpaBrandText">@color/theme_elk_link</item>
+    <item name="kpaBrandShell">@color/theme_elk_shell</item>
+    <item name="kpaBrandShellStrong">@color/theme_elk_shell_strong</item>
+    <item name="kpaOtpArc">@color/theme_elk_otp_arc</item>
+    <item name="kpaOtpTrack">@color/theme_elk_otp_track</item>
+    <item name="kpaImeKeyText">@color/theme_elk_ime_key_text</item>
+    <item name="kpaGlassBlob1">@color/theme_elk_blob_1</item>
+    <item name="kpaGlassBlob2">@color/theme_elk_blob_2</item>
+    <item name="kpaGlassBlob3">@color/theme_elk_blob_3</item>
+    <item name="kpaGlassScrim">@color/theme_elk_glass_scrim</item>
+    <item name="kpaTopWash">@color/theme_elk_top_wash</item>
+    <item name="kpaHomeCardWash">@color/theme_elk_home_card_wash</item>
+    <item name="kpaOnLauncherBg">@color/theme_elk_on_launcher_bg</item>
+    <item name="kpaOnLauncherBgSecondary">@color/theme_elk_on_launcher_bg_secondary</item>
+    <item name="kpaSplashBg">@color/theme_elk_splash_bg</item>
+    <item name="kpaLauncherBg">@drawable/theme_elk_launcher_bg</item>
+    <item name="kpaMainBg">@drawable/theme_elk_main_bg</item>
+    <item name="kpaThemePreview">@drawable/theme_elk_launcher_bg</item>
+  </style>
+
+  <!-- ========== 多主题 ==========
+       一套主题 = Theme.Kpa.<Id>（色板 + 图片）+ Theme.Kpa.<Id>.Splash（启动页变体）。
+       日夜不另开样式：attr 指向的 @color 在 values-night/colors_theme.xml 里覆盖。
+       新增主题记得同步 ThemeRegistry，否则选不到。 -->
+
+  <!-- 默认主题的令牌就是 BaseTheme 里的兜底值，不再重复一遍；
+       新主题（下面的 Theme.Kpa.Sea）在这里覆盖全部 kpa* 令牌 -->
+  <style name="Theme.Kpa.Elk" parent="BaseTheme" />
+
+  <style name="Theme.Kpa.Elk.Splash" parent="Theme.Kpa.Elk">
+    <item name="android:windowAnimationStyle">@style/notAnimation</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    <item name="windowSplashScreenBackground">@color/theme_elk_splash_bg</item>
+    <item name="postSplashScreenTheme">@style/Theme.Kpa.Elk</item>
+    <item name="windowSplashScreenAnimationDuration">1000</item>
+  </style>
+
+  <style name="Theme.Kpa.Sea" parent="BaseTheme">
+    <item name="colorPrimary">@color/theme_sea_brand</item>
+    <item name="colorPrimaryDark">@color/theme_sea_brand_dark</item>
+    <item name="colorAccent">@color/theme_sea_accent</item>
+    <item name="kpaBrand">@color/theme_sea_brand</item>
+    <item name="kpaBrandDark">@color/theme_sea_brand_dark</item>
+    <item name="kpaBrandAccent">@color/theme_sea_accent</item>
+    <item name="kpaBrandText">@color/theme_sea_link</item>
+    <item name="kpaBrandShell">@color/theme_sea_shell</item>
+    <item name="kpaBrandShellStrong">@color/theme_sea_shell_strong</item>
+    <item name="kpaOtpArc">@color/theme_sea_otp_arc</item>
+    <item name="kpaOtpTrack">@color/theme_sea_otp_track</item>
+    <item name="kpaImeKeyText">@color/theme_sea_ime_key_text</item>
+    <item name="kpaGlassBlob1">@color/theme_sea_blob_1</item>
+    <item name="kpaGlassBlob2">@color/theme_sea_blob_2</item>
+    <item name="kpaGlassBlob3">@color/theme_sea_blob_3</item>
+    <item name="kpaGlassScrim">@color/theme_sea_glass_scrim</item>
+    <item name="kpaTopWash">@color/theme_sea_top_wash</item>
+    <item name="kpaHomeCardWash">@color/theme_sea_home_card_wash</item>
+    <item name="kpaOnLauncherBg">@color/theme_sea_on_launcher_bg</item>
+    <item name="kpaOnLauncherBgSecondary">@color/theme_sea_on_launcher_bg_secondary</item>
+    <item name="kpaSplashBg">@color/theme_sea_splash_bg</item>
+    <item name="kpaLauncherBg">@drawable/theme_sea_launcher_bg</item>
+    <item name="kpaMainBg">@drawable/theme_sea_main_bg</item>
+    <item name="kpaThemePreview">@drawable/theme_sea_launcher_bg</item>
+  </style>
+
+  <style name="Theme.Kpa.Sea.Splash" parent="Theme.Kpa.Sea">
+    <item name="android:windowAnimationStyle">@style/notAnimation</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    <item name="windowSplashScreenBackground">@color/theme_sea_splash_bg</item>
+    <item name="postSplashScreenTheme">@style/Theme.Kpa.Sea</item>
+    <item name="windowSplashScreenAnimationDuration">1000</item>
+  </style>
+
+  <!-- 清单里 DialogActivityStyle / Theme.notAnimation 那几个页面用的窗口属性，
+       换成主题包版本时才带上 kpa* 令牌，否则它们布局里的 ?attr 解析不出来 -->
+  <style name="Theme.Kpa.Elk.Dialog" parent="Theme.Kpa.Elk">
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowIsFloating">true</item>
+    <item name="android:backgroundDimEnabled">true</item>
+    <item name="windowActionBar">false</item>
+    <item name="android:windowFullscreen">true</item>
+  </style>
+
+  <style name="Theme.Kpa.Elk.NoAnim" parent="Theme.Kpa.Elk">
+    <item name="android:windowAnimationStyle">@null</item>
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:colorBackgroundCacheHint">@null</item>
+    <item name="android:windowIsTranslucent">true</item>
+  </style>
+
+  <style name="Theme.Kpa.Sea.Dialog" parent="Theme.Kpa.Sea">
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowIsFloating">true</item>
+    <item name="android:backgroundDimEnabled">true</item>
+    <item name="windowActionBar">false</item>
+    <item name="android:windowFullscreen">true</item>
+  </style>
+
+  <style name="Theme.Kpa.Sea.NoAnim" parent="Theme.Kpa.Sea">
+    <item name="android:windowAnimationStyle">@null</item>
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:colorBackgroundCacheHint">@null</item>
+    <item name="android:windowIsTranslucent">true</item>
   </style>
 
   <style name="SplashTheme" parent="Theme.SplashScreen">
@@ -196,19 +308,19 @@
   <!-- InputEditTextLayout hint样式 -->
   <style name="InputEditTextHintStyle" parent="TextAppearance.AppCompat">
     <item name="android:textSize">@dimen/text_size_smallest</item>
-    <item name="android:textColor">@color/colorAccent</item>
+    <item name="android:textColor">?attr/kpaBrandAccent</item>
   </style>
 
   <!-- InputEditTextLayout 长度统计样式 -->
   <style name="InputEditTextOverAppearance" parent="TextAppearance.AppCompat">
     <item name="android:textSize">@dimen/text_size_small</item>
-    <item name="android:textColor">@color/text_blue_color</item>
+    <item name="android:textColor">?attr/kpaBrandText</item>
   </style>
 
   <style name="KapTabLayoutStyle">
     <item name="tabInlineLabel">true</item>
-    <item name="tabIndicatorColor">@color/colorPrimary</item>
-    <item name="tabSelectedTextColor">@color/colorPrimary</item>
+    <item name="tabIndicatorColor">?attr/kpaBrand</item>
+    <item name="tabSelectedTextColor">?attr/kpaBrand</item>
     <item name="tabTextColor">@color/text_gray_color</item>
     <item name="tabIconTint">@color/selector_tab_text</item>
     <item name="tabBackground">@color/background_color</item>
@@ -345,7 +457,7 @@
   <style name="KpaCheckBox" parent="">
     <item name="colorOnSurface">@color/transparent</item>
     <item name="colorOutline">@color/white</item>
-    <item name="colorSecondary">@color/colorAccent</item>
+    <item name="colorSecondary">?attr/kpaBrandAccent</item>
   </style>
 
 </resources>

@@ -143,7 +143,7 @@ class GroupDetailActivity : BaseActivity<ActivityGroupDetailBinding>() {
       finishAfterTransition()
     }
 
-    binding.ivTheme.loadImg(ThemeUtil.getThemeMainBg())
+    binding.ivTheme.loadImg(ThemeUtil.getThemeMainBg(this))
   }
 
   override fun finishAfterTransition() {

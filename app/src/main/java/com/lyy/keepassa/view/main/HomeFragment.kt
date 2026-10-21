@@ -55,6 +55,7 @@ import kotlinx.coroutines.launch
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode.MAIN
 import timber.log.Timber
+import com.lyy.keepassa.util.ThemeUtil
 
 @Route(path = "/main/fragment/home")
 class HomeFragment : BaseFragment<FragmentOnlyListBinding>() {
@@ -237,11 +238,7 @@ class HomeFragment : BaseFragment<FragmentOnlyListBinding>() {
   }
 
   private fun initRefresh() {
-    binding.swipe.setColorSchemeColors(
-      Color.parseColor("#4E85DB"),
-      Color.parseColor("#B48CFF"),
-      Color.parseColor("#95DAED")
-    )
+    binding.swipe.setColorSchemeColors(*ThemeUtil.getGlassBgColors(requireContext()).toIntArray())
     binding.swipe.setOnRefreshListener {
       if (BaseApp.dbRecord == null) {
         finishRefresh(false)

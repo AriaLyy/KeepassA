@@ -42,7 +42,7 @@
         android:layout_marginStart="4dp"
         android:background="@drawable/bg_ripple_white_selector"
         android:text="@string/close"
-        android:textColor="@color/colorPrimary"
+        android:textColor="?attr/kpaBrand"
         />
 
     <androidx.appcompat.widget.AppCompatCheckBox

@@ -156,7 +156,7 @@
         android:paddingStart="8dp"
         android:paddingEnd="8dp"
         android:text="@string/merge_next"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         android:textSize="@dimen/text_size_small" />
 
   </LinearLayout>

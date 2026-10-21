@@ -81,6 +81,7 @@ import java.math.BigDecimal
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.GregorianCalendar
+import com.lyy.keepassa.util.ThemeUtil
 
 class KeepassAUtil private constructor() {
   companion object {
@@ -363,7 +364,7 @@ class KeepassAUtil private constructor() {
       val refStr = "${BaseApp.APP.resources.getString(R.string.ref_entry)}: "
       val tempStr = "${refStr}${KdbUtil.getUserName(entry)}"
       item.subTitle =
-        StringUtil.highLightStr(tempStr, refStr, ResUtil.getColor(R.color.colorPrimary), true)
+        StringUtil.highLightStr(tempStr, refStr, ThemeUtil.brand(BaseApp.APP), true)
     } else {
       item.subTitle = entry.username
       item.subIcon = subIconOf(entry.username)

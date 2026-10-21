@@ -18,7 +18,7 @@
         android:layout_gravity="center_horizontal"
         android:gravity="center"
         android:text="WebDav"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         android:textSize="@dimen/text_size_biggest"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -199,7 +199,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/bg_ripple_white_selector"
         android:text="@string/login"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         />
 
     <androidx.appcompat.widget.AppCompatCheckBox

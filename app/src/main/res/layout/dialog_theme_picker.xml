@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主题选择弹层：与图标选择弹层同款玻璃面板，两列卡片预览 -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    >
+
+  <androidx.coordinatorlayout.widget.CoordinatorLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      >
+
+    <RelativeLayout
+        android:id="@+id/llContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_sheet_glass"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+        >
+
+      <androidx.appcompat.widget.AppCompatTextView
+          android:id="@+id/tvTitle"
+          android:layout_width="wrap_content"
+          android:layout_height="56dp"
+          android:layout_marginStart="20dp"
+          android:fontFamily="sans-serif-medium"
+          android:gravity="center_vertical"
+          android:text="@string/theme_pkg_dialog_title"
+          android:textColor="@color/text_black_color"
+          android:textSize="16sp"
+          />
+
+      <androidx.recyclerview.widget.RecyclerView
+          android:id="@+id/rvList"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:layout_below="@+id/tvTitle"
+          android:clipToPadding="false"
+          android:overScrollMode="never"
+          android:paddingStart="8dp"
+          android:paddingEnd="8dp"
+          android:paddingBottom="16dp"
+          />
+
+    </RelativeLayout>
+
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>

@@ -26,7 +26,7 @@
         android:layout_gravity="center_horizontal"
         android:gravity="center_vertical"
         android:text="@string/kpa_totp"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         style="@style/DialogTitleStyle"
         />
 
@@ -34,7 +34,7 @@
         android:id="@+id/cvTime"
         android:layout_width="20dp"
         android:layout_height="20dp"
-        app:cv_bar_unreached_color="@color/text_blue_color"
+        app:cv_bar_unreached_color="?attr/kpaBrandText"
         app:cv_bar_reached_color="@color/color_BB757575"
         app:cv_bar_time="30"
         />
@@ -79,7 +79,7 @@
         android:background="@drawable/bg_ripple_white_selector"
         android:onClick="@{(v) -> dialog.onClick(v)}"
         android:text="@string/kpa_copy"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         app:layout_constraintTop_toBottomOf="@+id/tvTotp"
         app:layout_constraintEnd_toEndOf="parent"
         />

@@ -26,6 +26,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.lyy.keepassa.util.ThemeUtil
+import com.lyy.keepassa.base.BaseApp
 
 /**
  * @author laoyuyu
@@ -175,7 +177,7 @@ class MsgDialog : BaseDialog<DialogMsgBinding>(), View.OnClickListener {
       }
       if (enable) {
         btn.isEnabled = true
-        btn.setTextColor(ResUtil.getColor(com.lyy.widget.R.color.text_blue_color))
+        btn.setTextColor(ThemeUtil.brandText(com.lyy.keepassa.base.BaseApp.APP))
         btn.background = ResUtil.getDrawable(R.drawable.bg_ripple_white_selector)
       } else {
         btn.isEnabled = false

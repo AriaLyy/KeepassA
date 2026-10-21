@@ -31,6 +31,7 @@ import com.lyy.keepassa.router.ServiceRouter;
 import com.lyy.keepassa.service.feat.KpaSdkService;
 import com.lyy.keepassa.util.LanguageUtil;
 import com.lyy.keepassa.util.PrivacyAgreementConsent;
+import com.lyy.keepassa.util.ThemeUtil;
 import com.lyy.keepassa.util.cloud.merge.pending.AppForegroundState;
 import com.lyy.keepassa.view.StorageType;
 import java.util.Locale;
@@ -67,6 +68,16 @@ public class BaseApp extends MultiDexApplication {
     //super.attachBaseContext(LanguageUtil.INSTANCE.setLanguage(base, currentLang));
     super.attachBaseContext(base);
     setThemeStyle();
+    applyThemePkg();
+  }
+
+  /**
+   * 主题包（设置 → UI 设置 → 主题）。Activity 自己会在 onCreate 里换，这里换的是
+   * Application 的主题：IME 服务、无 setStyle 的对话框以及直接拿 app 上下文取主题的地方，
+   * 不换就会一直停在默认色板。
+   */
+  private void applyThemePkg() {
+    setTheme(ThemeUtil.INSTANCE.themeRes(this, ThemeUtil.Variant.BASE));
   }
 
   private void setThemeStyle() {

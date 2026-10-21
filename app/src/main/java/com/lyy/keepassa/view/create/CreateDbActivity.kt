@@ -38,6 +38,7 @@ import com.lyy.keepassa.widget.toPx
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import com.lyy.keepassa.util.ThemeUtil
 
 /**
  * 创建见数据库页面
@@ -84,7 +85,7 @@ class CreateDbActivity : BaseActivity<ActivityCreateDbBinding>(), View.OnClickLi
   private fun transparentToolbar() {
     toolbar.elevation = 0f
     toolbar.setBackgroundColor(Color.TRANSPARENT)
-    val onBg = ContextCompat.getColor(this, R.color.launcher_on_background_text)
+    val onBg = ThemeUtil.color(this, R.attr.kpaOnLauncherBg, R.color.theme_elk_on_launcher_bg)
     toolbar.setTitleTextColor(onBg)
     toolbar.navigationIcon?.mutate()?.setTint(onBg)
   }

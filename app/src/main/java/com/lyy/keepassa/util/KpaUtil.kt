@@ -45,6 +45,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import timber.log.Timber
 import java.util.Date
 import java.util.Locale
+import com.lyy.keepassa.util.ThemeUtil
 
 /**
  * @Author laoyuyu
@@ -136,7 +137,7 @@ object KpaUtil {
     item.subTitle = if (entry.isRef()) {
       val refStr = "${BaseApp.APP.resources.getString(R.string.ref_entry)}: "
       val tempStr = "${refStr}${KdbUtil.getUserName(entry)}"
-      StringUtil.highLightStr(tempStr, refStr, ResUtil.getColor(R.color.colorPrimary), true)
+      StringUtil.highLightStr(tempStr, refStr, ThemeUtil.brand(BaseApp.APP), true)
     } else {
       entry.username
     }

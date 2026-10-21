@@ -175,7 +175,7 @@
         android:drawableLeft="@drawable/ic_close"
         android:gravity="center"
         android:text="@string/cancel"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         android:textSize="@dimen/text_size_normal"
         />
 
@@ -192,7 +192,7 @@
         android:drawableLeft="@drawable/ic_done"
         android:gravity="center"
         android:text="@string/enter"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         android:textSize="@dimen/text_size_normal"
         />
 

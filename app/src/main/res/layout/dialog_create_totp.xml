@@ -17,7 +17,7 @@
         android:layout_height="48dp"
         android:gravity="center"
         android:text="@string/create_totp"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         style="@style/DialogTitleStyle"
         />
 

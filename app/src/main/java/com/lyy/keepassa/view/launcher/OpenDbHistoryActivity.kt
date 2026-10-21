@@ -42,6 +42,7 @@ import timber.log.Timber
 import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
+import com.lyy.keepassa.util.ThemeUtil
 
 /**
  * 数据库打开记录列表
@@ -77,10 +78,10 @@ class OpenDbHistoryActivity : BaseActivity<ActivityOpenDbHistoryBinding>() {
   private fun transparentToolbar() {
     toolbar.elevation = 0f
     toolbar.setBackgroundColor(Color.TRANSPARENT)
-    val onBg = ContextCompat.getColor(this, R.color.launcher_on_background_text)
+    val onBg = ThemeUtil.color(this, R.attr.kpaOnLauncherBg, R.color.theme_elk_on_launcher_bg)
     toolbar.setTitleTextColor(onBg)
     toolbar.setSubtitleTextColor(
-      ContextCompat.getColor(this, R.color.launcher_on_background_text_secondary)
+      ThemeUtil.color(this, R.attr.kpaOnLauncherBgSecondary, R.color.theme_elk_on_launcher_bg_secondary)
     )
     toolbar.navigationIcon?.mutate()?.setTint(onBg)
   }

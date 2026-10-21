@@ -17,7 +17,7 @@
         android:layout_height="48dp"
         android:gravity="center"
         android:text="@string/modify_db_pass"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         style="@style/DialogTitleStyle"
         />
 
@@ -102,7 +102,7 @@
           android:layout_height="wrap_content"
           android:background="@drawable/bg_ripple_white_selector"
           android:text="@string/enter"
-          android:textColor="@color/text_blue_color" />
+          android:textColor="?attr/kpaBrandText" />
 
     </LinearLayout>
 

@@ -24,7 +24,7 @@
 <!--        android:layout_gravity="center_horizontal"-->
 <!--        android:gravity="center_vertical"-->
 <!--        android:text="@string/donate"-->
-<!--        android:textColor="@color/text_blue_color"-->
+<!--        android:textColor="?attr/kpaBrandText"-->
 <!--        android:visibility="visible"-->
 <!--        app:layout_constraintEnd_toEndOf="parent"-->
 <!--        app:layout_constraintStart_toStartOf="parent"-->
@@ -64,7 +64,7 @@
 <!--        android:layout_height="wrap_content"-->
 <!--        android:layout_marginEnd="20dp"-->
 <!--        android:text="$5"-->
-<!--        android:textColor="@color/text_blue_color"-->
+<!--        android:textColor="?attr/kpaBrandText"-->
 <!--        android:textSize="@dimen/text_size_normal"-->
 <!--        app:layout_constraintBottom_toBottomOf="@+id/slider"-->
 <!--        app:layout_constraintEnd_toEndOf="parent"-->
@@ -90,7 +90,7 @@
 <!--        android:background="@drawable/bg_ripple_white_selector"-->
 <!--        android:onClick="@{(v) -> dialog.onClick(v)}"-->
 <!--        android:text="@string/enter"-->
-<!--        android:textColor="@color/text_blue_color"-->
+<!--        android:textColor="?attr/kpaBrandText"-->
 <!--        />-->
 
 

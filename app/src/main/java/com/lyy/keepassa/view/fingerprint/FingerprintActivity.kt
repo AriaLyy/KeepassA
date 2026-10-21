@@ -32,6 +32,7 @@ import com.lyy.keepassa.databinding.ActivityFingerprintBinding
 import com.lyy.keepassa.router.DialogRouter
 import com.lyy.keepassa.util.FingerprintUtil
 import com.lyy.keepassa.view.dialog.OnMsgBtClickListener
+import com.lyy.keepassa.util.ThemeUtil
 
 /**
  * 指纹签名验证，切换功能后，如果不重新验证指纹，弹出对话框提示验证
@@ -151,7 +152,7 @@ class FingerprintActivity : BaseActivity<ActivityFingerprintBinding>() {
       // 关闭
       module.curFlag = FLAG_CLOSE
       binding.closeHint.text = getString(R.string.disable)
-      binding.flSwitch.setBackgroundColor(getColor(R.color.colorAccent))
+      binding.flSwitch.setBackgroundColor(ThemeUtil.color(this, R.attr.kpaBrandAccent, R.color.theme_elk_accent))
 //      HitUtil.toaskShort("${getString(R.string.fingerprint_unlock)}${getString(R.string.closed)}")
       module.deleteQuickInfo()
       supportFragmentManager.beginTransaction()

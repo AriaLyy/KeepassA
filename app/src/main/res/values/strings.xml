@@ -426,8 +426,13 @@ The \n database is encrypted using AES256. No one can open your database without
     <string name="set_key_main_show_totp_tab_title"><![CDATA[Home page shows TOTP category]]></string>
     <string name="set_key_main_show_totp_tab_on"><![CDATA[Show TOTP categories]]></string>
     <string name="set_key_main_show_totp_tab_off"><![CDATA[Do not display TOTP category]]></string>
-    <string name="set_key_theme_style_title"><![CDATA[theme style]]></string>
+    <string name="set_key_theme_style_title"><![CDATA[Night mode]]></string>
     <string name="set_key_theme_style_summary"><![CDATA[Follow the system]]></string>
+    <string name="set_key_theme_pkg_title"><![CDATA[Theme]]></string>
+    <string name="set_key_theme_pkg_summary"><![CDATA[Current theme]]></string>
+    <string name="theme_pkg_dialog_title"><![CDATA[Choose a theme]]></string>
+    <string name="theme_pkg_elk"><![CDATA[Elk]]></string>
+    <string name="theme_pkg_sea"><![CDATA[Sea]]></string>
     <string name="open_setting"><![CDATA[Open settings]]></string>
     <string-array name="sek_ley_theme_style_entries">
         <item><![CDATA[Follow the system]]></item>

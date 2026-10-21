@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.lyy.keepassa.R
+import com.lyy.keepassa.util.ThemeUtil
 
 internal class ImeKeyboardViewBinder(
   private val context: Context,
@@ -46,7 +47,7 @@ internal class ImeKeyboardViewBinder(
       gravity = Gravity.CENTER
       minHeight = context.resources.getDimensionPixelSize(R.dimen.ime_key_height)
       setBackgroundResource(R.drawable.bg_ime_key)
-      setTextColor(context.getColor(R.color.ime_key_text))
+      setTextColor(ThemeUtil.color(context, R.attr.kpaImeKeyText, R.color.theme_elk_ime_key_text))
       textSize = 16f
       isClickable = true
       isFocusable = true

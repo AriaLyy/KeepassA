@@ -67,7 +67,7 @@
         android:clickable="true"
         android:padding="16dp"
         android:text="@string/change_db"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         android:textSize="@dimen/text_size_normal"
         />
 

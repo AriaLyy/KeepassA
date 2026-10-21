@@ -46,7 +46,7 @@
           android:layout_marginTop="16dp"
           android:fontFamily="sans-serif-medium"
           android:text="@string/open_db"
-          android:textColor="@color/launcher_on_background_text"
+          android:textColor="?attr/kpaOnLauncherBg"
           android:textSize="22sp"
           />
 
@@ -56,7 +56,7 @@
           android:layout_height="wrap_content"
           android:layout_marginTop="6dp"
           android:text="@string/change_db_subtitle"
-          android:textColor="@color/launcher_on_background_text_secondary"
+          android:textColor="?attr/kpaOnLauncherBgSecondary"
           android:textSize="@dimen/text_size_smaller"
           />
 
@@ -69,7 +69,7 @@
         android:layout_marginStart="@dimen/change_db_screen_inset"
         android:layout_marginTop="28dp"
         android:layout_marginEnd="@dimen/change_db_screen_inset"
-        app:cardBackgroundColor="@color/home_entry_card_bg"
+        app:cardBackgroundColor="?attr/kpaHomeCardWash"
         app:cardCornerRadius="@dimen/change_db_panel_radius"
         app:cardElevation="@dimen/home_entry_card_elevation"
         app:layout_constraintEnd_toEndOf="parent"
@@ -131,7 +131,7 @@
         android:layout_marginEnd="@dimen/change_db_screen_inset"
         android:clickable="true"
         android:focusable="true"
-        app:cardBackgroundColor="@color/home_entry_card_bg"
+        app:cardBackgroundColor="?attr/kpaHomeCardWash"
         app:cardCornerRadius="@dimen/home_entry_card_radius"
         app:cardElevation="@dimen/home_entry_card_elevation"
         app:layout_constraintEnd_toEndOf="parent"
@@ -206,7 +206,7 @@
         android:layout_marginEnd="@dimen/change_db_screen_inset"
         android:clickable="true"
         android:focusable="true"
-        app:cardBackgroundColor="@color/home_entry_card_bg"
+        app:cardBackgroundColor="?attr/kpaHomeCardWash"
         app:cardCornerRadius="@dimen/home_entry_card_radius"
         app:cardElevation="@dimen/home_entry_card_elevation"
         app:layout_constraintEnd_toEndOf="parent"

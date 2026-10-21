@@ -66,7 +66,7 @@
         android:layout_height="wrap_content"
         android:background="@drawable/bg_ripple_white_selector"
         android:text="@string/close"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintWidth_percent="0.5" />
@@ -79,7 +79,7 @@
         android:background="@drawable/bg_ripple_white_selector"
         android:drawablePadding="4dp"
         android:text="@string/donate"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/btEnter"

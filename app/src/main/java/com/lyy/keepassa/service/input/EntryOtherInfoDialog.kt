@@ -18,6 +18,7 @@ import com.lyy.keepassa.databinding.DialogOtherInfoBinding
 import com.lyy.keepassa.entity.SimpleItemEntity
 import com.lyy.keepassa.event.FillInfoEvent
 import com.lyy.keepassa.util.HitUtil
+import com.lyy.keepassa.util.ThemeUtil
 import org.greenrobot.eventbus.EventBus
 import java.util.UUID
 
@@ -37,6 +38,8 @@ class EntryOtherInfoDialog : BaseActivity<DialogOtherInfoBinding>() {
     EntryOtherInfoAdapter(this, moreInfoList)
   }
   private lateinit var pwEntry: PwEntryV4
+
+  override fun themeVariant(): ThemeUtil.Variant = ThemeUtil.Variant.DIALOG
 
   override fun setLayoutId(): Int {
     return R.layout.dialog_other_info

@@ -16,7 +16,7 @@
         android:layout_height="48dp"
         android:gravity="center"
         android:text="@string/create_group"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         style="@style/DialogTitleStyle"/>
 
     <View
@@ -83,7 +83,7 @@
           android:layout_height="wrap_content"
           android:background="@drawable/bg_ripple_white_selector"
           android:text="@string/enter"
-          android:textColor="@color/text_blue_color" />
+          android:textColor="?attr/kpaBrandText" />
 
     </LinearLayout>
 

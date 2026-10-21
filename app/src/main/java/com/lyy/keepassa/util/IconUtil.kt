@@ -40,6 +40,8 @@ import com.lyy.keepassa.widget.toPx
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import com.lyy.keepassa.util.ThemeUtil
+import com.lyy.keepassa.base.BaseApp
 
 object IconUtil {
 
@@ -318,7 +320,7 @@ object IconUtil {
       sw.darkVibrantSwatch != null -> sw.darkVibrantSwatch!!.rgb
       sw.lightVibrantSwatch != null -> sw.lightVibrantSwatch!!.rgb
       sw.vibrantSwatch != null -> sw.vibrantSwatch!!.rgb
-      else -> ResUtil.getColor(R.color.colorPrimary)
+      else -> ThemeUtil.brand(BaseApp.APP)
     }
   }
 }

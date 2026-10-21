@@ -61,7 +61,7 @@
                 android:layout_width="96dp"
                 android:layout_height="96dp"
                 android:layout_marginTop="8dp"
-                android:background="@color/color_444E85DB"
+                android:background="?attr/kpaBrandShell"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_baseline_photo_camera_24_inset"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -395,7 +395,7 @@
                       android:layout_gravity="center_vertical"
                       android:layout_marginStart="8dp"
                       app:radius="8dp"
-                      app:progress_text_color="@color/text_blue_color"
+                      app:progress_text_color="?attr/kpaBrandText"
                       app:progress_text_size="12sp"
                       app:progress_show_percent="false"
                       app:progress_unreached_bar_height="1dp"
@@ -492,9 +492,9 @@
             android:layout_gravity="end|bottom"
             android:layout_margin="16dp"
             android:contentDescription="@string/add_more"
-            app:backgroundTint="@color/colorPrimary"
+            app:backgroundTint="?attr/kpaBrand"
             app:srcCompat="@drawable/ic_add_24px"
-            app:rippleColor="@color/colorPrimary"
+            app:rippleColor="?attr/kpaBrand"
             />
 
       </androidx.coordinatorlayout.widget.CoordinatorLayout>

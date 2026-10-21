@@ -44,6 +44,7 @@ import com.lyy.keepassa.util.DbLockTrigger
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
 import com.lyy.keepassa.util.LanguageUtil
+import com.lyy.keepassa.util.ThemeUtil
 import com.lyy.keepassa.util.handleTopEdge
 import me.jessyan.autosize.AutoSizeConfig
 import timber.log.Timber
@@ -84,6 +85,7 @@ abstract class BaseActivity<VB : ViewDataBinding> : AbsActivity<VB>() {
   }
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    applyKpaTheme()
     enableEdgeToEdge()
     AutoSizeConfig.getInstance().screenHeight = ScreenUtils.getScreenHeight()
     AutoSizeConfig.getInstance().screenWidth = ScreenUtils.getScreenWidth()
@@ -99,6 +101,21 @@ abstract class BaseActivity<VB : ViewDataBinding> : AbsActivity<VB>() {
 
     handleStatusBar()
   }
+
+  /**
+   * 主题包（设置 → UI 设置 → 主题）。清单里的主题只负责首帧，这里在 super.onCreate 前换成
+   * 当前主题的变体，布局里的 ?attr/kpa* 才解析得出来——换晚一步就没机会了，
+   * AbsActivity 在 super.onCreate 里就已经 setContentView。
+   */
+  private fun applyKpaTheme() {
+    setTheme(ThemeUtil.themeRes(this, themeVariant()))
+  }
+
+  /**
+   * 清单里挂了专用窗口样式的页面要选对应变体（对话框式 / 无转场 / 启动页），
+   * 否则换主题会把它们的窗口行为一起换掉。
+   */
+  open fun themeVariant(): ThemeUtil.Variant = ThemeUtil.Variant.BASE
 
   open fun handleStatusBar() {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM){
@@ -198,19 +215,21 @@ abstract class BaseActivity<VB : ViewDataBinding> : AbsActivity<VB>() {
         try {
           Timber.d("updateResume")
           ActivityOptions.makeSceneTransitionAnimation(this)
+          // ReflectionUtil.getField 是 Java 平台类型，新系统上字段可能不存在而返回 null，
+          // 直接赋给非空类型会抛 "getField(...) must not be null"，xlog 里满屏误导性 NPE（issue #125）
           val stateField: Field = ReflectionUtil.getField(
             Activity::class.java,
             "mActivityTransitionState"
-          )
+          ) ?: return@addIdleHandler false
 
-          val stateObj = stateField.get(activity)
+          val stateObj = stateField.get(activity) ?: return@addIdleHandler false
           val activityTransitionStateClazz =
             classLoader.loadClass("android.app.ActivityTransitionState")
 
           val mPendingExitNamesField: Field = ReflectionUtil.getField(
             activityTransitionStateClazz,
             "mPendingExitNames"
-          )
+          ) ?: return@addIdleHandler false
           val b = buildSharedElements()
           mPendingExitNamesField.set(stateObj, b)
         } catch (e: java.lang.Exception) {

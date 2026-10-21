@@ -42,6 +42,7 @@ import com.lyy.keepassa.event.DbHistoryEvent
 import com.lyy.keepassa.router.ActivityRouter
 import com.lyy.keepassa.router.FragmentRouter
 import com.lyy.keepassa.util.EventBusHelper
+import com.lyy.keepassa.util.ThemeUtil
 import com.lyy.keepassa.util.handleTopEdge
 import com.lyy.keepassa.util.loadImg
 import com.lyy.keepassa.util.cloud.merge.pending.PendingMergeNotificationManager
@@ -69,6 +70,8 @@ class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
 
   private val saveEntityDelegate = SaveEntityDelegate(this)
   private val searchEntityDelegate = SearchEntityDelegate(this)
+
+  override fun themeVariant(): ThemeUtil.Variant = ThemeUtil.Variant.SPLASH
 
   override fun setLayoutId(): Int {
     return layout.activity_launcher
@@ -145,7 +148,7 @@ class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
    */
   private fun initUI() {
     // https://www.vecteezy.com/vector-art/3452115-wildlife-elk-in-forest-nature-landscape-vector-illustration
-    binding.ivBg.loadImg(R.drawable.theme_elk_launcher_bg)
+    binding.ivBg.loadImg(ThemeUtil.getThemeLauncherBg(this))
     module.getLastOpenDbHistory(this)
       .observe(this, Observer { t ->
         val fragment: Fragment

@@ -16,6 +16,7 @@ import android.view.View
 import androidx.core.content.ContextCompat
 import com.lyy.keepassa.R
 import kotlin.math.min
+import com.lyy.keepassa.util.ThemeUtil
 
 /**
  * TOTP 剩余时间倒计时环。
@@ -31,8 +32,8 @@ class OtpCountdownRing @JvmOverloads constructor(
   defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
-  private val arcColor = ContextCompat.getColor(context, R.color.entry_otp_arc)
-  private val trackColor = ContextCompat.getColor(context, R.color.entry_otp_track)
+  private val arcColor = ThemeUtil.color(context, R.attr.kpaOtpArc, R.color.theme_elk_otp_arc)
+  private val trackColor = ThemeUtil.color(context, R.attr.kpaOtpTrack, R.color.theme_elk_otp_track)
   private val strokeW = STROKE_DP * context.resources.displayMetrics.density
   private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
     style = Paint.Style.STROKE

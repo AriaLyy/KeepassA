@@ -15,7 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
-        tools:srcCompat="@drawable/theme_elk_launcher_bg"
+        tools:srcCompat="?attr/kpaLauncherBg"
         />
 
     <com.lyy.keepassa.view.WindowInsetsFrameLayout

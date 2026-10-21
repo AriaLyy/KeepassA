@@ -72,7 +72,7 @@
         android:layout_marginBottom="16dp"
         android:clickable="true"
         android:src="@drawable/ic_add"
-        app:backgroundTint="@color/colorPrimary"
+        app:backgroundTint="?attr/kpaBrand"
         app:elevation="2dp"
         app:fabCustomSize="@dimen/fab_bt_size"
         app:layout_behavior=".widget.FabScrollBehavior"

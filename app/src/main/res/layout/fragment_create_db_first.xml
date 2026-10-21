@@ -16,7 +16,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/change_db_screen_inset"
-        app:cardBackgroundColor="@color/home_entry_card_bg"
+        app:cardBackgroundColor="?attr/kpaHomeCardWash"
         app:cardCornerRadius="@dimen/change_db_panel_radius"
         app:cardElevation="@dimen/home_entry_card_elevation"
         app:layout_constraintBottom_toBottomOf="parent"

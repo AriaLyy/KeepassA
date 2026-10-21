@@ -148,7 +148,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
       statusBarPx,
       resources.getDimensionPixelSize(R.dimen.home_toolbar_h) +
         resources.getDimensionPixelSize(R.dimen.home_tab_h),
-      R.color.home_top_wash,
+      ThemeUtil.topWash(this),
       R.dimen.home_top_wash_fade
     )
   }
@@ -157,7 +157,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
     binding.glassBg.bindAsEntryListBg()
     // API 35 以下没有 insets 回调，先按旧 dimen 估一个状态栏高度铺上；35 起回调会用真实值覆盖
     onStatusBarInset(BarUtils.getStatusBarHeight())
-    binding.ivTheme.loadImg(ThemeUtil.getThemeMainBg())
+    binding.ivTheme.loadImg(ThemeUtil.getThemeMainBg(this))
   }
 
   private fun initMenu() {

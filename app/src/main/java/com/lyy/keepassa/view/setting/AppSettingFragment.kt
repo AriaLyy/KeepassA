@@ -66,6 +66,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 import java.util.Locale
+import com.lyy.keepassa.util.ThemeUtil
 
 /**
  * 应用设置
@@ -187,7 +188,7 @@ class AppSettingFragment : PreferenceFragmentCompat() {
 
   private suspend fun itemViewAnim(view: View) {
     withContext(Dispatchers.Main) {
-      view.setBackgroundColor(ResUtil.getColor(R.color.color_524E85DB))
+      view.setBackgroundColor(ThemeUtil.brandShellStrong(requireContext()))
     }
     withContext(Dispatchers.IO) {
       delay(2000)

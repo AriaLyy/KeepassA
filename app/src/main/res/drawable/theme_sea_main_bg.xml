@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 沧海主题的角落装饰图，对位麋鹿主题的 theme_elk_main_bg（右下、alpha 0.2、fitEnd）。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="144dp"
+    android:viewportWidth="320"
+    android:viewportHeight="144">
+
+  <path
+      android:fillColor="@color/theme_sea_brand"
+      android:pathData="M0,104 C40,88 70,120 110,104 C150,88 180,120 220,104 C260,88 290,120 320,104 L320,144 L0,144 Z"
+      android:fillAlpha="0.35" />
+
+  <path
+      android:fillColor="@color/theme_sea_link"
+      android:pathData="M0,118 C45,104 80,132 125,118 C170,104 205,132 250,118 C285,107 300,126 320,118 L320,144 L0,144 Z"
+      android:fillAlpha="0.5" />
+
+  <path
+      android:fillColor="@color/theme_sea_blob_2"
+      android:pathData="M196,34 L226,44 L198,52 Z"
+      android:fillAlpha="0.6" />
+
+  <path
+      android:strokeColor="@color/theme_sea_link"
+      android:strokeWidth="2"
+      android:strokeAlpha="0.5"
+      android:pathData="M196,52 L228,52" />
+
+  <path
+      android:fillColor="@color/theme_sea_on_launcher_bg"
+      android:pathData="M262,22 A18,18 0 1,0 262,22.1 Z"
+      android:fillAlpha="0.6" />
+
+</vector>

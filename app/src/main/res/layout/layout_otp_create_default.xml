@@ -191,7 +191,7 @@
       android:layout_height="wrap_content"
       android:background="@drawable/bg_ripple_white_selector"
       android:text="@string/enter"
-      android:textColor="@color/text_blue_color"
+      android:textColor="?attr/kpaBrandText"
       />
 
   <androidx.constraintlayout.helper.widget.Flow

@@ -16,7 +16,7 @@
         android:layout_gravity="center_horizontal"
         android:gravity="center_vertical"
         android:text="@string/ime_entry_other_info"
-        android:textColor="@color/text_blue_color"
+        android:textColor="?attr/kpaBrandText"
         android:textSize="@dimen/text_size_biggest"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

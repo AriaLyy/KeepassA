@@ -162,9 +162,9 @@
           app:layout_scrollFlags="noScroll"
           app:tabBackground="@color/transparent"
           app:tabIconTint="@color/selector_tab_text"
-          app:tabIndicatorColor="@color/colorPrimary"
+          app:tabIndicatorColor="?attr/kpaBrand"
           app:tabInlineLabel="true"
-          app:tabSelectedTextColor="@color/colorPrimary"
+          app:tabSelectedTextColor="?attr/kpaBrand"
           app:tabTextColor="@color/text_gray_color"
           >
 

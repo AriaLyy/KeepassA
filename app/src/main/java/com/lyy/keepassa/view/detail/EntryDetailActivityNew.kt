@@ -48,6 +48,7 @@ import com.lyy.keepassa.util.doClick
 import com.lyy.keepassa.util.handleBottomEdge
 import com.lyy.keepassa.util.hasTOTP
 import com.lyy.keepassa.util.isCollectioned
+import com.lyy.keepassa.util.ThemeUtil
 import com.lyy.keepassa.util.takePermission
 import com.lyy.keepassa.view.detail.card.EntryFileCard
 import com.lyy.keepassa.widget.toPx
@@ -110,6 +111,8 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
 
   @Autowired(name = KEY_ENTRY_ID)
   lateinit var uuid: UUID
+
+  override fun themeVariant(): ThemeUtil.Variant = ThemeUtil.Variant.NO_ANIM
 
   override fun setLayoutId(): Int {
     return R.layout.activity_entry_detail_new
@@ -290,7 +293,7 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
     val color = if (pwEntry.getCustomIcon()?.imageData?.isNotEmpty() == true) {
       module.getColor(this, BitmapDrawable(IconUtil.getCustomBitmap(pwEntry)))
     } else {
-      val defColor = ResUtil.getColor(R.color.color_444E85DB)
+      val defColor = ThemeUtil.brandShell(this)
       Pair(defColor, defColor)
     }
 

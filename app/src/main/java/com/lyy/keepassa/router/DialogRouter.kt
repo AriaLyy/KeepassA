@@ -72,6 +72,13 @@ interface DialogRouter  {
   @DialogArg(showDialog = true)
   fun showSupportedBrowsersDialog()
 
+  /**
+   * 主题选择弹层
+   */
+  @RouterPath(path = "/dialog/themePicker")
+  @DialogArg(showDialog = true)
+  fun showThemePickerDialog()
+
   @RouterPath(path = "/dialog/imgViewer")
   @DialogArg(showDialog = true)
   fun showImgViewerDialog(
