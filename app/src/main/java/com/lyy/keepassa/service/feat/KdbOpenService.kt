@@ -46,6 +46,7 @@ import com.lyy.keepassa.view.StorageType.ONE_DRIVE
 import com.lyy.keepassa.view.StorageType.UNKNOWN
 import com.lyy.keepassa.view.StorageType.WEBDAV
 import com.lyy.keepassa.view.dialog.LoadingDialog
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.channels.Channel
@@ -81,7 +82,9 @@ class KdbOpenService : IProvider {
 
   private fun dismissLoading() {
     scope.launch {
-      loadingDialog.dismiss()
+      // 走 dismissAllowingStateLoss，绕开 BaseDialog.dismiss() 的 isVisible/isStateSaved 静默拦截，
+      // 否则协程被打断或状态已保存时 loading 会永远留在屏上
+      loadingDialog.dismiss(0)
     }
   }
 
@@ -137,10 +140,11 @@ class KdbOpenService : IProvider {
 
         val success = checkCreatedDb(BaseApp.APP, localDbUri!!, dbPass, keyUri)
         if (!success){
+          Timber.e("create db fail")
           scope.launch {
+            dismissLoading()
             openDbFlow.emit(null)
           }
-          Timber.e("create db fail")
           return@launch
         }
 
@@ -184,6 +188,7 @@ class KdbOpenService : IProvider {
       } catch (e: Exception) {
         HitUtil.toaskOpenDbException(e)
         scope.launch {
+          dismissLoading()
           openDbFlow.emit(null)
         }
         Timber.e(e)
@@ -219,54 +224,64 @@ class KdbOpenService : IProvider {
       showLoading()
     }
     scope.launch {
-      val db: Database? = withContext(Dispatchers.IO) {
-        var temp: Database? = null
-        try {
-          temp = when (record.getDbPathType()) {
-            AFS -> {
-              openDbFile(context, record.getDbUri(), dbPass, record.getDbKeyUri(), record)
+      var db: Database? = null
+      try {
+        db = withContext(Dispatchers.IO) {
+          var temp: Database? = null
+          try {
+            temp = when (record.getDbPathType()) {
+              AFS -> {
+                openDbFile(context, record.getDbUri(), dbPass, record.getDbKeyUri(), record)
+              }
+              DROPBOX -> {
+                openDropboxDb(context, record, dbPass)
+              }
+              WEBDAV -> {
+                openWebDavDb(context, record, dbPass)
+              }
+              ONE_DRIVE -> {
+                openOneDriveDb(context, record, dbPass)
+              }
+              else -> null
             }
-            DROPBOX -> {
-              openDropboxDb(context, record, dbPass)
-            }
-            WEBDAV -> {
-              openWebDavDb(context, record, dbPass)
-            }
-            ONE_DRIVE -> {
-              openOneDriveDb(context, record, dbPass)
-            }
-            else -> null
+          } catch (e: Exception) {
+            HitUtil.toaskOpenDbException(e)
+            Timber.e(e)
           }
-        } catch (e: Exception) {
-          HitUtil.toaskOpenDbException(e)
-          Timber.e(e)
+          temp
         }
-        temp
-      }
 
-      if (db != null) {
-        BaseApp.isLocked = false
-        PendingMergeResumeCoordinator.onDatabaseUnlocked()
-        BaseApp.KDB = db
-        NotificationUtil.startDbOpenNotify(context)
-        withContext(Dispatchers.IO) {
-          var collectionNum = 0
-          val entrySet = hashSetOf<PwEntryV4>()
-          BaseApp.KDB.pm.entries.forEach {
-            if ((it.value as PwEntryV4).isCollectioned()) {
-              entrySet.add(it.value as PwEntryV4)
-              collectionNum++
+        if (db != null) {
+          BaseApp.isLocked = false
+          PendingMergeResumeCoordinator.onDatabaseUnlocked()
+          BaseApp.KDB = db
+          NotificationUtil.startDbOpenNotify(context)
+          withContext(Dispatchers.IO) {
+            var collectionNum = 0
+            val entrySet = hashSetOf<PwEntryV4>()
+            // V3 库的 entries 是 PwEntryV3，硬转 as PwEntryV4 会 ClassCastException 崩在打开库时（issue f066314c）
+            BaseApp.KDB.pm.entries.forEach {
+              val entry = it.value as? PwEntryV4 ?: return@forEach
+              if (entry.isCollectioned()) {
+                entrySet.add(entry)
+                collectionNum++
+              }
             }
+            KpaUtil.kdbHandlerService.updateCollectionNum(collectionNum)
+            KpaUtil.kdbHandlerService.updateCollectionEntries(entrySet)
           }
-          KpaUtil.kdbHandlerService.updateCollectionNum(collectionNum)
-          KpaUtil.kdbHandlerService.updateCollectionEntries(entrySet)
         }
+      } catch (e: CancellationException) {
+        throw e
+      } catch (e: Exception) {
+        // 打开成功后的处理抛异常也不能把协程打死，否则 loading 永远关不掉、页面无任何提示
+        Timber.e(e)
+      } finally {
+        if (needShowLoading) {
+          dismissLoading()
+        }
+        openDbFlow.emit(db)
       }
-
-      if (needShowLoading) {
-        dismissLoading()
-      }
-      openDbFlow.emit(db)
     }
   }
 

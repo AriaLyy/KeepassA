@@ -12,6 +12,7 @@ package com.lyy.keepassa.view.dialog;
 import android.content.res.AssetManager;
 import android.os.Looper;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import androidx.fragment.app.DialogFragment;
 import com.alibaba.android.arouter.facade.annotation.Route;
 import com.lyy.keepassa.R;
@@ -35,6 +36,8 @@ public class LoadingDialog extends BaseDialog<DialogLoadingBinding> {
         .setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
 
     setCancelable(false);
+    // 布局自己已经画了 loading_mask 遮罩，窗口再叠一层默认 0.6 的 dim 会把底下页面压成近黑
+    getDialog().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
     try {
       getBinding().anim.setAnimation(
           requireContext().getAssets().open("loadingAnimation.json", AssetManager.ACCESS_STREAMING),

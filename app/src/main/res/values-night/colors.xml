@@ -36,6 +36,8 @@
   <!-- ========== 半透明遮罩与涟漪(日间为黑透,夜间反白或加深) ==========
        mask 为对话框/扫码页背景遮罩,夜间从 #33000000 加深到 #80000000(M3 scrim 规范) -->
   <color name="mask">#80000000</color>
+  <!-- loading 遮罩夜间只压 25% 黑,保证底下页面还能看清 -->
+  <color name="loading_mask">#40000000</color>
   <color name="rippleDefaultColor">#4FFFFFFF</color>
   <color name="ripple">#1AFFFFFF</color>
   <color name="item_un_click">#1FFFFFFF</color>

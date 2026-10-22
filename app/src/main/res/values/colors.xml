@@ -15,6 +15,8 @@
   <color name="ripple">#18000000</color>
   <!--  蒙版颜色 -->
   <color name="mask">#33000000</color>
+  <!-- loading 弹层专用遮罩:夜间不能沿用 mask 的 50% 黑,压在深色插画上会整屏近黑 -->
+  <color name="loading_mask">#33000000</color>
   <color name="black">#000</color>
   <color name="transparent">#00000000</color>
 
