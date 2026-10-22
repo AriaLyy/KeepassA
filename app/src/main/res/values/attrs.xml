@@ -87,6 +87,9 @@
   <attr name="kpaOnLauncherBgSecondary" format="color" />
   <attr name="kpaSplashBg" format="color" />
   <attr name="kpaLauncherBg" format="reference" />
+  <!-- 解锁页主按钮渐变的深/浅两端 -->
+  <attr name="kpaLauncherBtnInk" format="color" />
+  <attr name="kpaLauncherBtnBrand" format="color" />
   <attr name="kpaMainBg" format="reference" />
   <attr name="kpaThemePreview" format="reference" />
 

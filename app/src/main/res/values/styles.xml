@@ -66,6 +66,8 @@
     <item name="kpaOnLauncherBg">@color/theme_elk_on_launcher_bg</item>
     <item name="kpaOnLauncherBgSecondary">@color/theme_elk_on_launcher_bg_secondary</item>
     <item name="kpaSplashBg">@color/theme_elk_splash_bg</item>
+    <item name="kpaLauncherBtnInk">@color/theme_elk_btn_ink</item>
+    <item name="kpaLauncherBtnBrand">@color/theme_elk_btn_brand</item>
     <item name="kpaLauncherBg">@drawable/theme_elk_launcher_bg</item>
     <item name="kpaMainBg">@drawable/theme_elk_main_bg</item>
     <item name="kpaThemePreview">@drawable/theme_elk_launcher_bg</item>
@@ -110,6 +112,8 @@
     <item name="kpaOnLauncherBg">@color/theme_sea_on_launcher_bg</item>
     <item name="kpaOnLauncherBgSecondary">@color/theme_sea_on_launcher_bg_secondary</item>
     <item name="kpaSplashBg">@color/theme_sea_splash_bg</item>
+    <item name="kpaLauncherBtnInk">@color/theme_sea_btn_ink</item>
+    <item name="kpaLauncherBtnBrand">@color/theme_sea_btn_brand</item>
     <item name="kpaLauncherBg">@drawable/theme_sea_launcher_bg</item>
     <item name="kpaMainBg">@drawable/theme_sea_main_bg</item>
     <item name="kpaThemePreview">@drawable/theme_sea_launcher_bg</item>
@@ -179,6 +183,8 @@
     <item name="kpaOnLauncherBg">@color/theme_fox_on_launcher_bg</item>
     <item name="kpaOnLauncherBgSecondary">@color/theme_fox_on_launcher_bg_secondary</item>
     <item name="kpaSplashBg">@color/theme_fox_splash_bg</item>
+    <item name="kpaLauncherBtnInk">@color/theme_fox_btn_ink</item>
+    <item name="kpaLauncherBtnBrand">@color/theme_fox_btn_brand</item>
     <item name="kpaLauncherBg">@drawable/theme_fox_launcher_bg</item>
     <item name="kpaMainBg">@drawable/theme_fox_main_bg</item>
     <item name="kpaThemePreview">@drawable/theme_fox_launcher_bg</item>

@@ -25,6 +25,9 @@
   <color name="theme_elk_on_launcher_bg">#FFFFFF</color>
   <color name="theme_elk_on_launcher_bg_secondary">#B3FFFFFF</color>
   <color name="theme_elk_splash_bg">#FFFFFF</color>
+  <!-- 解锁页主按钮渐变：深夜蓝墨 → 主题蓝 -->
+  <color name="theme_elk_btn_ink">#072231</color>
+  <color name="theme_elk_btn_brand">#cc6391C9</color>
 
   <!-- ========== 沧海（青绿系，与麋鹿同构图的第二套插画） ========== -->
   <color name="theme_sea_brand">#2E8C8C</color>
@@ -45,6 +48,10 @@
   <color name="theme_sea_on_launcher_bg">#FFFFFF</color>
   <color name="theme_sea_on_launcher_bg_secondary">#B3FFFFFF</color>
   <color name="theme_sea_splash_bg">#FFFFFF</color>
+  <color name="theme_sea_btn_ink">#062A2C</color>
+  <color name="theme_sea_btn_brand">#cc3E9E9E</color>
+  <!-- 虚影墨色：日间深青剪影，夜间换浅色才在深底上看得见 -->
+  <color name="theme_sea_deco_ink">#1F6E6E</color>
 
 
   <!-- ========== 狐狸（插画取色：狐狸橙 #E2841F + 桦树蓝灰） ========== -->
@@ -67,5 +74,7 @@
   <color name="theme_fox_on_launcher_bg">#FF10303F</color>
   <color name="theme_fox_on_launcher_bg_secondary">#B310303F</color>
   <color name="theme_fox_splash_bg">#A4BBC8</color>
+  <color name="theme_fox_btn_ink">#2E1B06</color>
+  <color name="theme_fox_btn_brand">#ccE9A24E</color>
 
 </resources>

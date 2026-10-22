@@ -7,8 +7,8 @@
       <corners android:radius="60dp" />
 
       <gradient
-          android:endColor="#cc6391C9"
-          android:startColor="@color/color_072231" />
+          android:endColor="?attr/kpaLauncherBtnBrand"
+          android:startColor="?attr/kpaLauncherBtnInk" />
     </shape>
   </item>
 
