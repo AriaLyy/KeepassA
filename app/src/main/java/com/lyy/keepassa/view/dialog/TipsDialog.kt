@@ -17,15 +17,19 @@ import com.lyy.keepassa.base.KeyConstance
 import com.lyy.keepassa.databinding.DialogTipBinding
 import com.lyy.keepassa.util.CommonKVStorage
 import com.lyy.keepassa.util.doClick
-import com.zzhoujay.richtext.RichText
 
 /**
+ * 每日提示弹窗：内容由 [DailyTips] 目录驱动，每天轮换一条，
+ * 也可以点“换一条”手动翻看其余提示。
+ *
  * @Author laoyuyu
  * @Description
  * @Date 4:05 PM 2023/5/10
  **/
 @Route(path = "/dialog/tipsDialog")
 class TipsDialog : BaseDialog<DialogTipBinding>() {
+  private var tipIndex = 0
+
   override fun setLayoutId(): Int {
     return R.layout.dialog_tip
   }
@@ -38,30 +42,34 @@ class TipsDialog : BaseDialog<DialogTipBinding>() {
     binding.cancel.doClick {
       dismiss()
     }
+    binding.next.doClick {
+      showTip(DailyTips.nextIndex(tipIndex))
+    }
 
     binding.cbShow.isChecked = CommonKVStorage.getBoolean(KeyConstance.KEY_DONT_SHOW_TIP, false)
 
     binding.cbShow.setOnCheckedChangeListener { _, isChecked ->
       CommonKVStorage.put(KeyConstance.KEY_DONT_SHOW_TIP, isChecked)
     }
-    bindingContent()
+
+    // 每日链路和手动翻看共用同一个轮换进度，翻过的提示下次自动跳过
+    showTip(DailyTips.nextIndex(CommonKVStorage.getInt(KeyConstance.KEY_TIP_INDEX, -1)))
   }
 
-  private fun bindingContent() {
-    getDarkStr()
-  }
-
-  private fun getDarkStr(): SpannableStringBuilder {
-    return SpanUtils.with(binding.tvContent)
-      .append("夜间模式\n")
+  private fun showTip(index: Int): SpannableStringBuilder {
+    tipIndex = index
+    CommonKVStorage.put(KeyConstance.KEY_TIP_INDEX, index)
+    val tip = DailyTips.all[index]
+    val context = binding.tvContent.context
+    val span = SpanUtils.with(binding.tvContent)
+      .append(context.getString(tip.titleRes) + "\n")
       .setBold()
       .setFontSize(16, true)
-      .append("应用设置->UI设置->主题风格\n")
+      .append(context.getString(tip.stepsRes))
       .setFontSize(14, true)
-      .appendImage(R.drawable.tip_1_0)
-      .append("选择夜间模式\n")
-      .setFontSize(14, true)
-      .appendImage(R.drawable.tip_1_1)
-      .create()
+    tip.images.forEach { img ->
+      span.appendImage(img)
+    }
+    return span.create()
   }
 }

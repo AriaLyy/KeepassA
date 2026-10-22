@@ -84,12 +84,19 @@
         app:key="@string/set_key_credential_manager_settings"
         app:order="11"
         app:summary="@string/credential_manager_settings_summary" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:title="@string/set_title_credential_provider_switch"
+        app:icon="@drawable/ic_confirmation_number"
+        app:key="@string/set_key_credential_provider_switch"
+        app:order="12"
+        app:summary="@string/set_summary_credential_provider_switch" />
 
     <Preference
         android:title="@string/supported_browsers_title"
         app:icon="@drawable/ic_browser_adapter"
         app:key="@string/set_key_supported_browsers"
-        app:order="12"
+        app:order="13"
         app:summary="@string/supported_browsers_summary" />
 
   </PreferenceCategory>

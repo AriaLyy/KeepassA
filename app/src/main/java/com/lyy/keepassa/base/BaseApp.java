@@ -29,6 +29,7 @@ import com.lyy.keepassa.entity.DbHistoryRecord;
 import com.lyy.keepassa.receiver.ScreenLockReceiver;
 import com.lyy.keepassa.router.ServiceRouter;
 import com.lyy.keepassa.service.feat.KpaSdkService;
+import com.lyy.keepassa.service.credential.CredentialProviderGate;
 import com.lyy.keepassa.util.LanguageUtil;
 import com.lyy.keepassa.util.PrivacyAgreementConsent;
 import com.lyy.keepassa.util.ThemeUtil;
@@ -106,6 +107,7 @@ public class BaseApp extends MultiDexApplication {
     KpaSdkService kpaSdkService = Routerfit.INSTANCE.create(ServiceRouter.class, null).getKpaSdkService();
     kpaSdkService.preInitSdk(this);
     initReceiver();
+    CredentialProviderGate.apply(this);
     if (PrivacyAgreementConsent.INSTANCE.isAcceptedCurrentVersion()) {
       kpaSdkService.initThirdSdk(this);
     }

@@ -236,6 +236,11 @@ The \n database is encrypted using AES256. No one can open your database without
     <string name="autofill_sign_in_prompt"><![CDATA[Autofill password using KeePassA]]></string>
     <string name="credential_provider_unlock_title"><![CDATA[Unlock KeePassA]]></string>
     <string name="credential_provider_save_title"><![CDATA[Save to KeePassA]]></string>
+    <string name="credential_provider_settings_subtitle"><![CDATA[KeePassA app settings]]></string>
+    <string name="set_title_credential_provider_switch"><![CDATA[Credential provider]]></string>
+    <string name="set_summary_credential_provider_switch"><![CDATA[Let other apps fetch or save passwords via the system credential manager. Turn off to hide KeePassA from the system credential list.]]></string>
+    <string name="tip_cm_provider_title"><![CDATA[Fill passwords in other apps]]></string>
+    <string name="tip_cm_provider_steps"><![CDATA[Settings → Autofill → Credential provider\nTurn it on and set KeePassA as the preferred service in system settings; then login forms in other apps can fill or save passwords with KeePassA]]></string>
     <string name="credential_provider_no_match"><![CDATA[No matching credential]]></string>
     <string name="hint_open_backgroun_start"><![CDATA[You have turned on autofill, but in special systems such as MIUI, KeePassA needs to grant <b> background pop-up interface </b> permission to pop up the interface to unlock the database.]]></string>
     <string name="hint_background_start"><![CDATA[Click <font color="#FF0000"><b> below to set </b></font>, and then enable <b> background pop-up interface </b> permission for KeePassA.]]></string>
@@ -507,6 +512,13 @@ By tapping "Agree", you confirm that you have read and understood this notice an
     <string name="hint_auto_fill_save"><![CDATA[Relate current data to existing entries?]]></string>
     <string name="hint_dont_show_tips"><![CDATA[Don\'t show again]]></string>
     <string name="title_tip_of_day"><![CDATA[daily tips]]></string>
+    <string name="tip_next"><![CDATA[Next tip]]></string>
+    <string name="tip_dark_mode_title"><![CDATA[Dark mode]]></string>
+    <string name="tip_dark_mode_steps"><![CDATA[Settings → User interface settings → Dark mode\nFollow the system, or keep it always dark or light]]></string>
+    <string name="tip_theme_pkg_title"><![CDATA[Try a new theme]]></string>
+    <string name="tip_theme_pkg_steps"><![CDATA[Settings → User interface settings → Theme\nThree built-in themes: Elk, Sea and Fox, switch the palette and icons in one tap]]></string>
+    <string name="tip_totp_bar_title"><![CDATA[TOTP tokens on the home page]]></string>
+    <string name="tip_totp_bar_steps"><![CDATA[Settings → User interface settings → Home page shows TOTP category\nAll one-time codes stay together on the home page and refresh in real time]]></string>
     <string name="base_info"><![CDATA[Basic information]]></string>
     <string name="tag"><![CDATA[label]]></string>
     <string name="collection"><![CDATA[Collection]]></string>

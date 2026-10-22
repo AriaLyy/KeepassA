@@ -521,6 +521,13 @@
     <string name="hint_auto_fill_save">将当前数据关联到已有条目？</string>
     <string name="hint_dont_show_tips">不再显示</string>
     <string name="title_tip_of_day">每日提示</string>
+    <string name="tip_next">换一条</string>
+    <string name="tip_dark_mode_title">深色模式</string>
+    <string name="tip_dark_mode_steps">设置 → 用户界面设置 → 深色模式\n可跟随系统，也能固定深色或浅色</string>
+    <string name="tip_theme_pkg_title">换套主题换心情</string>
+    <string name="tip_theme_pkg_steps">设置 → 用户界面设置 → 主题\n内置麋鹿、沧海、狐狸三套主题包，色板与图标配色一键切换</string>
+    <string name="tip_totp_bar_title">首页 TOTP 令牌栏</string>
+    <string name="tip_totp_bar_steps">设置 → 用户界面设置 → 主页显示TOTP分类\n开启后首页多出令牌页，两步验证码集中展示、实时刷新</string>
     <string name="base_info">基础信息</string>
     <string name="tag">标签</string>
     <string name="collection">收藏</string>
@@ -609,6 +616,11 @@
 最后修改：%2$s</string>
     <string name="credential_provider_unlock_title">解锁 KeePassA</string>
     <string name="credential_provider_save_title">保存到 KeePassA</string>
+    <string name="credential_provider_settings_subtitle">KeePassA 应用设置</string>
+    <string name="set_title_credential_provider_switch">凭据提供方服务</string>
+    <string name="set_summary_credential_provider_switch">允许其他应用通过系统凭据管理器读取或保存密码，关闭后系统凭据列表不再显示 KeePassA</string>
+    <string name="tip_cm_provider_title">在其他 App 里填密码</string>
+    <string name="tip_cm_provider_steps">设置 → 自动填充 → 凭据提供方服务\n开启并在系统设置的首选服务里选中 KeePassA，其他应用登录时即可直接填充或保存密码</string>
     <string name="credential_provider_no_match">没有匹配的凭据</string>
     <string name="hint_confirm">确认密码</string>
     <string name="yes">是</string>

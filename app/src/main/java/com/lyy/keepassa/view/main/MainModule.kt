@@ -44,6 +44,7 @@ import com.lyy.keepassa.view.main.chain.DonateChain
 import com.lyy.keepassa.view.main.chain.IMainDialogInterceptor
 import com.lyy.keepassa.view.main.chain.NotifyPermissionsChain
 import com.lyy.keepassa.view.main.chain.ReviewChain
+import com.lyy.keepassa.view.main.chain.TipChain
 import com.lyy.keepassa.view.main.chain.ThemeGuideChain
 import com.lyy.keepassa.view.main.chain.VersionLogChain
 import com.lyy.keepassa.widget.BubbleTextView
@@ -174,13 +175,14 @@ class MainModule : BaseModule() {
       val list = arrayListOf<IMainDialogInterceptor>().apply {
         add(VersionLogChain())
         add(ThemeGuideChain())
+        // 每日提示：一天最多一条，排在一次性引导之后，优先级高于生日/捐赠/评分
+        add(TipChain())
         add(DevBirthdayChain())
         add(DonateChain())
         add(ReviewChain())
         add(NotifyPermissionsChain())
         add(AutoFillPermissionsChain())
         add(BrowserAutofillPermissionsChain())
-        // add(TipChain())
       }
       DialogChain(activity, list, 0).proceed(activity)
 

@@ -24,6 +24,7 @@
 
     <com.lyy.keepassa.widget.ScrollTextView
         android:id="@+id/tvContent"
+        android:textColor="@color/text_black_color"
         android:layout_width="match_parent"
         android:layout_height="200dp"
         android:paddingEnd="12dp"
@@ -45,6 +46,15 @@
         android:textColor="?attr/kpaBrand"
         />
 
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/next"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_ripple_white_selector"
+        android:text="@string/tip_next"
+        android:textColor="?attr/kpaBrand"
+        />
+
     <androidx.appcompat.widget.AppCompatCheckBox
         android:id="@+id/cbShow"
         android:layout_width="wrap_content"
@@ -60,7 +70,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvContent"
         app:flow_horizontalStyle="spread_inside"
-        app:constraint_referenced_ids="cbShow, cancel"
+        app:constraint_referenced_ids="cbShow, next, cancel"
         />
 
   </androidx.constraintlayout.widget.ConstraintLayout>

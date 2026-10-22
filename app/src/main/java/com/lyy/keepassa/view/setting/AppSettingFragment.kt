@@ -51,6 +51,7 @@ import com.lyy.keepassa.service.autofill.BrowserThirdPartyAutofillIntegration
 import com.lyy.keepassa.service.autofill.BrowserThirdPartyAutofillState
 import com.lyy.keepassa.service.autofill.BrowserThirdPartyAutofillSupport
 import com.lyy.keepassa.service.autofill.KeepassAutofillServiceStatus
+import com.lyy.keepassa.service.credential.CredentialProviderGate
 import com.lyy.keepassa.util.FingerprintUtil
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
@@ -136,6 +137,7 @@ class AppSettingFragment : PreferenceFragmentCompat() {
     setSubPassType()
     setAtoFill()
     setCredentialManagerSettings()
+    setCredentialProviderSwitch()
     setBrowserAutofillSettings()
     setSupportedBrowsers()
     setLanguage()
@@ -412,6 +414,24 @@ class AppSettingFragment : PreferenceFragmentCompat() {
           ToastUtils.showLong(getString(R.string.credential_manager_settings_open_failed))
         }
       }
+      true
+    }
+  }
+
+  /**
+   * 凭据提供方总开关：关闭即通过 PackageManager 禁用 CM 服务组件，
+   * 系统凭据列表不再显示 KeepassA；低版本没有该能力，直接隐藏设置项。
+   */
+  private fun setCredentialProviderSwitch() {
+    val preference = findPreference<SwitchPreference>(
+      getString(R.string.set_key_credential_provider_switch)
+    ) ?: return
+    if (!CredentialProviderGate.isSupported()) {
+      preference.isVisible = false
+      return
+    }
+    preference.setOnPreferenceChangeListener { _, newValue ->
+      CredentialProviderGate.apply(requireContext(), newValue as Boolean)
       true
     }
   }
