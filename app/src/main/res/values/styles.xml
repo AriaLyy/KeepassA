@@ -521,5 +521,11 @@
     <item name="colorSecondary">?attr/kpaBrandAccent</item>
   </style>
 
+  <!-- 每日提示底部弹层进出场动画（复用现成的 dialog_y_enter/exit） -->
+  <style name="TipSheetDialogAnim">
+    <item name="android:windowEnterAnimation">@anim/dialog_y_enter</item>
+    <item name="android:windowExitAnimation">@anim/dialog_y_exit</item>
+  </style>
+
 </resources>
 

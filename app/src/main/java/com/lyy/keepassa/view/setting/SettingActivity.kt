@@ -38,6 +38,9 @@ class SettingActivity : BaseActivity<ActivitySettingBinding>() {
 
     // 应用设置
     const val TYPE_APP = 1
+
+    // 用户界面设置（每日提示「去设置」等场景直达嵌套页）
+    const val TYPE_UI = 2
   }
 
   @Autowired(name = KEY_TYPE)
@@ -50,6 +53,10 @@ class SettingActivity : BaseActivity<ActivitySettingBinding>() {
 
   private val appFm: PreferenceFragmentCompat by lazy {
     Routerfit.create(FragmentRouter::class.java).getAppSettingFragment(scrollKey = scrollKey)
+  }
+
+  private val uiFm: PreferenceFragmentCompat by lazy {
+    Routerfit.create(FragmentRouter::class.java).getUiSettingFragment(scrollKey = scrollKey)
   }
 
   private val dbFm: PreferenceFragmentCompat by lazy {
@@ -65,12 +72,19 @@ class SettingActivity : BaseActivity<ActivitySettingBinding>() {
     ARouter.getInstance().inject(this)
     val title: String
     val fragment: PreferenceFragmentCompat
-    if (type == TYPE_DB) {
-      title = getString(R.string.db_setting)
-      fragment = dbFm
-    } else {
-      title = getString(R.string.app_setting)
-      fragment = appFm
+    when (type) {
+      TYPE_DB -> {
+        title = getString(R.string.db_setting)
+        fragment = dbFm
+      }
+      TYPE_UI -> {
+        title = getString(R.string.ui_setting)
+        fragment = uiFm
+      }
+      else -> {
+        title = getString(R.string.app_setting)
+        fragment = appFm
+      }
     }
     toolbar.title = title
     if (savedInstanceState == null) {

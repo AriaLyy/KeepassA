@@ -20,10 +20,8 @@ import timber.log.Timber.DebugTree
 
 object XLogFeature : IFeature {
 
-  init {
-    System.loadLibrary("c++_shared")
-    System.loadLibrary("marsxlog")
-  }
+  // xlog 总开关；native 库加载失败时自动降级为 Timber，不再直接崩溃
+  private const val ENABLE_XLOG = true
 
   private val rootDir: String = Utils.getApp().filesDir.absolutePath
   private val logDir = "$rootDir/marssample/log"
@@ -31,6 +29,10 @@ object XLogFeature : IFeature {
   private val logName = "kpa"
 
   override fun init(context: Context) {
+    if (!ENABLE_XLOG || !loadNative()) {
+      Timber.d("xlog init skipped, ENABLE_XLOG = $ENABLE_XLOG")
+      return
+    }
     val xlog = Xlog()
     Log.setLogImp(xlog)
     Log.setConsoleLogOpen(false)
@@ -38,7 +40,19 @@ object XLogFeature : IFeature {
     setTimberPlant()
   }
 
+  private fun loadNative(): Boolean = runCatching {
+    System.loadLibrary("c++_shared")
+    System.loadLibrary("marsxlog")
+    true
+  }.getOrElse {
+    Timber.e(it, "load marsxlog native libs failed")
+    false
+  }
+
   fun flush() {
+    if (!ENABLE_XLOG) {
+      return
+    }
     Timber.d("写日志到xlog中")
     Log.appenderFlush()
   }

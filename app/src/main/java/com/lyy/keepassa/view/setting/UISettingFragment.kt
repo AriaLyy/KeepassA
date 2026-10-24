@@ -8,16 +8,24 @@
 package com.lyy.keepassa.view.setting
 
 import android.os.Bundle
+import android.view.View
 import android.view.animation.Animation
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.lifecycle.lifecycleScope
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceGroup.PreferencePositionCallback
 import androidx.preference.PreferenceManager
 import androidx.preference.SwitchPreference
+import androidx.recyclerview.widget.RecyclerView
+import com.alibaba.android.arouter.facade.annotation.Autowired
+import com.alibaba.android.arouter.facade.annotation.Route
+import com.alibaba.android.arouter.launcher.ARouter
 import com.arialyy.frame.core.AbsFrame
 import com.arialyy.frame.router.Routerfit
 import com.arialyy.frame.util.ResUtil
+import com.blankj.utilcode.util.ReflectUtils
 import com.lyy.keepassa.R
 import com.lyy.keepassa.R.string
 import com.lyy.keepassa.base.BaseActivity
@@ -30,19 +38,30 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.greenrobot.eventbus.EventBus
+import timber.log.Timber
 
 /**
  * @Author laoyuyu
  * @Description ui setting
  * @Date 2020/11/25
  **/
+@Route(path = "/setting/uiFm")
 class UISettingFragment : PreferenceFragmentCompat() {
+  private var isHighlighted = false
+
+  @Autowired(name = "scrollKey")
+  @JvmField
+  var scrollKey: String? = null
+
   override fun onCreatePreferences(
     savedInstanceState: Bundle?,
     rootKey: String?
   ) {
     setPreferencesFromResource(R.xml.ui_setting, rootKey)
+    ARouter.getInstance().inject(this)
+    scrollToKey()
     handleEnvCheck()
     handleShowStatusBar()
     handleShowMainTotpTab()
@@ -148,5 +167,43 @@ class UISettingFragment : PreferenceFragmentCompat() {
 
       return@setOnPreferenceChangeListener true
     }
+  }
+
+  /**
+   * 「去设置」直达：滚动到 scrollKey 对应的设置项并短暂高亮
+   */
+  private fun scrollToKey() {
+    if (!scrollKey.isNullOrEmpty() && !isHighlighted) {
+      try {
+        val mList = ReflectUtils.reflect(this).field("mList").get<RecyclerView>()
+        val adapter = mList.adapter
+        val position =
+          (adapter as PreferencePositionCallback).getPreferenceAdapterPosition(scrollKey!!)
+        Timber.d("postiion = $position, key = $scrollKey")
+        isHighlighted = true
+        lifecycleScope.launch(Dispatchers.IO) {
+          delay(200)
+          withContext(Dispatchers.Main) {
+            mList.scrollToPosition(position)
+            val v = mList.layoutManager?.findViewByPosition(position)
+            v?.let {
+              itemViewAnim(v)
+            }
+          }
+        }
+      } catch (e: Exception) {
+        Timber.e(e)
+      }
+    }
+  }
+
+  private suspend fun itemViewAnim(view: View) {
+    withContext(Dispatchers.Main) {
+      view.setBackgroundColor(ThemeUtil.brandShellStrong(requireContext()))
+    }
+    withContext(Dispatchers.IO) {
+      delay(2000)
+    }
+    view.setBackgroundColor(ResUtil.getColor(R.color.entry_card_bg))
   }
 }

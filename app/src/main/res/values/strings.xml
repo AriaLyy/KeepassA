@@ -513,6 +513,9 @@ By tapping "Agree", you confirm that you have read and understood this notice an
     <string name="hint_dont_show_tips"><![CDATA[Don\'t show again]]></string>
     <string name="title_tip_of_day"><![CDATA[daily tips]]></string>
     <string name="tip_next"><![CDATA[Next tip]]></string>
+    <string name="tip_go_settings"><![CDATA[Go to settings]]></string>
+    <string name="tip_go_system_credentials"><![CDATA[Open system credential settings]]></string>
+    <string name="tip_head_progress"><![CDATA[%1$d of %2$d · one tip a day]]></string>
     <string name="tip_dark_mode_title"><![CDATA[Dark mode]]></string>
     <string name="tip_dark_mode_steps"><![CDATA[Settings → User interface settings → Dark mode\nFollow the system, or keep it always dark or light]]></string>
     <string name="tip_theme_pkg_title"><![CDATA[Try a new theme]]></string>

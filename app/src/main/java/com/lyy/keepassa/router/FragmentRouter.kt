@@ -36,6 +36,11 @@ interface FragmentRouter  {
   @RouterPath(path = "/setting/DbFm")
   fun getDbSettingFragment(): PreferenceFragmentCompat
 
+  @RouterPath(path = "/setting/uiFm")
+  fun getUiSettingFragment(
+    @RouterArgName(name = "scrollKey") scrollKey: String? = null
+  ): PreferenceFragmentCompat
+
   @RouterPath(path = "/group/choose/dir")
   fun getDirFragment(
     @RouterArgName(name = DirFragment.KEY_CUR_GROUP) group: PwGroup,
