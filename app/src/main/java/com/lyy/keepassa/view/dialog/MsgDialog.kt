@@ -108,6 +108,12 @@ class MsgDialog : BaseDialog<DialogMsgBinding>(), View.OnClickListener {
     return R.layout.dialog_msg
   }
 
+  /**
+   * 内容各不相同、可能先后并存（例如启动页的隐私协议弹窗与 root 警告弹窗同为 MsgDialog），
+   * 按类名去重会让后一个被静默吞掉，所以这里允许同类多实例。
+   */
+  override val allowConcurrentInstances: Boolean get() = true
+
   override fun initData() {
     super.initData()
     ARouter.getInstance().inject(this)

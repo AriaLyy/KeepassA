@@ -53,19 +53,37 @@ abstract class BaseDialog<VB : ViewDataBinding> : FrameDialog<VB>() {
       Timber.d("ac 已经保存状态了，不再启动对话框")
       return
     }
-    if (isAdded || manager.findFragmentByTag(tag) != null) {
+    if (isAdded) {
       Timber.d("fragment 已经被add")
       return
+    }
+    var realTag = tag
+    val occupant = if (tag == null) null else manager.findFragmentByTag(tag)
+    if (occupant != null && occupant !== this) {
+      if (!allowConcurrentInstances) {
+        Timber.d("tag %s 已被其它实例占用，忽略本次 show", tag)
+        return
+      }
+      // tag 默认是类名，同类不同实例会撞车：隐私协议弹窗和 root 警告同为 MsgDialog，后一个原本会被
+      // 上面的判断静默吞掉。允许共存时改用实例唯一 tag。
+      realTag = "$tag#${System.identityHashCode(this)}"
     }
     try {
       //在每个add事务前增加一个remove事务，防止连续的add，需要使用的commit 而非其他方法
       manager.beginTransaction().remove(this).commit()
-      super.show(manager, tag)
+      super.show(manager, realTag)
     } catch (e: Exception) {
       //同一实例使用不同的tag会异常,这里捕获一下
       Timber.e(e)
     }
   }
+
+  /**
+   * 同一个类的不同实例是否允许同时存在。默认 false：沿用按类名去重的老行为
+   * （LoadingDialog 由两个服务各持一个实例，放开会出现两层遮罩叠加、关一层还剩一层）。
+   * 内容各不相同、需要先后并存的对话框（如 MsgDialog）自己覆盖成 true。
+   */
+  protected open val allowConcurrentInstances: Boolean get() = false
 
   override fun dismiss() {
     if (!isVisible) {
