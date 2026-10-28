@@ -118,7 +118,8 @@ object KdbUtil {
     val tagList = hashSetOf<String>()
     withContext(Dispatchers.IO) {
       BaseApp.KDB.pm.entries.forEach {
-        val entry = it.value as PwEntryV4
+        // KDB(3.x) 库的 entries 是 PwEntryV3，硬转 as PwEntryV4 会 ClassCastException（同 issue f066314c）
+        val entry = it.value as? PwEntryV4 ?: return@forEach
         if (entry.tags.isNullOrEmpty()) {
           return@forEach
         }
@@ -183,7 +184,7 @@ object KdbUtil {
     Regex(RegularRule.DOMAIN_THIRD, RegexOption.IGNORE_CASE).find(domain)?.value?.let(candidates::add)
     Timber.d("searchByDomain candidates = $candidates")
     for (entry in BaseApp.KDB.pm.entries.values) {
-      val pe4 = entry as PwEntryV4
+      val pe4 = entry as? PwEntryV4 ?: continue
       val url = pe4.url
       val urlField = pe4.strings["URL"]?.toString()
       if (candidates.any { url.contains(it, ignoreCase = true) || urlField?.contains(it, ignoreCase = true) == true }) {
@@ -203,7 +204,7 @@ object KdbUtil {
     listStorage: MutableList<PwEntry>
   ) {
     for (entry in BaseApp.KDB.pm.entries.values) {
-      val pe4 = entry as PwEntryV4
+      val pe4 = entry as? PwEntryV4 ?: continue
       if (pe4.strings == null || pe4.strings.isEmpty()) {
         continue
       }

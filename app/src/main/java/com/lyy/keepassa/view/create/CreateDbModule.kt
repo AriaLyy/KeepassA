@@ -79,12 +79,15 @@ class CreateDbModule : BaseModule() {
 
     val titles = context.resources.getStringArray(R.array.cloud_names)
     val icons = context.resources.obtainTypedArray(R.array.path_type_img)
+    // id 必须用 cloud_type_ids（与 StorageType.type 对齐），用数组下标会在
+    // GoogleDrive 被注释后错位：WebDav 下标 3 ≠ WEBDAV.type 4，点击行会静默退页
+    val types = context.resources.getIntArray(R.array.cloud_type_ids)
     val items = ArrayList<SimpleItemEntity>()
     for ((index, title) in titles.withIndex()) {
       val item = SimpleItemEntity()
       item.title = title
       item.subTitle = titles[index]
-      item.id = index
+      item.id = types[index]
       item.icon = icons.getResourceId(index, 0)
       items.add(item)
     }

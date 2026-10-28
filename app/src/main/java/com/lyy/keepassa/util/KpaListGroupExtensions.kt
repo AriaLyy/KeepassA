@@ -120,8 +120,13 @@ fun SimpleEntryAdapter.deleteGroup(
     return@breaking -1
   }
 
-  entryList.removeAt(delIndex)
-  notifyItemRemoved(delIndex)
+  // 列表已刷新/过滤后可能找不到该群组（issue e66d4962），此时跳过移除，仅继续更新回收站计数
+  if (delIndex >= 0) {
+    entryList.removeAt(delIndex)
+    notifyItemRemoved(delIndex)
+  } else {
+    Timber.w("deleted group not in home list, skip remove, title = ${groupV4.name}")
+  }
 
   // update recycling bin
   if (curDirGroup == BaseApp.KDB.pm.rootGroup) {

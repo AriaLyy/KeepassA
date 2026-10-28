@@ -65,6 +65,11 @@ class EntryDetailModule : BaseModule() {
   fun finishRevealAnim(ac: EntryDetailActivityNew) {
     val binding = ac.binding
     binding.root.post {
+      // view 已 detach 时 Animator.start() 会抛 "Cannot start this animator on a detached view!"（issue 268bce62/12725a68）
+      if (!binding.root.isAttachedToWindow) {
+        ac.superFinish()
+        return@post
+      }
       val vAnim = AnimatorSet()
       val revealAnimal = ViewAnimationUtils.createCircularReveal(
         binding.root,
@@ -90,6 +95,13 @@ class EntryDetailModule : BaseModule() {
 
   fun startRevealAnim(binding: ActivityEntryDetailNewBinding) {
     binding.root.post {
+      // detach 时跳过动画，直接呈现内容态
+      if (!binding.root.isAttachedToWindow) {
+        binding.topAppBar.alpha = 1f
+        binding.clContentRoot.alpha = 1f
+        binding.groupContent.isVisible = true
+        return@post
+      }
       val vAnim = AnimatorSet()
       val revealAnimal = ViewAnimationUtils.createCircularReveal(
         binding.root,

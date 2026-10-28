@@ -60,6 +60,11 @@ import com.lyy.keepassa.view.launcher.LauncherActivity
 import com.lyy.keepassa.view.search.AutoFillEntrySearchActivity
 import com.lyy.keepassa.widget.ShortPasswordView
 import timber.log.Timber
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import javax.crypto.Cipher
 import java.io.IOException
 import java.util.UUID
 
@@ -224,13 +229,20 @@ class QuickUnlockActivity : BaseActivity<DialogQuickUnlockBinding>() {
           HitUtil.snackShort(mRootView, getString(R.string.verify_finger_fail))
         }
       })
-    try {
-      biometricPrompt.authenticate(
-        promptInfo,
-        CryptoObject(keyStoreUtil.getDecryptCipher(fingerRecord!!.passIv!!))
-      )
-    } catch (e: Exception) {
-      Timber.e(e)
+    // keystore2 的 Cipher.init 在系统繁忙时会 sleep 重试，主线程同步调用会 ANR（issue b7dc85d1），切 IO 创建后再弹窗
+    lifecycleScope.launch(Dispatchers.IO) {
+      val cipher = runCatching { keyStoreUtil.getDecryptCipher(fingerRecord!!.passIv!!) }.getOrNull()
+      withContext(Dispatchers.Main) {
+        if (cipher == null) {
+          Timber.e("create decrypt cipher failed")
+          return@withContext
+        }
+        try {
+          biometricPrompt.authenticate(promptInfo, CryptoObject(cipher))
+        } catch (e: Exception) {
+          Timber.e(e)
+        }
+      }
     }
   }
 

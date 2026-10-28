@@ -127,7 +127,15 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
     handleEdge2Edge()
     ARouter.getInstance().inject(this)
     module = ViewModelProvider(this)[EntryDetailModule::class.java]
-    pwEntry = (BaseApp.KDB!!.pm.entries[uuid] as PwEntryV4?)!!
+    // 库被锁/清理（BaseApp.KDB 为空）或条目被删后页面仍可能被拉起，安全退出；
+    // 否则 pwEntry 保持未初始化，onStart→bindData 会抛 lateinit 崩溃（issue c3976290/ce290054）
+    val entry = BaseApp.KDB?.pm?.entries?.get(uuid) as? PwEntryV4
+    if (entry == null) {
+      Timber.e("entry %s not found in current db, finishing", uuid)
+      finish()
+      return
+    }
+    pwEntry = entry
     module.initEntry(pwEntry)
     if (BaseApp.isV4 && pwEntry.parent == BaseApp.KDB!!.pm.recycleBin) {
       isInRecycleBin = true
@@ -201,6 +209,8 @@ class EntryDetailActivityNew : BaseActivity<ActivityEntryDetailNewBinding>() {
   }
 
   private fun bindData() {
+    // initData 中条目缺失已 finish，但任何路径下走到这里都要防 lateinit 未初始化
+    if (!::pwEntry.isInitialized) return
     handleBg(false)
     setIcon()
     // 处理过期

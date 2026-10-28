@@ -555,7 +555,9 @@ class KdbHandlerService : IProvider {
             validationContext,
             Uri.fromFile(databaseFile),
             QuickUnLockUtil.decryption(BaseApp.dbPass),
-            BaseApp.dbKeyPath.takeIf { it.isNotEmpty() }
+            // 无密钥文件时 dbKeyPath 为 null（KdbOpenService 打开库时置空），takeIf 谓词恒执行会 NPE，
+            // 导致无密钥库每次保存验证失败、同步永远无法上传（issue #125）
+            BaseApp.dbKeyPath?.takeIf { it.isNotEmpty() }
               ?.let(QuickUnLockUtil::decryption)
               ?.let(Uri::parse)
           )

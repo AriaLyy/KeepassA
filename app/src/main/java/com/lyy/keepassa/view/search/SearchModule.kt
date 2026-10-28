@@ -87,7 +87,12 @@ class SearchModule : BaseModule() {
     val entryList = ArrayList<PwEntry>()
     val groupList = ArrayList<PwGroup>()
     sp.searchString = query
-    BaseApp.KDB!!.pm.rootGroup.searchEntries(sp, entryList)
+    // 库被锁/清理后搜索仍会触发，KDB 为空时直接回空结果，避免 !! NPE（issue 4cd796d8）
+    val pm = BaseApp.KDB?.pm ?: run {
+      viewModelScope.launch { searchDataFlow.emit(null) }
+      return
+    }
+    pm.rootGroup.searchEntries(sp, entryList)
 
     if (searchGroup) {
       searchGroup(query, groupList)
@@ -120,7 +125,11 @@ class SearchModule : BaseModule() {
     val entryList = ArrayList<PwEntry>()
     val groupList = ArrayList<PwGroup>()
     sp.searchString = query
-    BaseApp.KDB!!.pm.rootGroup.searchEntries(sp, entryList)
+    val pm = BaseApp.KDB?.pm ?: run {
+      viewModelScope.launch { searchDataFlow.emit(null) }
+      return
+    }
+    pm.rootGroup.searchEntries(sp, entryList)
 
     /*
       自动填充不搜索群组

@@ -56,6 +56,8 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.util.UUID
+import javax.crypto.Cipher
 
 internal class LauncherModule : BaseModule() {
   private val itemData: MutableLiveData<List<SimpleItemEntity>> = MutableLiveData()
@@ -118,12 +120,15 @@ internal class LauncherModule : BaseModule() {
 
   /**
    * 处理数据库有密码的指纹解锁配置
+   * @param prebuiltCipher IO 线程预创建的解密 cipher。Cipher.init 走 keystore2，低端机系统繁忙时
+   * 内部会 sleep 重试，主线程同步调用会 ANR（issue b7dc85d1），因此只接受预创建结果，不在主线程重建
    */
   @SuppressLint("RestrictedApi")
   fun showNormalBiometricPrompt(
     fragment: OpenDbFragment,
     record: QuickUnLockRecord?,
-    openDbRecord: DbHistoryRecord
+    openDbRecord: DbHistoryRecord,
+    prebuiltCipher: Cipher? = null
   ) {
     if (isNeedShowPrPrivacyAgreement()) {
       return
@@ -190,13 +195,15 @@ internal class LauncherModule : BaseModule() {
           unlockEvent.postValue(Pair(false, null))
         }
       })
+    if (prebuiltCipher == null) {
+      // 预创建失败说明密钥/IV 已失效，等价于密钥损坏，清除指纹记录让用户回退密码解锁
+      Timber.e("prebuilt decrypt cipher is null, drop biometric record")
+      deleteBiomKey(fragment, openDbRecord)
+      return
+    }
     try {
       // Displays the "log in" prompt.
-      keyStoreUtil.let {
-        biometricPrompt.authenticate(
-          promptInfo, CryptoObject(it.getDecryptCipher(record.passIv!!))
-        )
-      }
+      biometricPrompt.authenticate(promptInfo, CryptoObject(prebuiltCipher))
     } catch (e: Exception) {
       Timber.e(e)
       deleteBiomKey(fragment, openDbRecord)
@@ -328,9 +335,13 @@ internal class LauncherModule : BaseModule() {
     scope.launch(Dispatchers.IO) {
       val dao = BaseApp.appDatabase.quickUnlockDao()
       val record: QuickUnLockRecord? = dao.findRecord(openDbRecord.localDbUri)
+      // keystore2 的 Cipher.init 在系统繁忙时会 sleep 重试，必须在 IO 线程完成，主线程只负责弹窗
+      val cipher = record?.let { r ->
+        runCatching { keyStoreUtil.getDecryptCipher(r.passIv!!) }.getOrNull()
+      }
 
       withContext(Dispatchers.Main) {
-        showBiometricPrompt(fragment, record, openDbRecord)
+        showBiometricPrompt(fragment, record, openDbRecord, cipher)
       }
     }
     return unlockEvent
@@ -339,7 +350,8 @@ internal class LauncherModule : BaseModule() {
   private fun showBiometricPrompt(
     fragment: OpenDbFragment,
     quickUnlockRecord: QuickUnLockRecord?,
-    openDbRecord: DbHistoryRecord
+    openDbRecord: DbHistoryRecord,
+    prebuiltCipher: Cipher? = null
   ) {
     if (quickUnlockRecord != null) {
       checkPassType(quickUnlockRecord.dbPass, quickUnlockRecord.keyPath)
@@ -348,7 +360,7 @@ internal class LauncherModule : BaseModule() {
       showOnlyKeyBiometricPrompt(fragment, quickUnlockRecord)
       return
     }
-    showNormalBiometricPrompt(fragment, quickUnlockRecord, openDbRecord)
+    showNormalBiometricPrompt(fragment, quickUnlockRecord, openDbRecord, prebuiltCipher)
   }
 
   /**
