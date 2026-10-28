@@ -124,7 +124,6 @@ abstract class BaseActivity<VB : ViewDataBinding> : AbsActivity<VB>() {
         .autoDarkModeEnable(true)
         .autoStatusBarDarkModeEnable(true, 0.2f) //自动状态栏字体变色，必须指定状态栏颜色才可以自动变色哦
         .flymeOSStatusBarFontColor(R.color.text_black_color)
-        .fitsSystemWindows(true)
         // .hideBar(BarHide.FLAG_HIDE_STATUS_BAR)
         .autoNavigationBarDarkModeEnable(true, 0.2f) // 自动导航栏图标变色，必须指定导航栏颜色才可以自动变色哦
         .navigationBarColor(R.color.background_color)
@@ -132,14 +131,22 @@ abstract class BaseActivity<VB : ViewDataBinding> : AbsActivity<VB>() {
           true, 0.2f
         )  //原理：如果当前设备支持状态栏字体变色，会设置状态栏字体为黑色，如果当前设备不支持状态栏字体变色，会使当前状态栏加上透明度，否则不执行透明度
         .init()
-      return
     }
-
-    handleApi35()
-
+    // 顶部避让全版本走同一条路（见 handleTopEdge）
+    handleTopEdge()
   }
 
-  private fun handleApi35(){
+  /**
+   * root 顶部 padding = 真实状态栏 inset，全版本一致。
+   *
+   * 低版本原来靠 ImmersionBar 的 fitsSystemWindows(true) 避让，它垫的是
+   * `android.R.id.content`（root 的父节点），且高度取自己那套 BarConfig：
+   * API 31 模拟器实测 content padding 152、root 落到 y=152，而 WindowInsets 给的
+   * 真实 inset 是 145。内容整体在状态栏以下，玻璃层的负 margin 最多抵到 root 上沿，
+   * 抬不进状态栏 → 那一条露成实色带。垫条去掉后由这里统一下推，root 又必须
+   * clipToPadding=false，玻璃才能铺到 y=0。
+   */
+  private fun handleTopEdge(){
     binding?.root?.handleTopEdge { v, h ->
       v.updatePadding(top = h)
       if (glassThroughStatusBar()) onStatusBarInset(h)
@@ -156,14 +163,15 @@ abstract class BaseActivity<VB : ViewDataBinding> : AbsActivity<VB>() {
    * 玻璃层要铺到状态栏底下的页面打开这个开关：基类在把状态栏 inset 加到 root padding 的
    * 同一处，把同一个值回调给 [onStatusBarInset]，页面只管抬自己的玻璃层。
    * 别在页面里各写一份 BarUtils.getStatusBarHeight() —— 那读的是框架旧 dimen
-   * status_bar_height（24dp），API 37 刘海机上真实 inset 是 51.8dp，按旧值抬玻璃层
-   * 就抬不到位，状态栏那一条露裸底色。
+   * status_bar_height（24dp，API 31 模拟器实测 66px），刘海机上真实 inset 大得多
+   * （同一台 145px，API 37 真机 51.8dp），按旧值抬玻璃层就抬不到位，
+   * 状态栏那一条露裸底色。
    */
   open fun glassThroughStatusBar(): Boolean = false
 
   /**
-   * 与 root top padding 同源的真实状态栏 inset（0 = 状态栏已隐藏）。
-   * 只在 API 35 起的 insets 派发里回调，API 35 以下仍走各页面原来的路子。
+   * 与 root top padding 同源的真实状态栏 inset（0 = 状态栏已隐藏），全版本由
+   * [handleTopEdge] 的 insets 派发回调。
    */
   open fun onStatusBarInset(statusBarPx: Int) = Unit
 

@@ -15,7 +15,6 @@ import android.content.IntentSender
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.Drawable
-import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
@@ -37,7 +36,6 @@ import com.alibaba.android.arouter.facade.annotation.Route
 import com.alibaba.android.arouter.launcher.ARouter
 import com.arialyy.frame.router.Routerfit
 import com.arialyy.frame.util.ResUtil
-import com.blankj.utilcode.util.BarUtils
 import com.keepassdroid.database.PwGroupId
 import com.keepassdroid.database.PwGroupIdV4
 import com.keepassdroid.database.PwEntryV4
@@ -215,18 +213,13 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
   }
 
   /**
-   * API 35 起交回父类：基类把「真实状态栏 inset」加在我们自己的 root padding 上
+   * 玻璃贯通状态栏：基类把「真实状态栏 inset」加在我们自己的 root padding 上
    * （root clipToPadding=false），玻璃层的负 margin 才抵得回来，同一个值再从
    * [onStatusBarInset] 送进来。空覆写会让 root 不下推——工具栏压到状态栏上，
    * 玻璃层与洗白带也整体错位一个状态栏高度。
-   * API 35 以下仍留空：父类那条 ImmersionBar 的 statusBarColor 会把洗白带盖成实色横带，
-   * 这条页靠布局里 topAppBar 的 24dp 兜底顶开状态栏。
+   * 状态栏要透明，否则低版本那条 ImmersionBar 的底色会把洗白带盖成实色横带。
    */
-  override fun handleStatusBar() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-      super.handleStatusBar()
-    }
-  }
+  override fun statusBarColor() = R.color.transparent
 
   override fun glassThroughStatusBar() = true
 
@@ -353,10 +346,6 @@ class CreateEntryActivity : BaseActivity<ActivityEntryEditNewBinding>() {
     createHandler.bindData()
 
     handleBg()
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-      // 35 以下基类不下推 root、也没有 insets 回调：按旧 dimen 估一个状态栏高度先铺上
-      setupGlassTopEdge(BarUtils.getStatusBarHeight())
-    }
     handleTopBarLayout()
     handlePassLayout()
     handleIconClick()
