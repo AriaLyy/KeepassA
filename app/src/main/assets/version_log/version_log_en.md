@@ -1,3 +1,18 @@
+### 3.3.0 (2026-10-26)
+* new: Switch theme packages in app - Elk, Sea and Fox - brand color, icon tints and the unlock button change together
+* new: Every theme ships its own night artwork and palette instead of just dimming the day one
+* new: Home shows a one-time theme guide you can pick a theme from directly
+* new: The credential provider (Android 14+ Credential Manager) gets a system settings entry and a master switch
+* new: Daily tip dialog redesigned as a bottom white card with a step timeline
+* opt: Open database, history, create database and the icon picker dialogs now share the glass-card style
+* fix: A failed unlock no longer leaves the loading dialog on screen, and its scrim no longer crushes the page to black
+* fix: Some icons and the input-method keyboard kept the old brand color after a theme switch
+* fix: Home could stay blank when its reveal animation was interrupted
+* fix: History page raced its empty state and listed records twice after a reload
+* fix: The status-bar glass band was not continuous on API 36
+* fix: The credential provider could still serve credentials after its switch was turned off, and the switch was unreachable while the database was locked
+
+
 ### 3.2.0 (2026/10/18)
 * new: Detail page background is now a dynamic frosted glass tinted by the entry icon; text switches between black and white on its own
 * new: Home list, group detail and the create/edit entry screens share one glass-card style; status bar and header blend into the same glass band

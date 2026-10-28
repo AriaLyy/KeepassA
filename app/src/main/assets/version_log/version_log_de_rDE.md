@@ -1,3 +1,19 @@
+### 3.3.0 (2026-10-26)
+* Neu: Themenpakete in der App wechselbar - Elk, Sea und Fox - Markenfarbe, Symbolfarben und Entriegelungsknopf ändern sich gemeinsam
+* Neu: Jedes Thema hat eigene Nacht-Illustration und eigene Farbpalette statt nur abgedunkelter Tagesansicht
+* Neu: Auf der Startseite erscheint eine einmalige Themenführung, aus der sich direkt wechseln lässt
+* Neu: Der Anmeldedatenanbieter (Credential Manager ab Android 14) bekommt einen Systemeinstellungs-Einstieg und einen Hauptschalter
+* Neu: Dialog „Tipp des Tages“ als weiße Bodenkaart mit Schritt-Timeline neu gestaltet
+* Opt: Datenbank öffnen, Verlauf, Datenbank anlegen und Symbolauswahl nutzen einheitlich Glaskarten
+* Fix: Nach fehlgeschlagener Entriegelung blieb der Ladedialog stehen; der Schleier drückte die Seite fast Schwarz
+* Fix: Einige Symbole und die Tastatur behielten nach dem Themenwechsel die alte Markenfarbe
+* Fix: Die Startseite konnte leer bleiben, wenn ihre Einblendanimation unterbrochen wurde
+* Fix: Verlaufsseite zeigte den Leerzustand zu früh und listete Einträge nach dem Neuladen doppelt
+* Fix: Das Glasband der Statusleiste war auf API 36 nicht durchgehend
+* Fix: Der Anmeldedatenanbieter konnte trotz ausgeschaltetem Schalter noch Daten liefern; der Schalter war bei gesperrter Datenbank nicht erreichbar
+* Fix: Die xlog-Initialisierung lag hinter der Datenschutzzustimmung, wodurch Release-Versionen ohne Logs blieben; eine fehlgeschlagene native Last führte beim Übergang in den Hintergrund zum Absturz
+
+
 ### 3.2.0 (2026/10/18)
 * Neu: Dynamischer Milchglas-Hintergrund auf der Detailseite, eingefärbt vom Eintragungssymbol; Text wechselt automatisch zwischen Schwarz und Weiß
 * Neu: Startliste, Gruppendetail sowie Anlegen/Bearbeiten eines Eintrags verwenden einheitliche Glaskarten; Statusleiste und Kopfbereich bilden ein durchgehendes Glasband

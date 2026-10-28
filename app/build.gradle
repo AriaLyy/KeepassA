@@ -30,8 +30,8 @@ android {
     applicationId "com.lyy.keepassa"
     minSdkVersion libs.versions.minSdk.get().toInteger()
     targetSdkVersion libs.versions.targetsdk.get().toInteger()
-    versionCode 100015
-    versionName "3.2.0"
+    versionCode 100017
+    versionName "3.3.0"
     multiDexEnabled true
 
     testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -180,7 +180,7 @@ dependencies {
 
   // keepassA组件
   implementation 'me.laoyuyu.keepassa:KeepassIcon:0.4.3'
-  implementation 'me.laoyuyu.keepassa:KeepassLib:0.4.7'
+  implementation 'me.laoyuyu.keepassa:KeepassLib:0.4.8'
   //  implementation project(path: ':KpaLib')
   implementation 'me.laoyuyu.keepassa:KPAFrame:0.4.3'
   implementation 'me.laoyuyu.keepassa:UIWidget:0.4.3'
