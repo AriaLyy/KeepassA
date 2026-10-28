@@ -22,6 +22,7 @@ import com.lyy.keepassa.service.credential.CredentialBeginGetResponseFactory
 import com.lyy.keepassa.service.credential.CredentialLookupTargetMapper
 import com.lyy.keepassa.service.credential.CredentialPasswordRepository
 import com.lyy.keepassa.service.credential.CredentialPasswordResultMapper
+import com.lyy.keepassa.service.credential.CredentialProviderGate
 import com.lyy.keepassa.service.credential.CredentialProviderPendingIntents
 import com.lyy.keepassa.service.credential.CredentialUnlockIntentPolicy
 import com.lyy.keepassa.util.getRealPass
@@ -69,6 +70,11 @@ class CredentialGetActivity : ComponentActivity() {
   }
 
   private fun completeGet() {
+    // 开关可能在取凭据流程中途被关掉（例如从设置页返回），交出密码前再确认一次
+    if (!CredentialProviderGate.isEnabled(this)) {
+      cancel()
+      return
+    }
     if (intent.getStringExtra(CredentialProviderPendingIntents.EXTRA_ENTRY_ID) == null) {
       completeBeginGetAfterUnlock()
       return

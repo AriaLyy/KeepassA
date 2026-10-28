@@ -159,6 +159,10 @@
         android:screenOrientation="portrait" />
     <activity
         android:name=".view.setting.SettingActivity"
+        android:screenOrientation="portrait" />
+    <!-- 系统「密码、通行密钥和自动填充」的入口，只暴露应用设置，不吃外部 extra，锁库也可进 -->
+    <activity
+        android:name=".view.setting.CredentialProviderSettingActivity"
         android:exported="true"
         android:screenOrientation="portrait" />
     <activity

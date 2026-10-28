@@ -35,6 +35,11 @@ class KeepassACredentialProviderService : CredentialProviderService() {
     cancellationSignal: CancellationSignal,
     callback: OutcomeReceiver<BeginGetCredentialResponse, GetCredentialException>
   ) {
+    // 关开关只改组件启用态，不会解绑已被系统绑定的实例，这里再挡一层
+    if (!CredentialProviderGate.isEnabled(this)) {
+      callback.onResult(BeginGetCredentialResponse())
+      return
+    }
     val packageName = request.callingAppInfo?.packageName
     val target = targetFrom(packageName)
     if (target == null || cancellationSignal.isCanceled) {
@@ -75,6 +80,10 @@ class KeepassACredentialProviderService : CredentialProviderService() {
     cancellationSignal: CancellationSignal,
     callback: OutcomeReceiver<BeginCreateCredentialResponse, CreateCredentialException>
   ) {
+    if (!CredentialProviderGate.isEnabled(this)) {
+      callback.onResult(BeginCreateCredentialResponse())
+      return
+    }
     val packageName = request.callingAppInfo?.packageName
     val target = targetFrom(packageName)
     if (

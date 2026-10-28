@@ -20,6 +20,7 @@ import androidx.credentials.provider.PendingIntentHandler
 import com.lyy.keepassa.base.BaseApp
 import com.lyy.keepassa.entity.AutoFillParam
 import com.lyy.keepassa.service.autofill.AutofillBrowserAuthContextStore
+import com.lyy.keepassa.service.credential.CredentialProviderGate
 import com.lyy.keepassa.service.credential.CredentialSaveRequestMapper
 import com.lyy.keepassa.service.credential.CredentialUnlockIntentPolicy
 import com.lyy.keepassa.util.isCanOpenQuickLock
@@ -70,7 +71,7 @@ class CredentialSaveActivity : ComponentActivity() {
       }
     }
   ) { saved ->
-    if (saved) {
+    if (saved && CredentialProviderGate.isEnabled(this)) {
       val result = Intent()
       PendingIntentHandler.setCreateCredentialResponse(result, CreatePasswordResponse())
       setResult(RESULT_OK, result)
