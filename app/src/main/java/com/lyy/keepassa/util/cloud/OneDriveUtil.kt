@@ -93,9 +93,7 @@ object OneDriveUtil : ICloudUtil {
     return BaseApp.APP
   }
 
-  private fun getCurActivity(): Activity {
-    return AbsFrame.getInstance().currentActivity!!
-  }
+  private fun getCurActivity(): Activity? = AbsFrame.getInstance().currentActivity
 
   private fun getAuthInfo() = authInfo!!
 
@@ -165,6 +163,7 @@ object OneDriveUtil : ICloudUtil {
         Timber.w("账号已却换，重新获取token")
         if (currentAccount == null) {
           Timber.e("当前账户为空")
+          loginCallback?.callback(false)
           return
         }
         getTokenByAccountInfo(currentAccount)
@@ -173,6 +172,7 @@ object OneDriveUtil : ICloudUtil {
       override fun onError(exception: MsalException) {
         exception.printStackTrace()
         ToastUtils.showLong(R.string.one_drive_load_user_failure)
+        loginCallback?.callback(false)
       }
     })
   }
@@ -214,7 +214,14 @@ object OneDriveUtil : ICloudUtil {
   }
 
   private fun login() {
-    oneDriveApp.signIn(getCurActivity(), "", getScopes(), object : AuthenticationCallback {
+    val act = getCurActivity()
+    if (act == null) {
+      // 应用不在前台时拿不到 Activity，MSAL 的 signIn 会直接 NPE，回调永远等不到
+      Timber.e("signIn 需要前台 Activity，当前为空")
+      loginCallback?.callback(false)
+      return
+    }
+    oneDriveApp.signIn(act, "", getScopes(), object : AuthenticationCallback {
       override fun onSuccess(authenticationResult: IAuthenticationResult?) {
         HitUtil.toaskShort("${getContext().getString(R.string.login)}${getContext().getString(R.string.success)}")
         Timber.d("登陆成功")

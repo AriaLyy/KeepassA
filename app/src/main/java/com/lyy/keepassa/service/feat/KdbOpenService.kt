@@ -50,6 +50,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -73,7 +75,9 @@ class KdbOpenService : IProvider {
 
   private fun showLoading() {
     scope.launch {
-      if (loadingDialog.isVisible) {
+      // 用 isAdded 而不是 isVisible：dismiss 事务还没跑完时 isVisible 已经是 false，
+      // 但 BaseDialog.show() 会因为 isAdded 直接 return，第二次解锁就完全不显示遮罩
+      if (loadingDialog.isAdded) {
         return@launch
       }
       loadingDialog.show()
@@ -271,6 +275,8 @@ class KdbOpenService : IProvider {
             KpaUtil.kdbHandlerService.updateCollectionEntries(entrySet)
           }
         }
+      } catch (e: TimeoutCancellationException) {
+        Timber.e(e, "打开数据库超时")
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
@@ -340,7 +346,9 @@ class KdbOpenService : IProvider {
       OneDriveUtil.loadAccount()
     }
     repeat(1) {
-      db = channel.receive()
+      // OneDrive 的 MSAL 回调有三条不回调的分支，receive 可能永久挂起，
+      // 没有超时的话 finally 到不了，loading 又会卡死
+      db = withTimeout(60_000) { channel.receive() }
     }
 
     return db
