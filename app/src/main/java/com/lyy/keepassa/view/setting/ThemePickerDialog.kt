@@ -43,12 +43,15 @@ class ThemePickerDialog : BaseBottomSheetDialogFragment<DialogThemePickerBinding
     RvItemClickSupport.addTo(binding.rvList)
       .setOnItemClickListener { _, position, _ ->
         val spec = data[position]
-        if (spec != ThemeUtil.current(appCtx)) {
+        val changed = spec != ThemeUtil.current(appCtx)
+        if (changed) {
           ThemeUtil.saveTheme(appCtx, spec)
         }
         dismissAllowingStateLoss()
         // 换主题要重刷在栈的所有页面，等弹层拆完再 recreate，避免对话框随旧主题重建
-        BaseApp.handler.post { ThemeUtil.reloadActivities() }
+        if (changed) {
+          BaseApp.handler.post { ThemeUtil.reloadActivities() }
+        }
       }
   }
 }

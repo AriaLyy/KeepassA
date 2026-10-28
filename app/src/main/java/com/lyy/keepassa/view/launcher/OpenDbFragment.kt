@@ -120,6 +120,10 @@ class OpenDbFragment : BaseFragment<FragmentOpenDbBinding>(), View.OnClickListen
     binding.password.setOnEditorActionListener { _, actionId, _ ->
       // actionId 和android:imeOptions 属性要保持一致
       if (actionId == EditorInfo.IME_ACTION_DONE && !TextUtils.isEmpty(binding.password.text)) {
+        // 与 onClick 同一条解锁路径，少了这层防抖就能和按钮点击并发两次 openDb
+        if (KeepassAUtil.instance.isFastClick()) {
+          return@setOnEditorActionListener true
+        }
         KeepassAUtil.instance.toggleKeyBord(requireContext())
         openDb(
           binding.password.text.toString()

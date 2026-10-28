@@ -110,6 +110,7 @@ class TipsDialog : BaseDialog<DialogTipBinding>() {
    * 渲染为一张张玻璃卡步骤行；说明文字已提到标题下方做 summary。
    */
   private fun renderTimeline(pathLine: String, desc: String) {
+    binding.timeline.removeAllViews()
     val context = binding.timeline.context
     val steps = pathLine.split("→")
       .map { it.trim() }
@@ -118,7 +119,6 @@ class TipsDialog : BaseDialog<DialogTipBinding>() {
 
     val brand = ThemeUtil.brand(context)
 
-    binding.timeline.removeAllViews()
     steps.forEachIndexed { i, step ->
       val item = ViewTipStepBinding.inflate(layoutInflater, binding.timeline, false)
       item.tvStep.text = step

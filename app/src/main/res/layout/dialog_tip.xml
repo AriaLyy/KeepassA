@@ -119,7 +119,7 @@
         android:insetTop="0dp"
         android:insetBottom="0dp"
         android:text="@string/tip_go_settings"
-        android:textColor="@color/white"
+        android:textColor="@android:color/white"
         android:textSize="@dimen/text_size_normal"
         app:backgroundTint="?attr/kpaBrand"
         app:cornerRadius="24dp"

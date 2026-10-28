@@ -61,13 +61,18 @@ class UISettingFragment : PreferenceFragmentCompat() {
   ) {
     setPreferencesFromResource(R.xml.ui_setting, rootKey)
     ARouter.getInstance().inject(this)
-    scrollToKey()
     handleEnvCheck()
     handleShowStatusBar()
     handleShowMainTotpTab()
     handleThemStyle()
     handleThemePkg()
     handleTip()
+  }
+
+  /** mList 要到 onCreateView 才赋值，放 onCreatePreferences 里反射拿到的是 null */
+  override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+    scrollToKey()
   }
 
   override fun onCreateAnimation(
