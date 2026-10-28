@@ -158,7 +158,7 @@
       android:gravity="center"
       android:src="@drawable/ic_ime_password"
       android:text="* * *"
-      android:textColor="@color/color_4E85DB"
+      android:textColor="?attr/kpaBrandText"
       app:layout_constraintBottom_toBottomOf="@+id/btAccount"
       app:layout_constraintEnd_toStartOf="@+id/btTotp"
       app:layout_constraintHorizontal_bias="0.5"

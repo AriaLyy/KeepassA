@@ -3,6 +3,7 @@ package com.lyy.keepassa.view.icon
 import android.content.Context
 import android.view.View
 import androidx.appcompat.widget.AppCompatImageView
+import androidx.core.content.ContextCompat
 import com.arialyy.frame.util.adapter.AbsHolder
 import com.arialyy.frame.util.adapter.AbsRVAdapter
 import com.bumptech.glide.Glide
@@ -44,7 +45,7 @@ class IconAdapter(
     } else {
       Glide.with(context)
           .load((item.obj as PwIconCustom).imageData)
-          .error(R.drawable.ic_image_broken_24px)
+          .error(ContextCompat.getDrawable(context, R.drawable.ic_image_broken_24px))
           .into(holder!!.img)
     }
   }

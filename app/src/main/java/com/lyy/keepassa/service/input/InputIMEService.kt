@@ -13,6 +13,7 @@ import android.inputmethodservice.InputMethodService
 import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -53,6 +54,7 @@ import com.lyy.keepassa.util.EventBusHelper
 import com.lyy.keepassa.util.HitUtil
 import com.lyy.keepassa.util.KdbUtil
 import com.lyy.keepassa.util.LanguageUtil
+import com.lyy.keepassa.util.ThemeUtil
 import com.lyy.keepassa.util.getRealUserName
 import com.lyy.keepassa.util.isCanOpenQuickLock
 import com.lyy.keepassa.util.totp.OtpUtil
@@ -100,7 +102,11 @@ class InputIMEService : InputMethodService(), View.OnClickListener {
    */
   override fun onCreateInputView(): View {
 
-    val layout = LayoutInflater.from(this)
+    // IME 的 context 主题被框架换成系统 InputMethod 主题，?attr/kpa* 在这里解析不出来，
+    // 键盘图标会全透明；只给这棵视图树套上当前主题包，服务本身的主题保持不动
+    val layout = LayoutInflater.from(
+      ContextThemeWrapper(this, ThemeUtil.themeRes(this, ThemeUtil.Variant.BASE))
+    )
       .inflate(R.layout.layout_kpa_ime, null) as ViewGroup
     candidatesList = layout.findViewById(R.id.rvContent)
     for (i in 0 until layout.childCount) {

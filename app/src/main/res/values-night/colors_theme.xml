@@ -41,6 +41,7 @@
   <color name="theme_sea_on_launcher_bg">#FFFFFF</color>
   <color name="theme_sea_on_launcher_bg_secondary">#B3FFFFFF</color>
   <color name="theme_sea_splash_bg">#232827</color>
+  <color name="theme_sea_deco_ink">#8FB6C4</color>
 
 
   <!-- ========== 狐狸 ========== -->
@@ -59,8 +60,9 @@
   <color name="theme_fox_glass_scrim">#1AFFFFFF</color>
   <color name="theme_fox_top_wash">#B3FFFFFF</color>
   <color name="theme_fox_home_card_wash">#FF3A3A3A</color>
-  <color name="theme_fox_on_launcher_bg">#FF10303F</color>
-  <color name="theme_fox_on_launcher_bg_secondary">#B310303F</color>
+  <!-- 夜间主图是暮色深调，压图文字跟着翻白 -->
+  <color name="theme_fox_on_launcher_bg">#FFFFFF</color>
+  <color name="theme_fox_on_launcher_bg_secondary">#B3FFFFFF</color>
   <color name="theme_fox_splash_bg">#22282C</color>
 
 </resources>

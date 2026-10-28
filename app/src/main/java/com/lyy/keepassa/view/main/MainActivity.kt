@@ -67,6 +67,7 @@ import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode.MAIN
 import timber.log.Timber
 import kotlin.math.abs
+import androidx.core.content.ContextCompat
 
 @Route(path = "/main/ac")
 class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
@@ -157,7 +158,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
     binding.glassBg.bindAsEntryListBg()
     // API 35 以下没有 insets 回调，先按旧 dimen 估一个状态栏高度铺上；35 起回调会用真实值覆盖
     onStatusBarInset(BarUtils.getStatusBarHeight())
-    binding.ivTheme.loadImg(ThemeUtil.getThemeMainBg(this))
+    binding.ivTheme.loadImg(ContextCompat.getDrawable(this, ThemeUtil.getThemeMainBg(this)))
   }
 
   private fun initMenu() {

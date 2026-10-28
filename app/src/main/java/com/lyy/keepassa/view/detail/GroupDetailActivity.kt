@@ -72,6 +72,7 @@ import kotlinx.coroutines.launch
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode.MAIN
 import timber.log.Timber
+import androidx.core.content.ContextCompat
 
 /**
  * 群组详情、回收站详情
@@ -107,15 +108,18 @@ class GroupDetailActivity : BaseActivity<ActivityGroupDetailBinding>() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
-    if (window.enterTransition == null || !KeepassAUtil.instance.isDisplayLoadingAnim()) {
+    // Android 16 机型上 super.onCreate 之后 getBinding() 仍可能返回 null（Crashlytics c44683be，
+    // 5 例全为 Android 16），binding 为空时跳过入场动画直接加载，避免 onCreate 直读 laAnim NPE
+    val bind = binding
+    if (bind == null || window.enterTransition == null || !KeepassAUtil.instance.isDisplayLoadingAnim()) {
       loadData()
       return
     }
     window.enterTransition = null
     window.exitTransition = null
-    binding.laAnim.speed = 2.5f
-    binding.laAnim.playAnimation()
-    binding.laAnim.addAnimatorListener(object : AnimatorListenerAdapter() {
+    bind.laAnim.speed = 2.5f
+    bind.laAnim.playAnimation()
+    bind.laAnim.addAnimatorListener(object : AnimatorListenerAdapter() {
       override fun onAnimationEnd(animation: Animator) {
         super.onAnimationEnd(animation)
         loadData()
@@ -143,7 +147,7 @@ class GroupDetailActivity : BaseActivity<ActivityGroupDetailBinding>() {
       finishAfterTransition()
     }
 
-    binding.ivTheme.loadImg(ThemeUtil.getThemeMainBg(this))
+    binding.ivTheme.loadImg(ContextCompat.getDrawable(this, ThemeUtil.getThemeMainBg(this)))
   }
 
   override fun finishAfterTransition() {

@@ -17,12 +17,14 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.VectorDrawable
 import android.os.Build
 import android.widget.ImageView
 import androidx.annotation.DrawableRes
+import androidx.core.content.ContextCompat
 import androidx.palette.graphics.Palette
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
 import com.arialyy.frame.util.ResUtil
@@ -102,7 +104,9 @@ object IconUtil {
     @DrawableRes defIcon: Int = com.lyy.keepassa.R.drawable.ic_image_blue_24px
   ): Drawable {
     if (customIconIsNull(customIcon)) {
-      return context.resources.getDrawable(defIcon)
+      // 默认图已经改用 ?attr，不带 theme 取会解析成透明
+      return ContextCompat.getDrawable(context, defIcon)
+        ?: ColorDrawable(Color.TRANSPARENT)
     }
     val bd = BitmapDrawable(
       context.resources,

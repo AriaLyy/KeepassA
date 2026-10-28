@@ -50,6 +50,7 @@ import com.lyy.keepassa.util.cloud.merge.pending.PendingMergeResumeCoordinator
 import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode.MAIN
 import timber.log.Timber
+import androidx.core.content.ContextCompat
 
 @Route(path = "/launcher/activity")
 class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
@@ -148,7 +149,7 @@ class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
    */
   private fun initUI() {
     // https://www.vecteezy.com/vector-art/3452115-wildlife-elk-in-forest-nature-landscape-vector-illustration
-    binding.ivBg.loadImg(ThemeUtil.getThemeLauncherBg(this))
+    binding.ivBg.loadImg(ContextCompat.getDrawable(this, ThemeUtil.getThemeLauncherBg(this)))
     module.getLastOpenDbHistory(this)
       .observe(this, Observer { t ->
         val fragment: Fragment
