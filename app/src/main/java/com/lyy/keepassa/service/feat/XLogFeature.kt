@@ -23,21 +23,28 @@ object XLogFeature : IFeature {
   // xlog 总开关；native 库加载失败时自动降级为 Timber，不再直接崩溃
   private const val ENABLE_XLOG = true
 
+  @Volatile
+  private var nativeReady = false
+
   private val rootDir: String = Utils.getApp().filesDir.absolutePath
   private val logDir = "$rootDir/marssample/log"
   private val cacheDir = "$rootDir/marssample/cache"
   private val logName = "kpa"
 
   override fun init(context: Context) {
-    if (!ENABLE_XLOG || !loadNative()) {
-      Timber.d("xlog init skipped, ENABLE_XLOG = $ENABLE_XLOG")
-      return
+    nativeReady = ENABLE_XLOG && loadNative()
+    // 这里以前是「加载失败就 return」，而 release 唯一的 Timber tree 就在下面两行里种，
+    // 于是降级路径反而把整个进程的日志关掉了
+    if (nativeReady) {
+      val xlog = Xlog()
+      Log.setLogImp(xlog)
+      Log.setConsoleLogOpen(false)
+      Log.appenderOpen(Xlog.LEVEL_VERBOSE, Xlog.AppednerModeAsync, cacheDir, logDir, logName, 0)
+      setTimberPlant()
+    } else {
+      Timber.w("xlog 不可用(ENABLE_XLOG=%s)，降级为 logcat 日志", ENABLE_XLOG)
+      plantLogcatTree()
     }
-    val xlog = Xlog()
-    Log.setLogImp(xlog)
-    Log.setConsoleLogOpen(false)
-    Log.appenderOpen(Xlog.LEVEL_VERBOSE, Xlog.AppednerModeAsync, cacheDir, logDir, logName, 0)
-    setTimberPlant()
   }
 
   private fun loadNative(): Boolean = runCatching {
@@ -50,7 +57,7 @@ object XLogFeature : IFeature {
   }
 
   fun flush() {
-    if (!ENABLE_XLOG) {
+    if (!nativeReady) {
       return
     }
     Timber.d("写日志到xlog中")
@@ -93,6 +100,24 @@ object XLogFeature : IFeature {
           android.util.Log.ASSERT -> {
             Log.f(tag, message)
           }
+        }
+      }
+    })
+  }
+
+  /**
+   * mars 不可用时的兜底 tree。不能复用 [setTimberPlant]——那棵树里的 Log.* 是 mars 的，
+   * native 没加载就调会 UnsatisfiedLinkError。debug 下 preInitSdk 已种 DebugTree，跳过免重复。
+   */
+  private fun plantLogcatTree() {
+    if (AppUtils.isAppDebug()) {
+      return
+    }
+    Timber.plant(object : Timber.Tree() {
+      override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {
+        android.util.Log.println(priority, tag ?: "KeepassA", message)
+        if (priority == android.util.Log.ERROR) {
+          Firebase.crashlytics.log(message)
         }
       }
     })

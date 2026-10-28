@@ -53,6 +53,9 @@ class KpaSdkService : IProvider {
       ARouter.openLog() // 打印日志
       ARouter.openDebug() // 开启调试模式(如果在InstantRun模式下运行，必须开启调试模式！线上版本需要关闭,否则有安全风险)
     }
+    // xlog 只写应用私有目录，不涉及第三方数据，不能等隐私协议同意后才初始化：
+    // release 的 Timber tree 由它负责种，原来挂在 initThirdSdk 下等于同意之前整个进程零日志
+    XLogFeature.init(context)
     scope.launch(Dispatchers.IO) {
       // 初始化一下时间
       KeepassAUtil.instance.isFastClick()
@@ -69,7 +72,6 @@ class KpaSdkService : IProvider {
     scope.launch(Dispatchers.IO) {
       CrashlyticsConsent.enableCollection()
       RichText.initCacheDir(context)
-      XLogFeature.init(context)
     }
   }
 
