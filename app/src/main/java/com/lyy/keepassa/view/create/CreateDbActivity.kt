@@ -30,6 +30,7 @@ import com.lyy.keepassa.base.BaseActivity
 import com.lyy.keepassa.base.BaseApp
 import com.lyy.keepassa.databinding.ActivityCreateDbBinding
 import com.lyy.keepassa.router.ActivityRouter
+import com.lyy.keepassa.util.CreateDbStepPolicy
 import com.lyy.keepassa.util.HitUtil
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
@@ -166,8 +167,10 @@ class CreateDbActivity : BaseActivity<ActivityCreateDbBinding>(), View.OnClickLi
    * 完成信息输入，并创建数据库
    */
   private fun done() {
-    // 密码需要重新获取，将密码设置到module中
-    secondFragment?.getPass()
+    // 密码需要重新获取，将密码设置到module中；校验失败（空/两次不一致）时 getPass 已提示，不再继续创建
+    if (secondFragment?.getPass() == null) {
+      return
+    }
     module.createAndOpenDb()
   }
 
@@ -217,6 +220,17 @@ class CreateDbActivity : BaseActivity<ActivityCreateDbBinding>(), View.OnClickLi
     binding.next.setText(R.string.next)
     binding.up.visibility = View.INVISIBLE
 
+    // 进程回收重建等场景下，上一步按钮可见而 secondFragment 引用已丢
+    // （Crashlytics 088680ab），决策收在 CreateDbStepPolicy
+    when (CreateDbStepPolicy.resolveUp(hasSecondFragment = secondFragment != null)) {
+      CreateDbStepPolicy.UpAction.RESET_TO_FIRST -> return
+      CreateDbStepPolicy.UpAction.ANIMATE_BACK -> animateBackToFirst()
+    }
+  }
+
+  private fun animateBackToFirst() {
+    val second = secondFragment ?: return
+
     /*
      * 重新设置动画：
      * fragment1 （进入）左 -> 右；（退出）右 -> 左
@@ -224,7 +238,7 @@ class CreateDbActivity : BaseActivity<ActivityCreateDbBinding>(), View.OnClickLi
      */
     firstFragment.enterTransition = getLrAnim()
     firstFragment.exitTransition = getRlAnim()
-    secondFragment!!.exitTransition = getRlAnim()
+    second.exitTransition = getRlAnim()
 
     val changeBoundsTransition = TransitionInflater.from(this)
 //        .inflateTransition(R.transition.changebounds_with_arcmotion)
@@ -232,9 +246,7 @@ class CreateDbActivity : BaseActivity<ActivityCreateDbBinding>(), View.OnClickLi
     firstFragment.sharedElementEnterTransition = changeBoundsTransition
     supportFragmentManager.beginTransaction()
       .replace(R.id.content, firstFragment)
-      .addSharedElement(
-        secondFragment!!.getShareElement(), getString(R.string.transition_db_name)
-      )
+      .addSharedElement(second.getShareElement(), getString(R.string.transition_db_name))
       .commitNow()
 //    changeBg(false)
   }
