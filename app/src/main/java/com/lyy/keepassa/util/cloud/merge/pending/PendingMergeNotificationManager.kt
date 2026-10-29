@@ -12,8 +12,8 @@ import android.os.Build
 import androidx.core.content.ContextCompat
 import com.lyy.keepassa.R
 import com.lyy.keepassa.base.BaseApp
+import com.lyy.keepassa.util.LauncherIconManager
 import com.lyy.keepassa.util.isCanOpenQuickLock
-import com.lyy.keepassa.view.launcher.LauncherActivity
 import com.lyy.keepassa.view.main.QuickUnlockActivity
 
 object PendingMergeNotificationManager {
@@ -61,9 +61,13 @@ object PendingMergeNotificationManager {
     )
     val activity = when (target) {
       PendingMergeNotificationTarget.QUICK_UNLOCK -> QuickUnlockActivity::class.java
-      PendingMergeNotificationTarget.FULL_UNLOCK -> LauncherActivity::class.java
+      // 主题专属图标生效期间真实启动页组件是禁用态，改打当前启用的入口（alias 或本体）
+      PendingMergeNotificationTarget.FULL_UNLOCK -> null
     }
-    val intent = Intent(context, activity).apply {
+    val intent = (
+        if (activity != null) Intent(context, activity)
+        else Intent().setComponent(LauncherIconManager.launcherComponent(context))
+        ).apply {
       action = ACTION_RESOLVE_PENDING_MERGE
       putExtra(EXTRA_PENDING_MERGE_TASK_ID, taskId)
       flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP

@@ -42,6 +42,7 @@ import com.lyy.keepassa.event.DbHistoryEvent
 import com.lyy.keepassa.router.ActivityRouter
 import com.lyy.keepassa.router.FragmentRouter
 import com.lyy.keepassa.util.EventBusHelper
+import com.lyy.keepassa.util.LauncherIconManager
 import com.lyy.keepassa.util.ThemeUtil
 import com.lyy.keepassa.util.handleTopEdge
 import com.lyy.keepassa.util.loadImg
@@ -304,11 +305,19 @@ class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
     const val REQ_CODE_AUTOFILL_SAVE = 2
     const val REQ_CODE_CREDENTIAL_UNLOCK = 3
 
+    /**
+     * 应用内一切显式打开启动页的 Intent 一律走这里。
+     * 主题专属桌面图标生效期间，真实 LauncherActivity 组件处于禁用态，
+     * 显式 Intent 打它会直接 ActivityNotFoundException，要打当前启用的入口（alias 或本体）。
+     */
+    private fun launcherEntryIntent(context: Context): Intent =
+      Intent().setComponent(LauncherIconManager.launcherComponent(context))
+
     internal fun startLauncherActivity(
       context: Context,
       flags: Int = -1
     ) {
-      context.startActivity(Intent(context, LauncherActivity::class.java).apply {
+      context.startActivity(launcherEntryIntent(context).apply {
         if (flags != -1) {
           this.flags = flags
         }
@@ -316,7 +325,7 @@ class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
     }
 
     internal fun createUnlockResultIntent(context: Context): Intent {
-      return Intent(context, LauncherActivity::class.java).apply {
+      return launcherEntryIntent(context).apply {
         putExtra(EXTRA_RETURN_UNLOCK_RESULT, true)
       }
     }
@@ -325,9 +334,12 @@ class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
      * 从通知进入登录页
      */
     internal fun createLauncherPending(context: Context): PendingIntent {
-      return Intent(context, LauncherActivity::class.java).let { notificationIntent ->
-        PendingIntent.getActivity(context, REQ_CODE_NOTIFICATION, notificationIntent, PendingIntent.FLAG_IMMUTABLE)
-      }
+      return PendingIntent.getActivity(
+        context,
+        REQ_CODE_NOTIFICATION,
+        launcherEntryIntent(context),
+        PendingIntent.FLAG_IMMUTABLE
+      )
     }
 
     /**
@@ -340,7 +352,7 @@ class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
       structure: AssistStructure? = null,
       domain: String? = null
     ): IntentSender {
-      val intent = Intent(context, LauncherActivity::class.java).also {
+      val intent = launcherEntryIntent(context).also {
         it.putExtra(KEY_AUTO_FILL_PARAM, AutoFillParam(apkPkgName = apkPackageName, domain = domain))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
           structure?.let { stru ->
@@ -372,7 +384,11 @@ class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
       pass: String,
       clazz: Class<out Activity>
     ): IntentSender {
-      val intent = Intent(context, clazz).also {
+      // 调用方传 QuickUnlockActivity 时直打；传启动页时走当前启用入口（见 launcherEntryIntent）
+      val intent = (
+          if (clazz == LauncherActivity::class.java) launcherEntryIntent(context)
+          else Intent(context, clazz)
+          ).also {
         it.putExtra(
           KEY_AUTO_FILL_PARAM, AutoFillParam(
             apkPkgName = apkPackageName,

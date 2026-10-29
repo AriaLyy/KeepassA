@@ -31,6 +31,7 @@ import com.lyy.keepassa.router.ServiceRouter;
 import com.lyy.keepassa.service.feat.KpaSdkService;
 import com.lyy.keepassa.service.credential.CredentialProviderGate;
 import com.lyy.keepassa.util.LanguageUtil;
+import com.lyy.keepassa.util.LauncherIconManager;
 import com.lyy.keepassa.util.PrivacyAgreementConsent;
 import com.lyy.keepassa.util.ThemeUtil;
 import com.lyy.keepassa.util.cloud.merge.pending.AppForegroundState;
@@ -107,6 +108,8 @@ public class BaseApp extends MultiDexApplication {
     KpaSdkService kpaSdkService = Routerfit.INSTANCE.create(ServiceRouter.class, null).getKpaSdkService();
     kpaSdkService.preInitSdk(this);
     initReceiver();
+    // 桌面图标与主题包自愈：备份恢复、pm clear 后组件启用态可能和主题偏好不一致
+    LauncherIconManager.INSTANCE.syncTheme(this, ThemeUtil.INSTANCE.current(this).getId());
     CredentialProviderGate.apply(this);
     if (PrivacyAgreementConsent.INSTANCE.isAcceptedCurrentVersion()) {
       kpaSdkService.initThirdSdk(this);
