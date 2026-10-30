@@ -334,11 +334,13 @@ public class FloatingActionMenu {
     if (systemOverlay) {
       coords[1] -= getStatusBarHeight();
     } else {
-      Rect activityFrame = new Rect();
-      getActivityContentView().getWindowVisibleDisplayFrame(activityFrame);
-      coords[0] -= (getScreenSize().x - getActivityContentView().getMeasuredWidth());
-      coords[1] -= (activityFrame.height() + activityFrame.top
-          - getActivityContentView().getMeasuredHeight());
+      // 屏幕→内容坐标用两边 getLocationOnScreen 精确相减。原来的
+      // windowVisibleDisplayFrame 启发式在手势导航/不同状态栏高度的机型上会
+      // 把圆心算偏（真机偏差 ≈ 一个状态栏高，弧整体上漂，展开位置不对）
+      int[] contentCoords = new int[2];
+      getActivityContentView().getLocationOnScreen(contentCoords);
+      coords[0] -= contentCoords[0];
+      coords[1] -= contentCoords[1];
     }
     return new Point(coords[0], coords[1]);
   }

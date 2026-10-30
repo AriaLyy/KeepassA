@@ -39,6 +39,7 @@ import com.lyy.keepassa.service.feat.XLogFeature
 import com.lyy.keepassa.util.DbLockTrigger
 import com.lyy.keepassa.util.EventBusHelper
 import com.lyy.keepassa.util.HitUtil
+import com.lyy.keepassa.util.LauncherIconManager
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
 import com.lyy.keepassa.util.LanguageUtil
@@ -74,6 +75,8 @@ class MainSettingActivity : BaseActivity<ActivityChangeDbBinding>(), View.OnClic
     super.initData(savedInstanceState)
     module = ViewModelProvider(this).get(MainModule::class.java)
     EventBusHelper.reg(this)
+    // 左上角应用图标跟主题走（桌面图标是 alias 切的，应用内要用资源映射）
+    binding.appIcon.setImageResource(LauncherIconManager.iconRes(this))
     binding.kpaToolbar.setOnClickListener(this)
     binding.close.setOnClickListener(this)
     binding.arrow.rotation = 180f

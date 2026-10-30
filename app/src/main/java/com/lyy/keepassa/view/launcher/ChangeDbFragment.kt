@@ -30,6 +30,7 @@ import com.lyy.keepassa.base.BaseFragment
 import com.lyy.keepassa.databinding.FragmentChangeDbBinding
 import com.lyy.keepassa.entity.SimpleItemEntity
 import com.lyy.keepassa.router.ActivityRouter
+import com.lyy.keepassa.util.LauncherIconManager
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.view.StorageType
 import com.lyy.keepassa.view.StorageType.AFS
@@ -58,6 +59,8 @@ class ChangeDbFragment : BaseFragment<FragmentChangeDbBinding>() {
       exitTransition = TransitionInflater.from(it).inflateTransition(R.transition.slide_exit)
       returnTransition = TransitionInflater.from(it).inflateTransition(R.transition.slide_return)
     }
+    // 左上角应用图标跟主题走（桌面图标是 alias 切的，应用内要用资源映射）
+    context?.let { binding.ivMark.setImageResource(LauncherIconManager.iconRes(it)) }
 
     initList()
   }

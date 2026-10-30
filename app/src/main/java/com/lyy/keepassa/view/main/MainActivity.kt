@@ -241,13 +241,15 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
           return@setPointInterceptor Point(coords[0], coords[1])
         }
 
+        // 子按钮挂在 android.R.id.content 上：屏幕坐标精确减容器偏移。
+        // 旧的"非 edge-to-edge 就减状态栏"在沉浸页（内容铺到状态栏底下）会把
+        // 圆心上漂一个状态栏高，整条弧跟着上移，展开位置不对
         mainActionView.getLocationOnScreen(coords)
-
-        if (!KpaUtil.isEdgeToEdgeEnabled(this)){
-          coords[1] -= BarUtils.getStatusBarHeight()
-        }
-        coords[0] += mainActionView.measuredWidth / 2
-        coords[1] += mainActionView.measuredHeight / 2
+        val content = findViewById<View>(android.R.id.content)
+        val contentLoc = IntArray(2)
+        content.getLocationOnScreen(contentLoc)
+        coords[0] += mainActionView.measuredWidth / 2 - contentLoc[0]
+        coords[1] += mainActionView.measuredHeight / 2 - contentLoc[1]
 
         Timber.d("x: ${coords[0]}, y: ${coords[1]}")
 

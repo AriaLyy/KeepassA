@@ -28,7 +28,6 @@ import com.alibaba.android.arouter.facade.annotation.Route
 import com.alibaba.android.arouter.launcher.ARouter
 import com.arialyy.frame.router.Routerfit
 import com.arialyy.frame.util.ResUtil
-import com.blankj.utilcode.util.BarUtils
 import com.keepassdroid.database.PwEntry
 import com.keepassdroid.database.PwGroup
 import com.keepassdroid.database.PwGroupId
@@ -398,14 +397,14 @@ class GroupDetailActivity : BaseActivity<ActivityGroupDetailBinding>() {
           return@setPointInterceptor Point(coords[0], coords[1])
         }
 
+        // 子按钮挂在 android.R.id.content 上：屏幕坐标精确减容器偏移，
+        // 状态栏/手势条/edge-to-edge 差异自动抵消（详见 MainActivity 同款拦截器注释）
         mainActionView.getLocationOnScreen(coords)
-        Timber.d("isfitsSystemWindows: ${window.decorView.fitsSystemWindows}")
-        if (!KpaUtil.isEdgeToEdgeEnabled(this)){
-          coords[1] -= BarUtils.getStatusBarHeight()
-        }
-
-        coords[0] += mainActionView.measuredWidth / 2
-        coords[1] += mainActionView.measuredHeight / 2
+        val content = findViewById<View>(android.R.id.content)
+        val contentLoc = IntArray(2)
+        content.getLocationOnScreen(contentLoc)
+        coords[0] += mainActionView.measuredWidth / 2 - contentLoc[0]
+        coords[1] += mainActionView.measuredHeight / 2 - contentLoc[1]
 
         Timber.d("x: ${coords[0]}, y: ${coords[1]}")
 
