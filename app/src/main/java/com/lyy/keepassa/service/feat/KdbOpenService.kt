@@ -136,19 +136,33 @@ class KdbOpenService : IProvider {
         // 创建db
         val cdb = CreateDBHelper(context, dbName, localDbUri)
         if (keyUri != null) {
+          // CreateDBHelper.build() 会把密钥文件异常吞成 null，先预检给出准确的失败原因
+          when (checkKeyFile(keyUri)) {
+            KeyFileCheck.EMPTY -> {
+              failCreateDb(R.string.error_key_file_empty)
+              return@launch
+            }
+            KeyFileCheck.UNREADABLE -> {
+              failCreateDb(R.string.error_key_file_unreadable)
+              return@launch
+            }
+            KeyFileCheck.OK -> Unit
+          }
           cdb.setKeyFile(keyUri)
           BaseApp.dbKeyPath = QuickUnLockUtil.encryptStr(keyUri.toString())
         }
         cdb.setPass(dbPass, null)
         val db = cdb.build()
+        if (db == null) {
+          // 密钥文件读入失败（InvalidKeyFileException/IOException）都会走到这里
+          failCreateDb(R.string.error_open_db_key_invalid)
+          return@launch
+        }
 
         val success = checkCreatedDb(BaseApp.APP, localDbUri!!, dbPass, keyUri)
         if (!success){
           Timber.e("create db fail")
-          scope.launch {
-            dismissLoading()
-            openDbFlow.emit(null)
-          }
+          failCreateDb(null)
           return@launch
         }
 
@@ -197,6 +211,34 @@ class KdbOpenService : IProvider {
         }
         Timber.e(e)
       }
+    }
+  }
+
+  private enum class KeyFileCheck { OK, EMPTY, UNREADABLE }
+
+  /**
+   * 密钥文件预检：能否读出至少一个字节
+   */
+  private fun checkKeyFile(keyUri: Uri): KeyFileCheck {
+    return try {
+      val first = BaseApp.APP.contentResolver.openInputStream(keyUri)?.use { it.read() } ?: -1
+      if (first == -1) KeyFileCheck.EMPTY else KeyFileCheck.OK
+    } catch (e: Exception) {
+      Timber.e(e, "密钥文件读取失败")
+      KeyFileCheck.UNREADABLE
+    }
+  }
+
+  /**
+   * 创建失败收口：提示（可选）、关 loading、通知页面
+   */
+  private fun failCreateDb(@androidx.annotation.StringRes msg: Int?) {
+    if (msg != null) {
+      HitUtil.toaskShort(msg)
+    }
+    scope.launch {
+      dismissLoading()
+      openDbFlow.emit(null)
     }
   }
 

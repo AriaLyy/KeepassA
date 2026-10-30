@@ -111,6 +111,9 @@ The \n database is encrypted using AES256. No one can open your database without
     <string name="error_input_pass_null"><![CDATA[Please enter database password]]></string>
     <string name="error_open_db"><![CDATA[Unable to open database. Password incorrect, or do I need a key?]]></string>
     <string name="error_open_db_key_empty"><![CDATA[Missing key]]></string>
+    <string name="error_key_file_empty"><![CDATA[Key file is empty]]></string>
+    <string name="error_key_file_unreadable"><![CDATA[Unable to read key file]]></string>
+    <string name="create_pass_key_fail"><![CDATA[Failed to create key file]]></string>
     <string name="ignore"><![CDATA[Ignore]]></string>
     <string name="autofill_ignore_app_title"><![CDATA[Ignore this app?]]></string>
     <string name="autofill_ignore_app_entry"><![CDATA[Ignore this app (no more autofill)]]></string>

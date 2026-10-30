@@ -28,7 +28,6 @@ import com.lyy.keepassa.util.PasswordBuildUtil
 import com.lyy.keepassa.util.takePermission
 import org.greenrobot.eventbus.EventBus
 import timber.log.Timber
-import java.io.FileOutputStream
 import java.io.IOException
 
 /**
@@ -68,25 +67,27 @@ class CreatePassKeyDialog : BaseBottomSheetDialogFragment<DialogPassKeyBinding>(
 
   /**
    * 将一个随机字符串写入密钥文件中
+   *
+   * @return true 写入成功；false 失败，调用方不得继续把该文件当作密钥
    */
-  private fun writeData(uri: Uri?) {
-    val fos = requireContext().contentResolver.openOutputStream(uri!!) as FileOutputStream
-    try {
+  private fun writeData(uri: Uri?): Boolean {
+    return try {
       val str = PasswordBuildUtil.getInstance()
           .addLowerChar()
           .addNumChar()
           .addMinus()
           .addSymbolChar()
           .builder(128)
-      fos.write(
-          StringUtil.keyToHashKey(str)
-              .toByteArray()
-      )
-      fos.flush()
+      val data = StringUtil.keyToHashKey(str)
+          .toByteArray()
+      requireContext().contentResolver.openOutputStream(uri!!)?.use { fos ->
+        fos.write(data)
+        fos.flush()
+        data.isNotEmpty()
+      } ?: false
     } catch (e: IOException) {
       Timber.e(e)
-    } finally {
-      fos.close()
+      false
     }
   }
 
@@ -110,7 +111,12 @@ class CreatePassKeyDialog : BaseBottomSheetDialogFragment<DialogPassKeyBinding>(
               )
         }
         createFileReqCode -> {
-          writeData(data.data)
+          if (!writeData(data.data)) {
+            // 写入失败不能继续，0 字节的密钥文件会让建库静默失败（KeyFileEmptyException 被吞掉）
+            Toast.makeText(context, R.string.create_pass_key_fail, Toast.LENGTH_SHORT).show()
+            Timber.e("密钥文件写入失败：%s", data.data)
+            return
+          }
           Toast.makeText(
               context, getString(
               R.string.create_pass_key_success,
