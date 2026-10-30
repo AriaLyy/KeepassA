@@ -281,6 +281,14 @@
         android:name=".view.search.AutoFillEntrySearchActivity"
         android:screenOrientation="portrait" />
 
+    <!-- 自动填充弹窗"忽略此应用"的确认页 -->
+    <activity
+        android:name=".view.autofill.AutoFillIgnoreAppActivity"
+        android:excludeFromRecents="true"
+        android:noHistory="true"
+        android:screenOrientation="portrait"
+        android:theme="@style/DialogActivityStyle" />
+
     <activity
         android:name=".view.create.CreateDbActivity"
         android:launchMode="singleTask"

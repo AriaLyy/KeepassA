@@ -162,6 +162,33 @@ object AutoFillHelper {
   }
 
   /**
+   * 「忽略此应用」数据集：经 [com.lyy.keepassa.view.autofill.AutoFillIgnoreAppActivity] 确认后，
+   * 该应用不再弹出自动填充
+   */
+  private fun ignoreAppDataset(
+    context: Context,
+    metadataList: AutoFillFieldMetadataCollection,
+    apkPageName: String
+  ): Dataset {
+    val rev = RemoteViews(context.packageName, R.layout.item_auto_fill)
+    rev.setTextViewText(R.id.text, context.resources.getString(R.string.autofill_ignore_app_entry))
+    rev.setViewVisibility(R.id.hint, View.GONE)
+    IconUtil.getBitmapFromDrawable(context, R.drawable.ic_block, 20.toPx())?.let {
+      rev.setImageViewBitmap(R.id.img, it)
+    }
+    val sender = com.lyy.keepassa.view.autofill.AutoFillIgnoreAppActivity
+        .getIntentSender(context, apkPageName)
+    return Dataset.Builder(rev)
+        .setAuthentication(sender)
+        .also { builder ->
+          metadataList.autoFillIds.forEach { autofillId ->
+            builder.setValue(autofillId, null, rev)
+          }
+        }
+        .build()
+  }
+
+  /**
    * 构建用户名view
    */
   private fun buildRemoteView(
@@ -193,7 +220,8 @@ object AutoFillHelper {
   fun newSaveResponse(
     context: Context,
     metadataList: AutoFillFieldMetadataCollection,
-    sender: IntentSender
+    sender: IntentSender,
+    apkPageName: String
   ): FillResponse {
     val responseBuilder = FillResponse.Builder()
     val presentation = newRemoteViews(
@@ -203,6 +231,8 @@ object AutoFillHelper {
       R.mipmap.ic_launcher
     )
     responseBuilder.setAuthentication(metadataList.autoFillIds.toTypedArray(), sender, presentation)
+    // 锁定/未匹配场景的弹窗也能直接忽略该应用的自动填充
+    responseBuilder.addDataset(ignoreAppDataset(context, metadataList, apkPageName))
     val dataSetBuild = Dataset.Builder()
     val notUsed = RemoteViews(context.packageName, android.R.layout.simple_list_item_1)
     val b = applySaveInfoToFields(metadataList, dataSetBuild, notUsed)
@@ -431,6 +461,8 @@ object AutoFillHelper {
 //      responseBuilder.setHeader(rev)
 
     return if (addedDataset) {
+      // 已有条目数据集时附加"忽略此应用"入口；无条目时保持原有的 null 响应行为
+      responseBuilder.addDataset(ignoreAppDataset(context, metadata, apkPageName))
       responseBuilder.build()
     } else {
       Timber.d("No datasets available for autofill response.")

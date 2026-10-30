@@ -99,6 +99,13 @@
         app:order="13"
         app:summary="@string/supported_browsers_summary" />
 
+    <Preference
+        android:title="@string/autofill_ignored_apps_title"
+        app:icon="@drawable/ic_block"
+        app:key="@string/set_key_autofill_ignored_apps"
+        app:order="14"
+        app:summary="@string/autofill_ignored_apps_summary" />
+
   </PreferenceCategory>
 
   <PreferenceCategory app:title="@string/other_set">

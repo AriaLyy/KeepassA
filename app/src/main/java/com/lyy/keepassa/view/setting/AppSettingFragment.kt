@@ -47,6 +47,7 @@ import com.blankj.utilcode.util.ToastUtils
 import com.lyy.keepassa.R
 import com.lyy.keepassa.base.BaseApp
 import com.lyy.keepassa.common.PassType
+import com.lyy.keepassa.service.autofill.AutofillIgnoreStore
 import com.lyy.keepassa.service.autofill.BrowserThirdPartyAutofillIntegration
 import com.lyy.keepassa.service.autofill.BrowserThirdPartyAutofillState
 import com.lyy.keepassa.service.autofill.BrowserThirdPartyAutofillSupport
@@ -140,6 +141,7 @@ class AppSettingFragment : PreferenceFragmentCompat() {
     setCredentialProviderSwitch()
     setBrowserAutofillSettings()
     setSupportedBrowsers()
+    setIgnoredAutofillApps()
     setLanguage()
     setQuickUnLock()
     setFingerPrint()
@@ -158,6 +160,7 @@ class AppSettingFragment : PreferenceFragmentCompat() {
     super.onResume()
     updateAutoFillSwitch()
     updateBrowserAutofillSettings()
+    updateIgnoredAutofillAppsSummary()
   }
 
   /**
@@ -550,6 +553,61 @@ class AppSettingFragment : PreferenceFragmentCompat() {
   }
 
   private fun browserAutofillIconSizePx(): Int = 24.toPx()
+
+  /**
+   * 已忽略自动填充的应用管理：点击条目即移除，恢复该应用的自动填充
+   */
+  private fun setIgnoredAutofillApps() {
+    val preference = findPreference<Preference>(
+      getString(R.string.set_key_autofill_ignored_apps)
+    ) ?: return
+    if (Build.VERSION.SDK_INT < VERSION_CODES.O) {
+      preference.isVisible = false
+      return
+    }
+    preference.setOnPreferenceClickListener {
+      showIgnoredAutofillAppsDialog()
+      true
+    }
+    updateIgnoredAutofillAppsSummary()
+  }
+
+  private fun updateIgnoredAutofillAppsSummary() {
+    val preference = findPreference<Preference>(
+      getString(R.string.set_key_autofill_ignored_apps)
+    ) ?: return
+    val count = AutofillIgnoreStore.all().size
+    preference.summary = getString(
+      if (count == 0) R.string.autofill_ignored_apps_summary
+      else R.string.autofill_ignored_apps_summary_count
+    ) + if (count == 0) "" else " ($count)"
+  }
+
+  private fun showIgnoredAutofillAppsDialog() {
+    val pkgs = AutofillIgnoreStore.all().sorted()
+    if (pkgs.isEmpty()) {
+      ToastUtils.showShort(getString(R.string.autofill_ignored_apps_empty))
+      return
+    }
+    val pm = requireContext().packageManager
+    val labels = pkgs.map { pkg ->
+      runCatching {
+        pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
+      }.getOrDefault(pkg)
+    }
+    androidx.appcompat.app.AlertDialog.Builder(requireContext())
+        .setTitle(getString(R.string.autofill_ignored_apps_dialog_title))
+        .setItems(labels.toTypedArray()) { dialog, which ->
+          AutofillIgnoreStore.unIgnore(pkgs[which])
+          ToastUtils.showShort(getString(R.string.autofill_unignore_done, labels[which]))
+          updateIgnoredAutofillAppsSummary()
+          dialog.dismiss()
+          // 刷新剩余列表
+          showIgnoredAutofillAppsDialog()
+        }
+        .setNegativeButton(R.string.cancel, null)
+        .show()
+  }
 
   private fun setSupportedBrowsers() {
     val preference = findPreference<Preference>(

@@ -60,6 +60,12 @@ class AutoFillService : AutofillService() {
     val fillContext = request.fillContexts[request.fillContexts.size - 1]
     val structure = fillContext.structure
     val apkPackageName = structure.activityComponent.packageName
+    // 用户已选择忽略该应用，不再返回任何填充响应
+    if (AutofillIgnoreStore.isIgnored(apkPackageName)) {
+      Timber.i("onFillRequest(): %s 在自动填充忽略列表中", apkPackageName)
+      callback.onSuccess(null)
+      return
+    }
     val browserStrategy = BrowserAutofillStrategyRegistry.forPackage(apkPackageName)
     val canBackgroundStart = PermissionsUtil.isCanBackgroundStart()
     if (AutofillFillRequestPolicy.shouldCompleteWithNullResponse(
@@ -312,7 +318,8 @@ class AutoFillService : AutofillService() {
     callback.onSuccess(
       getAuthResponse(
         autofillFields,
-        AutoFillEntrySearchActivity.getSearchIntentSender(this, apkPackageName, structure, domain)
+        AutoFillEntrySearchActivity.getSearchIntentSender(this, apkPackageName, structure, domain),
+        apkPackageName
       )
     )
   }
@@ -330,7 +337,8 @@ class AutoFillService : AutofillService() {
     callback.onSuccess(
       getAuthResponse(
         autofillFields,
-        QuickUnlockActivity.getQuickUnlockSenderForResponse(this, apkPackageName, structure, domain)
+        QuickUnlockActivity.getQuickUnlockSenderForResponse(this, apkPackageName, structure, domain),
+        apkPackageName
       )
     )
   }
@@ -348,7 +356,8 @@ class AutoFillService : AutofillService() {
     callback.onSuccess(
       getAuthResponse(
         autofillFields,
-        LauncherActivity.getAuthDbIntentSender(this, apkPackageName, structure, domain)
+        LauncherActivity.getAuthDbIntentSender(this, apkPackageName, structure, domain),
+        apkPackageName
       )
     )
   }
@@ -398,9 +407,10 @@ class AutoFillService : AutofillService() {
    */
   private fun getAuthResponse(
     metadataList: AutoFillFieldMetadataCollection,
-    sender: IntentSender
+    sender: IntentSender,
+    apkPackageName: String
   ): FillResponse {
-    return AutoFillHelper.newSaveResponse(this, metadataList, sender)
+    return AutoFillHelper.newSaveResponse(this, metadataList, sender, apkPackageName)
   }
 
   /**
@@ -419,6 +429,12 @@ class AutoFillService : AutofillService() {
     val context = request.fillContexts
     val structure = context[context.size - 1].structure
     val apkPackageName = structure.activityComponent.packageName
+    // 忽略列表内的应用也不再触发保存提示
+    if (AutofillIgnoreStore.isIgnored(apkPackageName)) {
+      Timber.i("onSaveRequest(): %s 在自动填充忽略列表中", apkPackageName)
+      callback.onSuccess()
+      return
+    }
     val data = request.clientState
     Timber.d("onSaveRequest(): data=${KLog.b(data)}")
 
