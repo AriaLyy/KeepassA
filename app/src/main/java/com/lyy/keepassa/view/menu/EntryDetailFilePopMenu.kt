@@ -19,7 +19,6 @@ import androidx.fragment.app.FragmentActivity
 import com.arialyy.frame.router.Routerfit
 import com.arialyy.frame.util.FileUtil
 import com.arialyy.frame.util.ReflectionUtil
-import com.arialyy.frame.util.ResUtil
 import com.keepassdroid.database.security.ProtectedBinary
 import com.lyy.keepassa.R
 import com.lyy.keepassa.router.DialogRouter
@@ -32,6 +31,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import java.nio.channels.Channels
+import java.util.UUID
 
 /**
  * 项目详情附件悬浮菜单
@@ -42,7 +42,8 @@ class EntryDetailFilePopMenu(
   private val context: FragmentActivity,
   view: View,
   private val key: String,
-  private val file: ProtectedBinary
+  private val file: ProtectedBinary,
+  private val entryId: UUID? = null
 ) : IPopMenu {
   private val popup: PopupMenu = PopupMenu(context, view, Gravity.END)
   private val help: MenuPopupHelper
@@ -70,10 +71,10 @@ class EntryDetailFilePopMenu(
           onDownloadClick?.onDownload(key, file)
         }
         R.id.open_whit_text -> {
-          Routerfit.create(DialogRouter::class.java).showMsgDialog(
-            msgTitle = ResUtil.getString(R.string.txt_viewer),
-            msgContent = String(file.data.readBytes()),
-            showCancelBt = false
+          Routerfit.create(DialogRouter::class.java).showTextEditorDialog(
+            fileName = key,
+            file = file,
+            uid = entryId
           )
         }
         R.id.open_whit_img -> {

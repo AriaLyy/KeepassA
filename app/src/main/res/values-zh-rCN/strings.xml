@@ -244,6 +244,11 @@
     <string name="open_whit_other">保存到缓存并使用系统应用打开</string>
     <string name="save_file_success">已保存文件 [%s]</string>
     <string name="txt_viewer">文件查看器</string>
+    <string name="text_editor_discard_tip">有未保存的修改</string>
+    <string name="text_editor_discard_content">放弃未保存的修改？</string>
+    <string name="text_editor_discard_enter">放弃修改</string>
+    <string name="text_editor_switch_charset_tip">切换字符编码</string>
+    <string name="text_editor_switch_charset_content">切换字符编码将丢弃未保存的修改，是否继续？</string>
     <string name="save_db_fail">无法保存数据库</string>
     <string name="error_pass">密码错误</string>
     <string name="db_pass_no_alter">新密码与旧密码相同</string>

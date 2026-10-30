@@ -226,6 +226,11 @@ The \n database is encrypted using AES256. No one can open your database without
     <string name="open_whit_other"><![CDATA[Save to cache and open with system app]]></string>
     <string name="save_file_success"><![CDATA[Saved file [%s]]]></string>
     <string name="txt_viewer"><![CDATA[file viewer]]></string>
+    <string name="text_editor_discard_tip"><![CDATA[Unsaved changes]]></string>
+    <string name="text_editor_discard_content"><![CDATA[Discard unsaved changes?]]></string>
+    <string name="text_editor_discard_enter"><![CDATA[Discard]]></string>
+    <string name="text_editor_switch_charset_tip"><![CDATA[Change character encoding]]></string>
+    <string name="text_editor_switch_charset_content"><![CDATA[Changing the character encoding will discard unsaved changes. Continue?]]></string>
     <string name="save_db_fail"><![CDATA[Unable to save database]]></string>
     <string name="error_pass"><![CDATA[Wrong password]]></string>
     <string name="db_pass_no_alter"><![CDATA[The new password is the same as the old password]]></string>

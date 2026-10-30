@@ -18,6 +18,7 @@ import com.lyy.keepassa.util.doOnItemClickListener
 import com.lyy.keepassa.view.menu.EntryDetailFilePopMenu
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
+import java.util.UUID
 import kotlin.collections.MutableMap.MutableEntry
 
 /**
@@ -41,14 +42,17 @@ class EntryFileCard(context: Context, attributeSet: AttributeSet) :
       return
     }
     visibility = VISIBLE
-    handleList(data)
+    handleList(data, entry.uuid)
   }
 
   override fun setBackgroundColor(color: Int) {
     setCardBackgroundColor(color)
   }
 
-  private fun handleList(data: MutableList<MutableEntry<String, ProtectedBinary>>) {
+  private fun handleList(
+    data: MutableList<MutableEntry<String, ProtectedBinary>>,
+    entryId: UUID
+  ) {
     val adapter = AttachmentAdapter()
 
     binding.rvList.apply {
@@ -59,7 +63,7 @@ class EntryFileCard(context: Context, attributeSet: AttributeSet) :
     }
     binding.rvList.doOnItemClickListener { _, position, v ->
       val entry = data[position]
-      val pop = EntryDetailFilePopMenu(context as FragmentActivity, v, entry.key, entry.value)
+      val pop = EntryDetailFilePopMenu(context as FragmentActivity, v, entry.key, entry.value, entryId)
       pop.setOnDownloadClick(object : EntryDetailFilePopMenu.OnDownloadClick {
         override fun onDownload(key: String, file: ProtectedBinary) {
           KpaUtil.scope.launch {

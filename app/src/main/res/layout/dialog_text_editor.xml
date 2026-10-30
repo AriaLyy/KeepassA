@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    >
+
+  <data>
+
+    <variable
+        name="dialog"
+        type="com.lyy.keepassa.view.dialog.TextEditorDialog"
+        />
+  </data>
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="@color/background_color"
+      android:fitsSystemWindows="true"
+      >
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="8dp"
+        android:background="@drawable/bg_ripple_white_selector"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/cancel"
+        android:onClick="@{(v) -> dialog.onBackClick(v)}"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tvTitle"
+        app:srcCompat="@drawable/ic_arrow_left"
+        app:tint="@color/text_black_color"
+        />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="4dp"
+        android:ellipsize="middle"
+        android:gravity="center_vertical"
+        android:singleLine="true"
+        android:text="@{dialog.fileName}"
+        android:textColor="@color/text_black_color"
+        app:layout_constraintEnd_toStartOf="@+id/tvCharset"
+        app:layout_constraintStart_toEndOf="@+id/ivBack"
+        app:layout_constraintTop_toTopOf="parent"
+        style="@style/DialogTitleStyle"
+        tools:text="note.txt"
+        />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvCharset"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:background="@drawable/bg_ripple_white_selector"
+        android:clickable="true"
+        android:drawablePadding="2dp"
+        android:gravity="center_vertical"
+        android:onClick="@{(v) -> dialog.onCharsetClick(v)}"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="@{dialog.charsetName}"
+        android:textColor="@color/text_gray_color"
+        android:textSize="@dimen/text_size_normal"
+        app:drawableEndCompat="@drawable/ic_baseline_arrow_drop_down_24"
+        app:layout_constraintEnd_toStartOf="@+id/ivEdit"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="UTF-8"
+        />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivEdit"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_ripple_white_selector"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/edit"
+        android:onClick="@{(v) -> dialog.onEditClick(v)}"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/tvTitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tvTitle"
+        app:srcCompat="@drawable/ic_baseline_edit_24"
+        app:tint="@color/text_black_color"
+        />
+
+    <View
+        android:id="@+id/vLine"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/line_color"
+        app:layout_constraintTop_toBottomOf="@+id/tvTitle"
+        />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/msgScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        app:layout_constraintBottom_toTopOf="@+id/btnBar"
+        app:layout_constraintTop_toBottomOf="@+id/vLine"
+        >
+
+      <androidx.appcompat.widget.AppCompatTextView
+          android:id="@+id/tvContent"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:fontFamily="monospace"
+          android:padding="12dp"
+          android:textColor="@color/text_black_color"
+          android:textIsSelectable="true"
+          android:textSize="@dimen/text_size_normal"
+          tools:text="hello world"
+          />
+    </androidx.core.widget.NestedScrollView>
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@null"
+        android:fontFamily="monospace"
+        android:gravity="top"
+        android:imeOptions="flagNoExtractUi"
+        android:importantForAutofill="no"
+        android:inputType="textMultiLine|textNoSuggestions"
+        android:padding="12dp"
+        android:textColor="@color/text_black_color"
+        android:textSize="@dimen/text_size_normal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/btnBar"
+        app:layout_constraintTop_toBottomOf="@+id/vLine"
+        tools:text="hello world"
+        tools:visibility="visible"
+        />
+
+    <LinearLayout
+        android:id="@+id/btnBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:visibility="visible"
+        >
+
+      <androidx.appcompat.widget.AppCompatButton
+          android:id="@+id/cancel"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:background="@drawable/bg_ripple_white_selector"
+          android:minWidth="64dp"
+          android:onClick="@{(v) -> dialog.onCancelClick(v)}"
+          android:text="@string/cancel"
+          android:textColor="@color/text_gray_color"
+          />
+
+      <androidx.appcompat.widget.AppCompatButton
+          android:id="@+id/btnSave"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="4dp"
+          android:background="@drawable/bg_ripple_white_selector"
+          android:minWidth="64dp"
+          android:onClick="@{(v) -> dialog.onSaveClick(v)}"
+          android:text="@string/save"
+          android:textColor="@color/text_blue_color"
+          />
+    </LinearLayout>
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

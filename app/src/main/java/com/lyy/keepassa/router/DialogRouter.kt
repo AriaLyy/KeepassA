@@ -14,6 +14,7 @@ import com.arialyy.frame.router.RouterArgName
 import com.arialyy.frame.router.RouterPath
 import com.keepassdroid.database.PwEntryV4
 import com.keepassdroid.database.PwGroupV4
+import com.keepassdroid.database.security.ProtectedBinary
 import com.keepassdroid.database.security.ProtectedString
 import com.lyy.keepassa.entity.TagBean
 import com.lyy.keepassa.view.StorageType
@@ -83,6 +84,18 @@ interface DialogRouter  {
   @DialogArg(showDialog = true)
   fun showImgViewerDialog(
     @RouterArgName(name = "imgByteArray") imgByteArray: ByteArray
+  )
+
+  /**
+   * 附件文本查看/编辑弹窗
+   * @param uid 条目uuid，null 时修改只写入条目编辑页缓存
+   */
+  @RouterPath(path = "/dialog/textEditor")
+  @DialogArg(showDialog = true)
+  fun showTextEditorDialog(
+    @RouterArgName(name = "fileName") fileName: String,
+    @RouterArgName(name = "file") file: ProtectedBinary,
+    @RouterArgName(name = "uid") uid: UUID? = null
   )
 
   @RouterPath(path = "/dialog/cloudFileList")

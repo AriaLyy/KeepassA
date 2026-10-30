@@ -75,10 +75,10 @@ object KdbUtil {
   fun openFile(fileName: String, file: ProtectedBinary) {
     txtArray.forEach {
       if (fileName.endsWith(it, true)) {
-        Routerfit.create(DialogRouter::class.java).showMsgDialog(
-          msgTitle = ResUtil.getString(R.string.txt_viewer),
-          msgContent = String(file.data.readBytes()),
-          showCancelBt = false
+        // 条目创建/编辑页场景，uid 为空，修改只写入条目编辑缓存
+        Routerfit.create(DialogRouter::class.java).showTextEditorDialog(
+          fileName = fileName,
+          file = file
         )
         return
       }
