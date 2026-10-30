@@ -283,6 +283,15 @@ public class FloatingActionMenu {
     return systemOverlay;
   }
 
+  /** 弧的起止角，供描轨道的覆盖层按同一套几何绘制（半径已有 getRadius） */
+  public int getStartAngle() {
+    return startAngle;
+  }
+
+  public int getEndAngle() {
+    return endAngle;
+  }
+
   public FrameLayout getOverlayContainer() {
     return overlayContainer;
   }

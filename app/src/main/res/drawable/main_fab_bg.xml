@@ -4,7 +4,11 @@
     android:color="#FF39609D">
   <item>
     <shape android:shape="oval">
-      <solid android:color="?attr/kpaBrand" />
+      <!-- 315° = 左上到右下：受光面在左上，圆才立体；纯色时三个子键挤在一起分不出层次 -->
+      <gradient
+          android:angle="315"
+          android:endColor="?attr/kpaBrandDark"
+          android:startColor="?attr/kpaBrand" />
     </shape>
   </item>
 

@@ -103,6 +103,11 @@
   <color name="home_entry_chip_bg">#F2F3F7</color>
   <color name="home_entry_chip_stroke">#BFFFFFFF</color>
 
+  <!-- 首页搜索键：设计稿是 60% 白底 + 1dp 内描白。纯图标键要压在玻璃带上读得出
+       "这是个按钮"，靠的就是这圈比底更亮的描边 -->
+  <color name="home_search_bg">#99FFFFFF</color>
+  <color name="home_search_stroke">#D9FFFFFF</color>
+
   <!-- 主页 scrim：22% 白。10% 时色斑扫到高饱和相位会让整片场和玻璃卡一起变蓝
        （2 倍速漂移下尤其明显），22% 把峰值压平——漂移靠 2 倍速的位置变化来读，
        不靠颜色深浅。只作用于主页，详情页仍用 widget 默认 35% -->

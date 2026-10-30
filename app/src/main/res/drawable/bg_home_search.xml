@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 首页搜索键底：42dp 圆角方块，14dp 半径。夜间另有一档更低的白，见 home_search_* -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple">
+  <item>
+    <shape android:shape="rectangle">
+      <corners android:radius="14dp" />
+      <solid android:color="@color/home_search_bg" />
+      <stroke
+          android:width="1dp"
+          android:color="@color/home_search_stroke" />
+    </shape>
+  </item>
+</ripple>

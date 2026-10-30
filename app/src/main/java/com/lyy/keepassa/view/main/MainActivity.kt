@@ -21,6 +21,7 @@ import android.transition.Transition
 import android.transition.Transition.TransitionListener
 import android.util.Pair
 import android.view.View
+import android.widget.FrameLayout
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.updateLayoutParams
@@ -59,6 +60,7 @@ import com.lyy.keepassa.util.doClick
 import com.lyy.keepassa.util.handleBottomEdge
 import com.lyy.keepassa.util.loadImg
 import com.lyy.keepassa.view.search.SearchDialog
+import com.lyy.keepassa.widget.ArcTrackView
 import com.lyy.keepassa.widget.toPx
 import com.lyy.keepassa.widgets.MainFloatActionButton
 import com.lyy.keepassa.widgets.arc.FloatingActionMenu
@@ -94,6 +96,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
   var shortcutType = 1
 
   private var fabMenu: FloatingActionMenu? = null
+  private var fabTrack: ArcTrackView? = null
 
   private val historyFm by lazy {
     Routerfit.create(FragmentRouter::class.java).toMainHistoryFragment()
@@ -161,7 +164,22 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
     binding.ivTheme.loadImg(ContextCompat.getDrawable(this, ThemeUtil.getThemeMainBg(this)))
   }
 
+  /**
+   * 轨道必须和子按钮共用同一个坐标原点：FloatingActionMenu 把子按钮加到 android.R.id.content，
+   * 而 rootLayout 被基类加了状态栏 padding，写在 activity_main 里的同尺寸 View 会整体低一个 inset。
+   */
+  private fun attachFabTrack() {
+    val content = findViewById<FrameLayout>(android.R.id.content) ?: return
+    fabTrack = ArcTrackView(this).apply {
+      layoutParams = FrameLayout.LayoutParams(
+        FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+      )
+    }
+    content.addView(fabTrack)
+  }
+
   private fun initMenu() {
+    attachFabTrack()
     val menuKey = KpaUtil.buildMenuIcon(
       this,
       ResUtil.getSvgIcon(R.drawable.ic_password, R.color.color_FFFFFF)
@@ -187,15 +205,24 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
     fabMenu = FloatingActionMenu.Builder(this@MainActivity)
       .setStateChangeListener(object : FloatingActionMenu.MenuStateChangeListener {
         override fun onMenuOpened(menu: FloatingActionMenu?) {
+          menu?.let {
+            fabTrack?.showAt(
+              it.actionViewCenter,
+              it.radius,
+              it.startAngle.toFloat(),
+              (it.endAngle - it.startAngle).toFloat()
+            )
+          }
           binding.fabNew.rotation = 0f
-          val pvhR = PropertyValuesHolder.ofFloat(View.ROTATION, 45f)
+          val pvhR = PropertyValuesHolder.ofFloat(View.ROTATION, 135f)
           val animation: ObjectAnimator =
             ObjectAnimator.ofPropertyValuesHolder(binding.fabNew, pvhR)
           animation.start()
         }
 
         override fun onMenuClosed(menu: FloatingActionMenu?) {
-          binding.fabNew.rotation = 45f
+          fabTrack?.hide()
+          binding.fabNew.rotation = 135f
           val pvhR = PropertyValuesHolder.ofFloat(View.ROTATION, 0f)
           val animation: ObjectAnimator =
             ObjectAnimator.ofPropertyValuesHolder(binding.fabNew, pvhR)

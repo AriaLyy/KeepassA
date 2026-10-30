@@ -107,7 +107,7 @@
               android:layout_width="wrap_content"
               android:layout_height="wrap_content"
               android:textColor="@color/text_gray_color"
-              android:textSize="@dimen/text_size_small"
+              android:textSize="@dimen/text_size_smallest"
               android:transitionName="@string/transition_db_version"
               tools:text="des"
               />
@@ -127,8 +127,8 @@
 
           <androidx.appcompat.widget.AppCompatImageView
               android:id="@+id/arrow"
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
+              android:layout_width="16dp"
+              android:layout_height="16dp"
               android:layout_toEndOf="@+id/db_name"
               android:transitionName="@string/transition_db_little"
               app:layout_constraintBottom_toBottomOf="@+id/db_name"
@@ -139,13 +139,18 @@
 
           <androidx.appcompat.widget.AppCompatImageView
               android:id="@+id/ivSearch"
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
+              android:layout_width="42dp"
+              android:layout_height="42dp"
               android:layout_marginEnd="16dp"
-              android:layout_marginTop="16dp"
+              android:background="@drawable/bg_home_search"
+              android:contentDescription="@string/search"
+              android:padding="11dp"
+              android:scaleType="fitCenter"
+              app:layout_constraintBottom_toBottomOf="parent"
               app:layout_constraintEnd_toEndOf="parent"
               app:layout_constraintTop_toTopOf="parent"
               app:srcCompat="@drawable/ic_search"
+              app:tint="?attr/kpaBrandDark"
               />
 
         </androidx.constraintlayout.widget.ConstraintLayout>

@@ -85,6 +85,8 @@
   <color name="home_entry_card_stroke">#00000000</color>
   <color name="home_entry_chip_bg">#1AFFFFFF</color>
   <color name="home_entry_chip_stroke">#0DFFFFFF</color>
+  <color name="home_search_bg">#1AFFFFFF</color>
+  <color name="home_search_stroke">#0DFFFFFF</color>
   <color name="home_glass_scrim">#1AFFFFFF</color>
   <color name="home_header_bg">#FF2E2F2F</color>
 
