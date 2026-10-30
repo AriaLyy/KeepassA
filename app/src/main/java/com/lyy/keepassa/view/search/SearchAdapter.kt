@@ -38,6 +38,7 @@ class SearchAdapter(
     val ITEM_TYPE_RECORD = 1
     val ITEM_TYPE_ENTRY = 2
     val ITEM_TYPE_GROUP = 3
+    val ITEM_TYPE_SETTING = 4
   }
 
   override fun getViewHolder(
@@ -45,7 +46,7 @@ class SearchAdapter(
     viewType: Int
   ): BaseHolder {
     return when (viewType) {
-      ITEM_TYPE_RECORD, ITEM_TYPE_GROUP -> RecordHolder(convertView)
+      ITEM_TYPE_RECORD, ITEM_TYPE_GROUP, ITEM_TYPE_SETTING -> RecordHolder(convertView)
       ITEM_TYPE_ENTRY -> SearchHolder(convertView)
       else -> RecordHolder(convertView)
     }
@@ -53,7 +54,7 @@ class SearchAdapter(
 
   override fun setLayoutId(type: Int): Int {
     return when (type) {
-      ITEM_TYPE_RECORD, ITEM_TYPE_GROUP -> R.layout.item_search_record
+      ITEM_TYPE_RECORD, ITEM_TYPE_GROUP, ITEM_TYPE_SETTING -> R.layout.item_search_record
       ITEM_TYPE_ENTRY -> R.layout.item_search_result
       else -> R.layout.item_search_record
     }
@@ -85,6 +86,19 @@ class SearchAdapter(
             R.drawable.ic_folder_24px,
             R.color.colorPrimary
           )
+        )
+      }
+
+
+      // 设置项
+      ITEM_TYPE_SETTING -> {
+        highLightText(holder.text, item.title.toString())
+        (holder as RecordHolder).del.visibility = View.GONE
+        holder.icon.setImageDrawable(
+            ResUtil.getSvgIcon(
+                R.drawable.ic_setting,
+                R.color.colorPrimary
+            )
         )
       }
 

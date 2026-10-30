@@ -19,11 +19,13 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.appcompat.widget.SearchView.OnQueryTextListener
+import androidx.core.app.ActivityOptionsCompat
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.arialyy.frame.router.Routerfit
 import com.arialyy.frame.util.ResUtil
 import com.keepassdroid.database.PwDataInf
 import com.lyy.keepassa.R
@@ -31,6 +33,7 @@ import com.lyy.keepassa.R.color
 import com.lyy.keepassa.base.BaseDialog
 import com.lyy.keepassa.databinding.DialogSearchBinding
 import com.lyy.keepassa.entity.SimpleItemEntity
+import com.lyy.keepassa.router.ActivityRouter
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.doOnItemClickListener
 import kotlinx.coroutines.flow.collectLatest
@@ -159,7 +162,7 @@ class SearchDialog : BaseDialog<DialogSearchBinding>() {
       module.getSearchRecord()
       return
     }
-    module.searchEntry(query)
+    module.searchEntry(query, includeSettings = true)
   }
 
   /**
@@ -183,6 +186,17 @@ class SearchDialog : BaseDialog<DialogSearchBinding>() {
       if (item.type == SearchAdapter.ITEM_TYPE_RECORD) {
         // 处理历史记录，直接使用该历史搜索数据，输入框设置该历史记录
         binding.search.setQuery(item.title, true)
+        return@doOnItemClickListener
+      }
+      // 设置项：直达对应设置页并高亮
+      if (item.type == SearchAdapter.ITEM_TYPE_SETTING) {
+        val entry = item.obj as SettingEntry
+        Routerfit.create(ActivityRouter::class.java).toAppSetting(
+            type = entry.type,
+            opt = ActivityOptionsCompat.makeSceneTransitionAnimation(requireActivity()),
+            scrollKey = getString(entry.keyRes)
+        )
+        dismiss()
         return@doOnItemClickListener
       }
       // 处理搜索结果

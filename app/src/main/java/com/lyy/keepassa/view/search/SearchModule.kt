@@ -118,8 +118,9 @@ class SearchModule : BaseModule() {
 
   /**
    * 搜索项目
+   * @param includeSettings true 同时搜索应用设置项（仅应用内搜索入口使用，自动填充搜索不搜设置）
    */
-  fun searchEntry(query: String, isFromAutoFill: Boolean = false) {
+  fun searchEntry(query: String, isFromAutoFill: Boolean = false, includeSettings: Boolean = false) {
     listData.clear()
     val sp = SearchParametersV4()
     val entryList = ArrayList<PwEntry>()
@@ -157,6 +158,17 @@ class SearchModule : BaseModule() {
       val item = KeepassAUtil.instance.convertPwEntry2Item(entry)
       item.type = SearchAdapter.ITEM_TYPE_ENTRY
       listData.add(item)
+    }
+
+    // 组合设置项信息
+    if (includeSettings) {
+      for (hit in SettingSearchIndex.search(BaseApp.APP, query)) {
+        val item = SimpleItemEntity()
+        item.title = BaseApp.APP.getString(hit.titleRes)
+        item.type = SearchAdapter.ITEM_TYPE_SETTING
+        item.obj = hit
+        listData.add(item)
+      }
     }
 
     viewModelScope.launch {
