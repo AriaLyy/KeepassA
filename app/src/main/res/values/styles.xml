@@ -84,7 +84,7 @@
 
   <style name="Theme.Kpa.Elk.Splash" parent="Theme.Kpa.Elk">
     <item name="android:windowAnimationStyle">@style/notAnimation</item>
-    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg_elk</item>
     <item name="windowSplashScreenBackground">@color/theme_elk_splash_bg</item>
     <item name="postSplashScreenTheme">@style/Theme.Kpa.Elk</item>
     <item name="windowSplashScreenAnimationDuration">1000</item>
@@ -121,7 +121,7 @@
 
   <style name="Theme.Kpa.Sea.Splash" parent="Theme.Kpa.Sea">
     <item name="android:windowAnimationStyle">@style/notAnimation</item>
-    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg_sea</item>
     <item name="windowSplashScreenBackground">@color/theme_sea_splash_bg</item>
     <item name="postSplashScreenTheme">@style/Theme.Kpa.Sea</item>
     <item name="windowSplashScreenAnimationDuration">1000</item>
@@ -192,7 +192,7 @@
 
   <style name="Theme.Kpa.Fox.Splash" parent="Theme.Kpa.Fox">
     <item name="android:windowAnimationStyle">@style/notAnimation</item>
-    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg_fox</item>
     <item name="windowSplashScreenBackground">@color/theme_fox_splash_bg</item>
     <item name="postSplashScreenTheme">@style/Theme.Kpa.Fox</item>
     <item name="windowSplashScreenAnimationDuration">1000</item>
@@ -218,7 +218,7 @@
     <item name="android:windowAnimationStyle">@style/notAnimation</item>
     <item name="windowNoTitle">true</item>
     <item name="windowActionBar">false</item>
-    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+    <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg_elk</item>
     <item name="windowSplashScreenBackground">@color/background_color</item>
     <item name="postSplashScreenTheme">@style/BaseTheme</item>
     <item name="windowSplashScreenAnimationDuration">1000</item>

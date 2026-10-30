@@ -143,7 +143,7 @@ object NotificationUtil {
   ): Notification {
 
     val iconId = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-      R.drawable.ic_launcher_foreground
+      R.drawable.ic_launcher_fg_elk
     } else {
       R.mipmap.ic_launcher
     }
