@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FFFFFF</color>
-    <!-- 主题专属桌面图标占位背景：先拿主题品牌色垫上，后续替换正式图标时只换这里的值/图层 -->
-    <color name="ic_launcher_background_sea">#2E8C8C</color>
-    <color name="ic_launcher_background_fox">#E2841F</color>
+    <!-- 自适应图标背景只在视差位移时露边，取各前景图的边缘主色 -->
+    <color name="ic_launcher_background_elk">#476BA7</color>
+    <!-- 主题专属桌面图标背景 -->
+    <color name="ic_launcher_background_sea">#1B5F5B</color>
+    <color name="ic_launcher_background_fox">#E7F0F7</color>
 </resources>

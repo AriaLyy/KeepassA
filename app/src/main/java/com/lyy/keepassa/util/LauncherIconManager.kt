@@ -10,6 +10,8 @@ package com.lyy.keepassa.util
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import androidx.annotation.DrawableRes
+import com.lyy.keepassa.R
 import timber.log.Timber
 
 /**
@@ -38,6 +40,24 @@ object LauncherIconManager {
   )
 
   private val ALL_ENTRIES: List<String> = listOf(DEFAULT_ENTRY) + THEME_ICON_ENTRIES.values
+
+  /**
+   * 应用内展示用的主题图标资源（主页左上角 app_icon 等）。
+   * 桌面图标由 alias 承担，应用内没有 alias 可指，走同一套映射查资源；
+   * 没有专属图标的主题回落默认 ic_launcher（资源含 v26 adaptive 与各密度位图，全版本可引）。
+   */
+  @JvmStatic
+  fun iconResOf(themeId: String?): Int {
+    return when (themeId) {
+      ThemeUtil.Spec.SEA.id -> R.mipmap.ic_launcher_sea
+      ThemeUtil.Spec.FOX.id -> R.mipmap.ic_launcher_fox
+      else -> R.mipmap.ic_launcher
+    }
+  }
+
+  /** 当前主题的应用内图标资源 */
+  @JvmStatic
+  fun iconRes(context: Context): Int = iconResOf(ThemeUtil.current(context).id)
 
   /**
    * 把桌面入口收敛到主题对应的图标上。幂等：状态已一致时不产生任何写入，

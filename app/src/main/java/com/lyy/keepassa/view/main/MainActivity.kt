@@ -53,6 +53,7 @@ import com.lyy.keepassa.router.FragmentRouter
 import com.lyy.keepassa.util.EventBusHelper
 import com.lyy.keepassa.util.KeepassAUtil
 import com.lyy.keepassa.util.KpaUtil
+import com.lyy.keepassa.util.LauncherIconManager
 import com.lyy.keepassa.util.ThemeUtil
 import com.lyy.keepassa.util.bindAsEntryListBg
 import com.lyy.keepassa.util.coverStatusBar
@@ -161,6 +162,8 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), View.OnClickListener {
     binding.glassBg.bindAsEntryListBg()
     // API 35 以下没有 insets 回调，先按旧 dimen 估一个状态栏高度铺上；35 起回调会用真实值覆盖
     onStatusBarInset(BarUtils.getStatusBarHeight())
+    // 左上角应用图标跟主题走（桌面图标是 alias 切的，应用内要用资源映射）
+    binding.appIcon.setImageResource(LauncherIconManager.iconRes(this))
     binding.ivTheme.loadImg(ContextCompat.getDrawable(this, ThemeUtil.getThemeMainBg(this)))
   }
 

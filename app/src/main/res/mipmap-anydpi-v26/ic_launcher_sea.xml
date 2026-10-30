@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SEA 主题专属桌面图标（占位：品牌色背景 + 默认前景，正式图标到位后替换图层即可） -->
+<!-- SEA 主题专属桌面图标：沧海黄昏，沙丘上挖一把透月光的钥匙孔（C1） -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_launcher_background_sea"/>
-    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+    <foreground android:drawable="@drawable/ic_launcher_fg_sea"/>
 </adaptive-icon>

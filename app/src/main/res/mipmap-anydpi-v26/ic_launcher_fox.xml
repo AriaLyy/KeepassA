@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FOX 主题专属桌面图标（占位：品牌色背景 + 默认前景，正式图标到位后替换图层即可） -->
+<!-- FOX 主题专属桌面图标：狐狸白桦，雪坡上挖一把狐狸橙的钥匙孔（C3） -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_launcher_background_fox"/>
-    <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+    <foreground android:drawable="@drawable/ic_launcher_fg_fox"/>
 </adaptive-icon>
