@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 密钥选择弹层：玻璃面板 + 来源行（chip 图标 + 标题 + 描述），
-     与来源选择弹层同一套面板配方（bg_sheet_glass，20dp 顶部圆角） -->
+<!-- 密钥选择弹层：统一弹层面板 + 来源行（chip 图标 + 标题 + 描述），
+     与来源选择弹层同一套面板配方（bg_sheet_solid，20dp 顶部圆角） -->
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     >
@@ -14,7 +14,7 @@
         android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_sheet_glass"
+        android:background="@drawable/bg_sheet_solid"
         android:orientation="vertical"
         app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
         >

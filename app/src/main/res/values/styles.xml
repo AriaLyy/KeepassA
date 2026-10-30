@@ -431,7 +431,8 @@
   </style>
 
   <style name="KpaDialogLayoutStyle">
-    <item name="android:background">@drawable/bg_white_radius_8</item>
+    <!-- 统一弹层面板：搜索弹窗同款（实色 + 20dp 圆角），见 bg_dialog_panel -->
+    <item name="android:background">@drawable/bg_dialog_panel</item>
     <item name="android:elevation">2dp</item>
   </style>
 

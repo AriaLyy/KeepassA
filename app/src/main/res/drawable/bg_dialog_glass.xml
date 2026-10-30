@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- 居中弹层面板：玻璃配色 + 20dp 全圆角，替代白底 8dp 的 KpaDialogLayoutStyle 底色 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-  <solid android:color="@color/home_entry_card_bg" />
-  <corners android:radius="20dp" />
-</shape>
