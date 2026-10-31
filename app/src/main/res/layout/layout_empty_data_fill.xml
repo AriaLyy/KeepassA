@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 覆盖 UIWidget 里的同名布局（EmptyDataFillView  inflate R.layout.layout_empty_data_fill）。
+     库版根节点带 android:background="@color/background_color"，整块不透明底铺满 match_parent，
+     主页玻璃列表/目录在空记录时会把色斑场整个盖成白屏。这里只摘掉那层底：
+     空态本来就只在列表为空时显示，背后没有需要遮挡的内容，收藏/群组详情这类白底屏看不出差别。 -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/temp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    >
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_centerHorizontal="true"
+      android:layout_centerVertical="true"
+      android:orientation="vertical"
+      >
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/edf_icon"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center_horizontal"
+        android:src="@drawable/ic_no_record"
+        />
+
+    <TextView
+        android:id="@+id/edf_txt"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="4dp"
+        android:text="No record"
+        android:textColor="@color/text_black_color"
+        android:textSize="@dimen/text_size_bigger"
+        />
+
+  </LinearLayout>
+
+</RelativeLayout>
