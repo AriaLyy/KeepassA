@@ -235,12 +235,10 @@ class KeepassAUtil private constructor() {
           Timber.w("解锁页面已启动，不再启动解锁页面")
         } else {
           Timber.d("快速解锁没有启动，进入解锁界面")
+          // alias 主题生效期间真实 LauncherActivity 是禁用态，硬编码类名会
+          // ActivityNotFoundException（Crashlytics 68e566ba），必须走当前启用入口
           BaseApp.APP.startActivity(Intent(Intent.ACTION_MAIN).also {
-            it.component =
-              ComponentName(
-                BaseApp.APP.packageName,
-                "${BaseApp.APP.packageName}.view.launcher.LauncherActivity"
-              )
+            it.component = LauncherIconManager.launcherComponent(BaseApp.APP)
             it.flags = Intent.FLAG_ACTIVITY_NEW_TASK
           })
         }
