@@ -112,19 +112,22 @@
           android:resource="@xml/shortcuts" />
     </activity>
     <!--
-      主题专属桌面图标入口（动态换图标）：
+      主题专属桌面图标入口（动态换图标，真实入口 Activity，非 activity-alias：ColorOS 渲染系统闪屏只认目标 Activity 的主题）：
       - 默认禁用，LauncherIconManager.syncTheme() 切主题时再启用并禁用上面的真实入口，任何时刻只有一个入口；
       - alias 生效期间真实 LauncherActivity 处于禁用态，所以这里必须镜像它的全部
         入口 filter（MAIN/LAUNCHER、kdb/kdbx 文件打开），否则文件管理器打开库文件会失效；
       - shortcuts 指向常启用的 DeeplinkActivity，alias 上重复声明即可在长按菜单里保活。
     -->
-    <activity-alias
+    <activity
         android:name=".view.launcher.LauncherAliasSea"
         android:enabled="false"
         android:exported="true"
         android:icon="@mipmap/ic_launcher_sea"
         android:label="@string/app_name"
-        android:targetActivity=".view.launcher.LauncherActivity">
+        android:theme="@style/Theme.Kpa.Sea.Splash"
+        android:configChanges="layoutDirection|locale"
+        android:screenOrientation="portrait"
+        android:windowSoftInputMode="adjustResize|stateVisible">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -189,15 +192,18 @@
       <meta-data
           android:name="android.app.shortcuts"
           android:resource="@xml/shortcuts" />
-    </activity-alias>
+    </activity>
 
-    <activity-alias
+    <activity
         android:name=".view.launcher.LauncherAliasFox"
         android:enabled="false"
         android:exported="true"
         android:icon="@mipmap/ic_launcher_fox"
         android:label="@string/app_name"
-        android:targetActivity=".view.launcher.LauncherActivity">
+        android:theme="@style/Theme.Kpa.Fox.Splash"
+        android:configChanges="layoutDirection|locale"
+        android:screenOrientation="portrait"
+        android:windowSoftInputMode="adjustResize|stateVisible">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -262,7 +268,7 @@
       <meta-data
           android:name="android.app.shortcuts"
           android:resource="@xml/shortcuts" />
-    </activity-alias>
+    </activity>
 
     <activity
         android:name=".view.search.CommonSearchActivity"

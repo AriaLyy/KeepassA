@@ -13,4 +13,25 @@
     <item name="android:windowSplashScreenAnimationDuration">1000</item>
 
   </style>
+  <!-- 主题专属 alias 的系统闪屏：图标与底色跟主题走（清单 alias theme 引用） -->
+  <style name="Theme.Kpa.Sea.Splash" parent="BaseTheme">
+    <item name="android:windowAnimationStyle">@style/notAnimation</item>
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowActionBar">false</item>
+    <item name="android:windowSplashScreenBackground">@color/theme_sea_splash_bg</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg_sea</item>
+    <item name="android:windowSplashScreenAnimationDuration">1000</item>
+  </style>
+
+  <style name="Theme.Kpa.Fox.Splash" parent="BaseTheme">
+    <item name="android:windowAnimationStyle">@style/notAnimation</item>
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowActionBar">false</item>
+    <item name="android:windowSplashScreenBackground">@color/theme_fox_splash_bg</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_fg_fox</item>
+    <item name="android:windowSplashScreenAnimationDuration">1000</item>
+  </style>
+
 </resources>

@@ -112,7 +112,8 @@ object KpaUtil {
 
   fun isHomeActivity(ac: Activity): Boolean {
     val clazz = ac.javaClass
-    return (clazz == LauncherActivity::class.java
+    // 主题专属入口是 LauncherActivity 的子类，isAssignableFrom 一并覆盖
+    return (LauncherActivity::class.java.isAssignableFrom(clazz)
       || clazz == CreateDbActivity::class.java
       || clazz == OpenDbHistoryActivity::class.java
       || clazz == QuickUnlockActivity::class.java

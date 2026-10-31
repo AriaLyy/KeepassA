@@ -291,7 +291,7 @@ class KeepassAUtil private constructor() {
     }
 
     return (
-      clazz != LauncherActivity::class.java
+      !LauncherActivity::class.java.isAssignableFrom(clazz)
         && clazz != QuickUnlockActivity::class.java
         && clazz != CreateDbActivity::class.java
         && clazz != AutoFillEntrySearchActivity::class.java

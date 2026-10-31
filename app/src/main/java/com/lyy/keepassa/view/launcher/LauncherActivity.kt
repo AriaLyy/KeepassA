@@ -54,7 +54,8 @@ import timber.log.Timber
 import androidx.core.content.ContextCompat
 
 @Route(path = "/launcher/activity")
-class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
+// open：主题专属桌面入口（LauncherAliasSea/Fox）继承它，让系统闪屏读到各入口自己的主题
+open class LauncherActivity : BaseActivity<ActivityLauncherBinding>() {
 
   private lateinit var module: LauncherModule
   private var changeDbFragment: ChangeDbFragment? = null
