@@ -87,6 +87,10 @@ class EntryListFragment : BaseFragment<FragmentEntryRecordBinding>() {
     // 长按处理
     RvItemClickSupport.addTo(binding.list)
       .setOnItemLongClickListener { _, position, v ->
+        // 列表清空/刷新后长按可能带 NO_POSITION(-1) 命中（Crashlytics 778813b6）
+        if (position < 0 || position >= module.entryData.size) {
+          return@setOnItemLongClickListener false
+        }
         module.entryData[position].showPopMenu(requireActivity(), v, curx)
         true
       }
