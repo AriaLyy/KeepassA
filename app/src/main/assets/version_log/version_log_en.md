@@ -11,7 +11,12 @@
 * fix: History page raced its empty state and listed records twice after a reload
 * fix: The status-bar glass band was not continuous on API 36
 * fix: The credential provider could still serve credentials after its switch was turned off, and the switch was unreachable while the database was locked
-
+* new: Theme switching now drives the launcher and in-app icons too - Sea and Fox each get their own launcher icon
+* new: Search can find settings and jump straight to them; the autofill dialog gains an "ignore this app" action
+* new: Attachment text dialog supports editing and a character-encoding picker
+* opt: Home FAB expand gets an arc-track animation; minSdk raised to Android 7.0
+* fix: Fixed several field crash batches: sync without a key file, fingerprint-unlock ANR, missing entries, locking while a themed launcher icon is active, list long-press and create-db back-navigation crashes
+* fix: Empty or unreadable key files now show a clear error; OneDrive authorization waits at most 60s
 
 ### 3.2.0 (2026/10/18)
 * new: Detail page background is now a dynamic frosted glass tinted by the entry icon; text switches between black and white on its own

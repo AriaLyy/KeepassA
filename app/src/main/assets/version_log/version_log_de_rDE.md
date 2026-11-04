@@ -12,7 +12,12 @@
 * Fix: Das Glasband der Statusleiste war auf API 36 nicht durchgehend
 * Fix: Der Anmeldedatenanbieter konnte trotz ausgeschaltetem Schalter noch Daten liefern; der Schalter war bei gesperrter Datenbank nicht erreichbar
 * Fix: Die xlog-Initialisierung lag hinter der Datenschutzzustimmung, wodurch Release-Versionen ohne Logs blieben; eine fehlgeschlagene native Last führte beim Übergang in den Hintergrund zum Absturz
-
+* Neu: Der Themenwechsel steuert jetzt auch Launcher- und In-App-Symbole - Sea und Fox bekommen je ein eigenes Launcher-Symbol
+* Neu: Die Suche findet Einstellungen und springt direkt hin; der AutoFill-Dialog erhält „Diese App ignorieren"
+* Neu: Anhang-Textdialog mit Bearbeitung und Zeichencodierungs-Auswahl
+* Opt: FAB-Aufklappen der Startseite mit Bogen-Animation; minSdk auf Android 7.0 angehoben
+* Fix: Mehrere Absturzbünde behoben: Synchronisation ohne Schlüsseldatei, Fingerabdruck-ANR, fehlende Einträge, Sperren bei aktivem Themen-Symbol, Long-Press in Listen und Zurück in der Datenbankerstellung
+* Fix: Leere oder unlesbare Schlüsseldateien melden jetzt einen klaren Fehler; die OneDrive-Autorisierung wartet maximal 60 s
 
 ### 3.2.0 (2026/10/18)
 * Neu: Dynamischer Milchglas-Hintergrund auf der Detailseite, eingefärbt vom Eintragungssymbol; Text wechselt automatisch zwischen Schwarz und Weiß
