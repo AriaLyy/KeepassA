@@ -177,4 +177,15 @@ class InputIMEServiceSourceTest {
     assertFalse(source.contains("R.id.btEnter ->"))
     assertFalse(source.contains("setupBackspaceLongPress"))
   }
+
+  @Test fun imeNeverShowsSnackbar() {
+    // IME 上下文的主题是厂商 Theme.*.InputMethod（Honor Theme.Magic.InputMethod），
+    // Material Snackbar 在里面 inflate 时 textAppearance 属性解析不了会
+    // UnsupportedOperationException（Crashlytics e9c18df4）。提示一律走 Toast。
+    val source = File("src/main/java/com/lyy/keepassa/service/input/InputIMEService.kt").readText()
+
+    assertFalse(source.contains("HitUtil.snackLong"))
+    assertFalse(source.contains("HitUtil.snackShort"))
+    assertFalse(source.contains("Snackbar.make"))
+  }
 }

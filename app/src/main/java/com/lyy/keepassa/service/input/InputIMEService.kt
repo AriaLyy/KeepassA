@@ -404,20 +404,9 @@ class InputIMEService : InputMethodService(), View.OnClickListener {
     hideImeLockedBanner()
 
     if (W3cHints.isBrowser(appPkgName) && !checkCanOpenAutoFill()) {
-      if (curImeView == null) {
-        HitUtil.toaskLong(ResUtil.getString(R.string.ime_hint_open_auto_fill))
-        return
-      }
-
-      HitUtil.snackLong(
-        curImeView!!,
-        ResUtil.getString(R.string.ime_hint_open_auto_fill),
-        ResUtil.getString(R.string.setting)
-      ) {
-        Routerfit.create(ActivityRouter::class.java, this).toAppSetting(
-          scrollKey = getString(R.string.set_open_auto_fill)
-        )
-      }
+      // IME 上下文是厂商 Theme.*.InputMethod，Material Snackbar 在里面 inflate 会
+      // 因属性解析失败崩溃（Crashlytics e9c18df4），提示一律走 Toast
+      HitUtil.toaskLong(ResUtil.getString(R.string.ime_hint_open_auto_fill))
       return
     }
 

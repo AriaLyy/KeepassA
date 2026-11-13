@@ -18,6 +18,7 @@
 * Opt: FAB-Aufklappen der Startseite mit Bogen-Animation; minSdk auf Android 7.0 angehoben
 * Fix: Mehrere Absturzbünde behoben: Synchronisation ohne Schlüsseldatei, Fingerabdruck-ANR, fehlende Einträge, Sperren bei aktivem Themen-Symbol, Long-Press in Listen und Zurück in der Datenbankerstellung
 * Fix: Leere oder unlesbare Schlüsseldateien melden jetzt einen klaren Fehler; die OneDrive-Autorisierung wartet maximal 60 s
+* Fix: Absturz beim Öffnen der Tastatur im Browser auf einigen Geräten (z. B. HONOR) durch Konflikt mit dem Eingabemethoden-Design behoben
 
 ### 3.2.0 (2026/10/18)
 * Neu: Dynamischer Milchglas-Hintergrund auf der Detailseite, eingefärbt vom Eintragungssymbol; Text wechselt automatisch zwischen Schwarz und Weiß
