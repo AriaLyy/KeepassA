@@ -19,6 +19,7 @@
 * Fix: Mehrere Absturzbünde behoben: Synchronisation ohne Schlüsseldatei, Fingerabdruck-ANR, fehlende Einträge, Sperren bei aktivem Themen-Symbol, Long-Press in Listen und Zurück in der Datenbankerstellung
 * Fix: Leere oder unlesbare Schlüsseldateien melden jetzt einen klaren Fehler; die OneDrive-Autorisierung wartet maximal 60 s
 * Fix: Absturz beim Öffnen der Tastatur im Browser auf einigen Geräten (z. B. HONOR) durch Konflikt mit dem Eingabemethoden-Design behoben
+* Fix: Absturz beim Öffnen der Details eines TOTP-Eintrags mit ungültigen Zeichen im Schlüssel behoben; gelegentlicher Absturz der Gruppendetailseite behoben
 
 ### 3.2.0 (2026/10/18)
 * Neu: Dynamischer Milchglas-Hintergrund auf der Detailseite, eingefärbt vom Eintragungssymbol; Text wechselt automatisch zwischen Schwarz und Weiß

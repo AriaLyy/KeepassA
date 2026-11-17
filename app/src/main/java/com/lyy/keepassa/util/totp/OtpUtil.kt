@@ -14,6 +14,7 @@ import com.lyy.keepassa.util.otpIsKeeTrayTotp
 import com.lyy.keepassa.util.otpIsKeepOtp
 import com.lyy.keepassa.util.otpKeepass
 import com.lyy.keepassa.util.otpKeepassXC
+import timber.log.Timber
 
 object OtpUtil {
 
@@ -46,6 +47,13 @@ object OtpUtil {
 
       else -> null
     }
-    return otpCompose?.getOtpPass(entry) ?: Pair(-1, null)
+    return try {
+      otpCompose?.getOtpPass(entry) ?: Pair(-1, null)
+    } catch (e: Base32String.DecodingException) {
+      // 密钥含 Base32 非法字符（如 "_"，粘贴污染常见）时按无 OTP 处理，
+      // 详情页照常打开（Crashlytics e23ace02，100017 上两用户 4 崩）
+      Timber.w(e, "otp secret decode failed")
+      Pair(-1, null)
+    }
   }
 }

@@ -110,7 +110,12 @@ class GroupDetailActivity : BaseActivity<ActivityGroupDetailBinding>() {
     // Android 16 机型上 super.onCreate 之后 getBinding() 仍可能返回 null（Crashlytics c44683be，
     // 5 例全为 Android 16），binding 为空时跳过入场动画直接加载，避免 onCreate 直读 laAnim NPE
     val bind = binding
-    if (bind == null || window.enterTransition == null || !KeepassAUtil.instance.isDisplayLoadingAnim()) {
+    if (bind == null) {
+      // 帧库异步填充未完成时 binding 为空（Android 16 高发，Crashlytics 96ede961
+      // lastSeen 3.3.0）：页面无法渲染，直接返回；此时加载数据会在 binding.kpaToolbar 上 NPE
+      return
+    }
+    if (window.enterTransition == null || !KeepassAUtil.instance.isDisplayLoadingAnim()) {
       loadData()
       return
     }
