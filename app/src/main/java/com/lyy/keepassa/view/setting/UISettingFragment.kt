@@ -33,6 +33,7 @@ import com.lyy.keepassa.event.CheckEnvEvent
 import com.lyy.keepassa.event.ShowTOTPEvent
 import com.lyy.keepassa.router.DialogRouter
 import com.lyy.keepassa.util.BarUtil
+import com.lyy.keepassa.util.LauncherIconManager
 import com.lyy.keepassa.util.ThemeUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -66,6 +67,7 @@ class UISettingFragment : PreferenceFragmentCompat() {
     handleShowMainTotpTab()
     handleThemStyle()
     handleThemePkg()
+    handleLauncherIcon()
     handleTip()
   }
 
@@ -73,6 +75,13 @@ class UISettingFragment : PreferenceFragmentCompat() {
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
     scrollToKey()
+  }
+
+  override fun onResume() {
+    super.onResume()
+    // 图标选择弹层关闭后本页不重建，回来时刷新当前图标摘要
+    findPreference<Preference>(getString(R.string.set_key_launcher_icon))?.summary =
+      getString(LauncherIconManager.currentIcon(requireContext()).nameRes)
   }
 
   override fun onCreateAnimation(
@@ -131,6 +140,18 @@ class UISettingFragment : PreferenceFragmentCompat() {
     pre?.summary = getString(ThemeUtil.current(requireContext()).nameRes)
     pre?.setOnPreferenceClickListener {
       Routerfit.create(DialogRouter::class.java).showThemePickerDialog()
+      return@setOnPreferenceClickListener true
+    }
+  }
+
+  /**
+   * handle launcher icon（图标与主题解耦，独立选择桌面与应用内图标）
+   */
+  private fun handleLauncherIcon() {
+    val pre = findPreference<Preference>(getString(R.string.set_key_launcher_icon))
+    pre?.summary = getString(LauncherIconManager.currentIcon(requireContext()).nameRes)
+    pre?.setOnPreferenceClickListener {
+      Routerfit.create(DialogRouter::class.java).showIconPickerDialog()
       return@setOnPreferenceClickListener true
     }
   }

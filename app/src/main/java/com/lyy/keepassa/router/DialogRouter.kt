@@ -80,6 +80,13 @@ interface DialogRouter  {
   @DialogArg(showDialog = true)
   fun showThemePickerDialog()
 
+  /**
+   * 图标选择弹层
+   */
+  @RouterPath(path = "/dialog/iconPicker")
+  @DialogArg(showDialog = true)
+  fun showIconPickerDialog()
+
   @RouterPath(path = "/dialog/imgViewer")
   @DialogArg(showDialog = true)
   fun showImgViewerDialog(

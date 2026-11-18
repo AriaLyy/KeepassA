@@ -8,14 +8,14 @@
 package com.lyy.keepassa.util
 
 /**
- * 桌面图标切换的纯决策层：主题 → 入口组件的映射、组件开关的最小操作序列、
+ * 桌面图标切换的纯决策层：图标 → 入口组件的映射、组件开关的最小操作序列、
  * 显式启动时应使用的入口。
  *
  * 入口组件一律用「完整类名字符串」表示——activity-alias 在清单里也只是个伪类名，
  * 这里不依赖任何 Android 类，所有状态组合都能在 JVM 单测里穷举。
  *
  * 约定：同一时刻恰好只有一个桌面入口处于启用状态；
- * 默认主题（ELK）直接用真实 LauncherActivity， SEA/FOX 走各自的 alias。
+ * 默认图标（ELK）直接用真实 LauncherActivity，SEA/FOX 走各自的 alias。
  */
 object LauncherIconPolicy {
 
@@ -23,17 +23,17 @@ object LauncherIconPolicy {
   data class Op(val component: String, val enable: Boolean)
 
   /**
-   * 主题对应的图标入口：
-   * 主题注册了专属 alias、且 alias 确实装进了包里 → 该 alias；
-   * 否则（主题没配图标 / alias 缺失 / 主题 id 无效）→ 默认入口。
+   * 图标对应的入口组件：
+   * 图标注册了专属 alias、且 alias 确实装进了包里 → 该 alias；
+   * 否则（图标没配 alias / alias 缺失 / 图标 id 无效）→ 默认入口。
    */
   fun target(
-    themeId: String?,
+    iconId: String?,
     entries: Map<String, String>,
     defaultEntry: String,
     installed: Set<String>
   ): String {
-    val alias = themeId?.let(entries::get)
+    val alias = iconId?.let(entries::get)
     return if (alias != null && alias in installed) alias else defaultEntry
   }
 

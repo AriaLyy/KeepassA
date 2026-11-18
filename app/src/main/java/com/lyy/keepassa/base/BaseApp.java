@@ -108,8 +108,9 @@ public class BaseApp extends MultiDexApplication {
     KpaSdkService kpaSdkService = Routerfit.INSTANCE.create(ServiceRouter.class, null).getKpaSdkService();
     kpaSdkService.preInitSdk(this);
     initReceiver();
-    // 桌面图标与主题包自愈：备份恢复、pm clear 后组件启用态可能和主题偏好不一致
-    LauncherIconManager.INSTANCE.syncTheme(this, ThemeUtil.INSTANCE.current(this).getId());
+    // 桌面图标自愈：图标与主题解耦，跟独立图标偏好走（首次会从旧主题联动结果迁移）；
+    // 备份恢复、pm clear 后组件启用态可能和偏好不一致
+    LauncherIconManager.INSTANCE.syncIcon(this);
     CredentialProviderGate.apply(this);
     if (PrivacyAgreementConsent.INSTANCE.isAcceptedCurrentVersion()) {
       kpaSdkService.initThirdSdk(this);

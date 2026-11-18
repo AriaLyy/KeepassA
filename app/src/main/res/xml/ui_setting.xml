@@ -51,6 +51,11 @@
       app:key="@string/set_key_theme_pkg"
       app:title="@string/set_key_theme_pkg_title" />
 
+  <Preference
+      android:icon="@drawable/ic_app"
+      app:key="@string/set_key_launcher_icon"
+      app:title="@string/set_key_launcher_icon_title" />
+
   <ListPreference
       android:defaultValue="0"
       android:icon="@drawable/ic_theme_style"

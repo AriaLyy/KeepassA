@@ -32,6 +32,7 @@ import com.lyy.keepassa.base.BaseActivity
 import com.lyy.keepassa.base.BaseApp
 import com.lyy.keepassa.databinding.ActivityChangeDbBinding
 import com.lyy.keepassa.event.CheckEnvEvent
+import com.lyy.keepassa.event.LauncherIconEvent
 import com.lyy.keepassa.event.ModifyDbNameEvent
 import com.lyy.keepassa.router.ActivityRouter
 import com.lyy.keepassa.router.ServiceRouter
@@ -140,6 +141,11 @@ class MainSettingActivity : BaseActivity<ActivityChangeDbBinding>(), View.OnClic
   @Subscribe(threadMode = MAIN)
   fun onDnNameModify(event: ModifyDbNameEvent) {
     binding.dbVersion.text = BaseApp.dbName
+  }
+
+  @Subscribe(threadMode = MAIN)
+  fun onLauncherIcon(event: LauncherIconEvent) {
+    binding.appIcon.setImageResource(LauncherIconManager.iconRes(this))
   }
 
   override fun onClick(v: View?) {

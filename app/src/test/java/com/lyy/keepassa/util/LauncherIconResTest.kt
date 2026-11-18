@@ -12,9 +12,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /**
- * 应用内展示的主题图标资源映射（主页左上角 app_icon 等）。
- * 桌面图标靠 activity-alias 切换，应用内的图标要走资源映射，
- * 没有专属图标的主题回落默认 ic_launcher。
+ * 应用内展示的图标资源映射（主页左上角 app_icon 等）。
+ * 图标与主题解耦，id 取自独立偏好 set_key_launcher_icon；
+ * 没有专属图标的图标（ELK）回落默认 ic_launcher。
  */
 class LauncherIconResTest {
 
@@ -26,12 +26,35 @@ class LauncherIconResTest {
     assertEquals(R.mipmap.ic_launcher_fox, LauncherIconManager.iconResOf("fox"))
   }
 
-  @Test fun iconResOf_themeWithoutIcon_fallsBackToDefault() {
+  @Test fun iconResOf_default_returnsAppIconResource() {
+    // 「默认」= 应用级 ic_launcher（真实入口，无专属 alias）
+    assertEquals(R.mipmap.ic_launcher, LauncherIconManager.iconResOf("default"))
+  }
+
+  @Test fun iconResOf_legacyElkAlias_fallsBackToDefault() {
+    // 解耦初版的 "elk" 与「默认」同一资产
     assertEquals(R.mipmap.ic_launcher, LauncherIconManager.iconResOf("elk"))
   }
 
   @Test fun iconResOf_unknownOrNull_fallsBackToDefault() {
     assertEquals(R.mipmap.ic_launcher, LauncherIconManager.iconResOf(null))
     assertEquals(R.mipmap.ic_launcher, LauncherIconManager.iconResOf("nope"))
+  }
+
+  @Test fun fromId_unknownOrNullOrLegacyElk_fallsBackToDefault() {
+    assertEquals(LauncherIconManager.Icon.DEFAULT, LauncherIconManager.Icon.fromId(null))
+    assertEquals(LauncherIconManager.Icon.DEFAULT, LauncherIconManager.Icon.fromId("nope"))
+    assertEquals(LauncherIconManager.Icon.DEFAULT, LauncherIconManager.Icon.fromId("elk"))
+  }
+
+  @Test fun icons_coversAllLauncherAssets() {
+    assertEquals(
+      listOf(
+        R.mipmap.ic_launcher,
+        R.mipmap.ic_launcher_sea,
+        R.mipmap.ic_launcher_fox
+      ),
+      LauncherIconManager.icons.map { it.res }
+    )
   }
 }

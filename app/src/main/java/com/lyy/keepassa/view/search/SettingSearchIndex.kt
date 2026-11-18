@@ -110,7 +110,11 @@ object SettingSearchIndex {
       ),
       SettingEntry(
           SettingActivity.TYPE_UI, R.string.set_key_theme_pkg, R.string.set_key_theme_pkg_title,
-          listOf("theme", "icon")
+          listOf("theme")
+      ),
+      SettingEntry(
+          SettingActivity.TYPE_UI, R.string.set_key_launcher_icon,
+          R.string.set_key_launcher_icon_title, listOf("icon", "launcher")
       ),
       SettingEntry(
           SettingActivity.TYPE_UI, R.string.set_key_theme_style,

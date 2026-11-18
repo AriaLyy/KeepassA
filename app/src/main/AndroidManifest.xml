@@ -112,8 +112,8 @@
           android:resource="@xml/shortcuts" />
     </activity>
     <!--
-      主题专属桌面图标入口（动态换图标，真实入口 Activity，非 activity-alias：ColorOS 渲染系统闪屏只认目标 Activity 的主题）：
-      - 默认禁用，LauncherIconManager.syncTheme() 切主题时再启用并禁用上面的真实入口，任何时刻只有一个入口；
+      图标专属桌面入口（动态换图标，真实入口 Activity，非 activity-alias：ColorOS 渲染系统闪屏只认目标 Activity 的主题）：
+      - 默认禁用，LauncherIconManager.saveIcon()/syncIcon() 选图标或自愈时再启用并禁用上面的真实入口，任何时刻只有一个入口；
       - alias 生效期间真实 LauncherActivity 处于禁用态，所以这里必须镜像它的全部
         入口 filter（MAIN/LAUNCHER、kdb/kdbx 文件打开），否则文件管理器打开库文件会失效；
       - shortcuts 指向常启用的 DeeplinkActivity，alias 上重复声明即可在长按菜单里保活。

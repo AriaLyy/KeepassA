@@ -464,6 +464,9 @@
     <string name="set_key_theme_style_summary">跟随系统</string>
     <string name="set_key_theme_pkg_title">主题</string>
     <string name="set_key_theme_pkg_summary">当前主题</string>
+    <string name="set_key_launcher_icon_title">应用图标</string>
+    <string name="icon_pkg_dialog_title">选择图标</string>
+    <string name="icon_pkg_default">默认</string>
     <string name="theme_pkg_dialog_title">选择主题</string>
     <string name="theme_pkg_elk">麋鹿</string>
     <string name="theme_pkg_sea">沧海</string>

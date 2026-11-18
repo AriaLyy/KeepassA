@@ -77,8 +77,7 @@ object ThemeUtil {
     prefs(context).edit()
       .putString(context.getString(R.string.set_key_theme_pkg), spec.id)
       .apply()
-    // 桌面图标跟着主题走。幂等：状态已一致时不会产生任何组件写入
-    LauncherIconManager.syncTheme(context, spec.id)
+    // 桌面图标与主题解耦：换主题不再动图标，图标走独立的 set_key_launcher_icon
   }
 
   @StyleRes

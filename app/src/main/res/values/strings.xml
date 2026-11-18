@@ -455,6 +455,9 @@ The \n database is encrypted using AES256. No one can open your database without
     <string name="set_key_theme_style_summary"><![CDATA[Follow the system]]></string>
     <string name="set_key_theme_pkg_title"><![CDATA[Theme]]></string>
     <string name="set_key_theme_pkg_summary"><![CDATA[Current theme]]></string>
+    <string name="set_key_launcher_icon_title"><![CDATA[App icon]]></string>
+    <string name="icon_pkg_dialog_title"><![CDATA[Choose an icon]]></string>
+    <string name="icon_pkg_default"><![CDATA[Default]]></string>
     <string name="theme_pkg_dialog_title"><![CDATA[Choose a theme]]></string>
     <string name="theme_pkg_elk"><![CDATA[Elk]]></string>
     <string name="theme_pkg_sea"><![CDATA[Sea]]></string>
