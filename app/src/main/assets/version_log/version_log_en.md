@@ -19,6 +19,7 @@
 * fix: Empty or unreadable key files now show a clear error; OneDrive authorization waits at most 60s
 * fix: Fixed a crash when the keyboard opened in browsers on some devices (e.g. HONOR) due to input-method theme conflicts
 * fix: Fixed a crash when opening details of a TOTP entry whose secret contains invalid characters; fixed an occasional crash on the group detail page
+* new: Launcher icons can now be picked independently - switch between default, Sea and Fox without changing the theme
 
 ### 3.2.0 (2026/10/18)
 * new: Detail page background is now a dynamic frosted glass tinted by the entry icon; text switches between black and white on its own
