@@ -25,4 +25,32 @@ internal object AutofillSearchOrUrlFieldPolicy {
       searchOrUrlIds.isNotEmpty() &&
       classifiedIds.all(searchOrUrlIds::contains)
   }
+
+  /**
+   * 是否是浏览器自带的输入控件(omnibox/首页搜索框/站内直达搜索条)。
+   *
+   * 这类控件是浏览器的原生 view,resource id 可被系统解析,所以 idEntry 非空;
+   * 而网页字段即使被 Chromium 剥光 inputType/hint/htmlInfo(裸 EditText 模式),
+   * 也是 virtual view,idEntry 恒为 null。因此浏览器场景下
+   * "无 htmlInfo + idEntry 非空 + 身上无任何凭证标记"的节点只可能是浏览器自带
+   * 输入框:不能识别成凭证字段,也不能作为填充/解锁弹窗的锚点,否则聚焦搜索框时
+   * 会弹自动填充。
+   */
+  fun isBrowserChromeInput(
+    isBrowser: Boolean,
+    hasHtmlInfo: Boolean,
+    idEntry: String?,
+    hasCredentialMarker: Boolean
+  ): Boolean {
+    if (!isBrowser) {
+      return false
+    }
+    if (hasHtmlInfo) {
+      return false
+    }
+    if (idEntry.isNullOrBlank()) {
+      return false
+    }
+    return !hasCredentialMarker
+  }
 }

@@ -292,6 +292,8 @@ internal object BrowserAutofillStrategyRegistry {
     "location_bar",
     "address_bar",
     "address",
+    // Chromium 系浏览器 omnibox 相关原生控件命名
+    "omnibox",
     // 网页搜索框常见 id/name:百度 = kw / wd,通用 = keyword / query / searchkey / searchword
     "kw",
     "keyword",

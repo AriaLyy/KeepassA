@@ -224,7 +224,8 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
       val className = viewNode.className
       if (browserStrategy.shouldClassifyNativeEditTextVirtualNodes &&
         classIsEditText(className) &&
-        !isLikelySearchOrUrlField(viewNode)
+        !isLikelySearchOrUrlField(viewNode) &&
+        !isBrowserChromeInput(viewNode)
       ) {
         getAndroidViewInfo(viewNode)
       }
@@ -251,7 +252,7 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
 
   private fun rememberAuthPromptFallbackId(viewNode: ViewNode) {
     val autofillId = viewNode.autofillId ?: return
-    if (isLikelySearchOrUrlField(viewNode)) {
+    if (isLikelySearchOrUrlField(viewNode) || isBrowserChromeInput(viewNode)) {
       searchOrUrlAutoFillIds.add(autofillId)
       return
     }
@@ -285,7 +286,7 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
       UcBrowserAutofillCompatibility.isAddressBarNode(browserStrategy, viewNode)
     val extractedDomain = if (isUcAddressBarNode) {
       extractUcAddressBarDomain(viewNode)
-    } else if (isLikelySearchOrUrlField(viewNode)) {
+    } else if (isLikelySearchOrUrlField(viewNode) || isBrowserChromeInput(viewNode)) {
       extractAddressFieldDomain(viewNode)
     } else {
       null
@@ -348,7 +349,7 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
     if (viewNode.autofillType != View.AUTOFILL_TYPE_TEXT || viewNode.visibility != View.VISIBLE) {
       return
     }
-    if (isLikelySearchOrUrlField(viewNode)) {
+    if (isLikelySearchOrUrlField(viewNode) || isBrowserChromeInput(viewNode)) {
       return
     }
     if (isTotp(viewNode)) {
@@ -556,7 +557,7 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
    *    要求 hint 不含凭证关键字(账号/用户名/邮箱/密码 等),避免误吞登录页用户名框。
    */
   private fun isTotp(f: ViewNode): Boolean {
-    if (isLikelySearchOrUrlField(f) || isPassword(f)) {
+    if (isLikelySearchOrUrlField(f) || isPassword(f) || isBrowserChromeInput(f)) {
       return false
     }
     if (AutofillTotpFieldPolicy.isTotpField(
@@ -617,6 +618,21 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
     if (hint.isNullOrBlank()) return false
     if (hasCredentialMarker(f)) return false
     return true
+  }
+
+  /**
+   * 浏览器自带的输入控件(omnibox/首页搜索框等原生 view)。判断依据见
+   * [AutofillSearchOrUrlFieldPolicy.isBrowserChromeInput]:浏览器场景下
+   * "无 htmlInfo + idEntry 非空 + 无凭证标记"的节点只可能是浏览器自带输入框,
+   * 不参与凭证字段识别,也不作为填充/解锁弹窗的锚点。
+   */
+  private fun isBrowserChromeInput(viewNode: ViewNode): Boolean {
+    return AutofillSearchOrUrlFieldPolicy.isBrowserChromeInput(
+      isBrowser = browserStrategy.isBrowser,
+      hasHtmlInfo = viewNode.htmlInfo != null,
+      idEntry = viewNode.idEntry,
+      hasCredentialMarker = hasCredentialMarker(viewNode)
+    )
   }
 
   /**

@@ -22,8 +22,34 @@ class StructureParserSourceTest {
       source.contains(
         "browserStrategy.shouldClassifyNativeEditTextVirtualNodes &&\n" +
           "        classIsEditText(className) &&\n" +
-          "        !isLikelySearchOrUrlField(viewNode)"
+          "        !isLikelySearchOrUrlField(viewNode) &&\n" +
+          "        !isBrowserChromeInput(viewNode)"
       )
+    )
+    // 浏览器原生控件(omnibox/首页搜索框)也不允许进入表单字段推断候选,
+    // 否则聚焦搜索框时会被位置推断当成 username 弹自动填充。
+    assertTrue(
+      "Browser form field candidates must exclude browser chrome inputs.",
+      source.contains(
+        "if (isLikelySearchOrUrlField(viewNode) || isBrowserChromeInput(viewNode)) {\n" +
+          "      return\n" +
+          "    }"
+      )
+    )
+    // 解锁弹窗锚点不能落在浏览器原生控件上(聚焦搜索框时不再弹解锁/填充 UI)。
+    assertTrue(
+      "Auth prompt fallback must not anchor on browser chrome inputs.",
+      source.contains(
+        "if (isLikelySearchOrUrlField(viewNode) || isBrowserChromeInput(viewNode)) {\n" +
+          "      searchOrUrlAutoFillIds.add(autofillId)\n" +
+          "      return\n" +
+          "    }"
+      )
+    )
+    // TOTP 兜底同样不能识别浏览器原生控件。
+    assertTrue(
+      "TOTP fallback must not classify browser chrome inputs.",
+      source.contains("isLikelySearchOrUrlField(f) || isPassword(f) || isBrowserChromeInput(f)")
     )
   }
 
