@@ -53,6 +53,66 @@ class StructureParserSourceTest {
     )
   }
 
+  @Test fun strictWebEvidence_onlyClassifiesWebFieldsWithEvidence() {
+    val source = File("src/main/java/com/lyy/keepassa/service/autofill/StructureParser.kt").readText()
+
+    // 手动请求 / 原生 App / 没启用证据要求的浏览器保持原有兜底
+    assertTrue(
+      "Unmarked web fields must stay allowed for manual requests and native apps.",
+      source.contains(
+        "allowUnmarkedWebFields = isManual ||\n" +
+          "      !browserStrategy.isBrowser ||\n" +
+          "      !browserStrategy.requireCredentialEvidence"
+      )
+    )
+    // 自动请求下没有证据的字段不再当解锁/搜索弹窗的锚点
+    assertTrue(
+      "Auth prompt anchor must be skipped when unmarked web fields are not allowed.",
+      source.contains(
+        "if (!allowUnmarkedWebFields) {\n" +
+          "      return\n" +
+          "    }\n" +
+          "    if (!isAuthPromptFallbackCandidate(viewNode))"
+      )
+    )
+    // "非密码即账号"的兜底只在允许无标记字段时生效
+    assertTrue(
+      "The not-password-means-username fallback must be gated.",
+      source.contains("if ((allowUnmarkedWebFields && !isPassword(f))")
+    )
+    // TOTP 的两条兜底信号(已输入 4-8 位数字、聚焦且带 placeholder)同样受控
+    assertTrue(
+      "Focused unmarked input must not be guessed as TOTP under strict evidence.",
+      source.contains(
+        "if (browserStrategy.isBrowser && allowUnmarkedWebFields && isFocusedUnmarkedBrowserInput(f))"
+      )
+    )
+    assertTrue(
+      "Digit content must not be guessed as TOTP for HTML-described fields under strict evidence.",
+      source.contains(
+        "if (browserStrategy.isBrowser && (f.htmlInfo == null || allowUnmarkedWebFields) &&\n" +
+          "      isLikelyTotpByContent(f)"
+      )
+    )
+    // 按位置硬猜账号/密码只在字段被剥光 HTML 属性时保留
+    assertTrue(
+      "Position inference must be skipped for HTML-described fields under strict evidence.",
+      source.contains(
+        "if (!AutofillBrowserFormFieldPolicy.shouldInferByPosition(candidates, allowUnmarkedWebFields))"
+      )
+    )
+    // 已确认密码框时补推账号框,必须排在按位置推断和 TOTP 消解之前
+    assertTrue(
+      "Username inference for a known password must run before position inference.",
+      source.contains(
+        "applyUsernameInferenceForKnownPassword()\n" +
+          "    applyBrowserFallbackCredentialFields()\n" +
+          "    applyTotpDisambiguation()"
+      )
+    )
+    assertTrue(source.contains("AutofillBrowserFormFieldPolicy.inferUsernameAbovePassword("))
+  }
+
   @Test fun totpDisambiguationPrefersSpecificTokensOverGenericCode() {
     val source = File("src/main/java/com/lyy/keepassa/service/autofill/StructureParser.kt").readText()
 

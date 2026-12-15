@@ -69,4 +69,19 @@ class AutofillTotpFieldPolicyTest {
       assertFalse("$token should not be treated as TOTP", AutofillTotpFieldPolicy.isTotpToken(token))
     }
   }
+
+  @Test
+  fun digitCountWithCodeIsTotp() {
+    // 验证码输入框最常见的 placeholder,没有 autocomplete 时只能靠它当证据
+    listOf("6-digit code", "Enter the 6-digit code", "4 digit code", "sms code", "sms-code").forEach { token ->
+      assertTrue("$token should be treated as TOTP", AutofillTotpFieldPolicy.isTotpToken(token))
+    }
+  }
+
+  @Test
+  fun postalAndZipCodeWithDigitCountAreNotTotp() {
+    listOf("6-digit postal code", "5 digit zip code", "digits").forEach { token ->
+      assertFalse("$token should not be treated as TOTP", AutofillTotpFieldPolicy.isTotpToken(token))
+    }
+  }
 }

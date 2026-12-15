@@ -56,7 +56,9 @@ class AutoFillService : AutofillService() {
     cancellationSignal: CancellationSignal,
     callback: FillCallback
   ) {
-    val isManual = request.flags == FillRequest.FLAG_MANUAL_REQUEST
+    // 按位判断,不能用相等:Chrome 实测下发的手动请求是 flags = 129
+    // (FLAG_MANUAL_REQUEST|0x80),相等比较会把手动请求误判成自动请求
+    val isManual = request.flags and FillRequest.FLAG_MANUAL_REQUEST != 0
     val fillContext = request.fillContexts[request.fillContexts.size - 1]
     val structure = fillContext.structure
     val apkPackageName = structure.activityComponent.packageName
@@ -97,15 +99,34 @@ class AutoFillService : AutofillService() {
     parser.parseForFill(isManual, apkPackageName)
     val autoFillFields = parser.autoFillFields
     val needAuth = BaseApp.KDB == null || BaseApp.isLocked
+    // 证据策略(Chrome/Edge)的自动请求:没有凭证证据的字段不弹任何 UI,兜底只服务手动请求
+    val allowUnmarkedFieldPrompts = AutofillFallbackFieldPolicy.allowUnmarkedFieldPrompts(
+      isManualRequest = isManual,
+      strategyRequiresCredentialEvidence = browserStrategy.requireCredentialEvidence
+    )
+    val focusedId = fillContext.focusedId
+    // 页面别处有登录表单时,点昵称、留言这类无关输入框也不该弹:弹窗锚在聚焦的字段上,
+    // 以它自己是不是凭证字段为准
+    if (AutofillFocusedFieldPolicy.shouldIgnoreUnclassifiedWebInput(
+        strictWebEvidence = !allowUnmarkedFieldPrompts,
+        focusedIdIsWebInput = focusedId?.let { parser.webInputAutoFillIds.contains(it) } == true,
+        focusedIdIsClassified = focusedId?.let { autoFillFields.autoFillIds.contains(it) } == true
+      )
+    ) {
+      Timber.i("focused web input has no credential evidence, ignore")
+      callback.onSuccess(null)
+      return
+    }
 
     if (autoFillFields.autoFillIds.size <= 0) {
-      val requestFocusedId = fillContext.focusedId
+      val requestFocusedId = focusedId
       val fallbackId = AutofillFallbackFieldPolicy.resolveFallbackAuthPromptId(
         parserFallbackId = parser.authPromptFallbackId,
         requestFocusedId = requestFocusedId,
         requestFocusedIdIsSearchOrUrlField =
           requestFocusedId?.let { parser.searchOrUrlAutoFillIds.contains(it) } ?: false,
-        strategyAllowsRequestFocusedIdFallback = browserStrategy.allowRequestFocusedIdFallback,
+        strategyAllowsRequestFocusedIdFallback =
+          browserStrategy.allowRequestFocusedIdFallback && allowUnmarkedFieldPrompts,
         strategyAllowsSearchOrUrlRequestFocusedIdFallback =
           browserStrategy.allowSearchOrUrlRequestFocusedIdFallback,
         strategyPrefersRequestFocusedIdForAuthPrompt =
@@ -140,7 +161,7 @@ class AutoFillService : AutofillService() {
         )
         return
       }
-      if (!needAuth) {
+      if (!needAuth && allowUnmarkedFieldPrompts) {
         rememberCurrentSingleFieldFallback(
           apkPackageName = apkPackageName,
           browserStrategy = browserStrategy,

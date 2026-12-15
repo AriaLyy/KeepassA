@@ -18,10 +18,24 @@ internal data class BrowserFormFieldCandidate(
   val top: Int,
   val isFocused: Boolean,
   val isPassword: Boolean,
-  val isSearchOrUrl: Boolean
+  val isSearchOrUrl: Boolean,
+  /** 字段是否带 HTML 属性描述。带说明的网页字段能被精确识别(type=password 等),不需要靠猜 */
+  val hasHtmlInfo: Boolean = true
 )
 
 internal object AutofillBrowserFormFieldPolicy {
+
+  /**
+   * 是否还值得按位置推断账号/密码。候选字段全部带 HTML 属性、却没有一个被识别成凭证
+   * 字段时,说明页面上确实没有登录表单(密码框的 type=password 一定会被看到),再按位置
+   * 硬猜只会把留言、昵称当成账号密码。
+   */
+  fun shouldInferByPosition(
+    candidates: List<BrowserFormFieldCandidate>,
+    allowUnmarkedWebFields: Boolean
+  ): Boolean {
+    return allowUnmarkedWebFields || candidates.any { !it.hasHtmlInfo }
+  }
 
   fun inferCredentialRoles(
     candidates: List<BrowserFormFieldCandidate>
@@ -45,6 +59,23 @@ internal object AutofillBrowserFormFieldPolicy {
       usernameField.index to BrowserFormFieldRole.USERNAME,
       passwordField.index to BrowserFormFieldRole.PASSWORD
     )
+  }
+
+  /**
+   * 已经确认了密码框、但页面上没有任何带证据的账号框时,按登录表单的惯例布局,把密码框
+   * 正上方最近的无标记文本框推断为账号框。找不到就返回 null,不硬凑。
+   */
+  fun inferUsernameAbovePassword(
+    passwordTop: Int,
+    candidates: List<BrowserFormFieldCandidate>
+  ): Int? {
+    return candidates
+      .withIndex()
+      .filter { (_, candidate) ->
+        !candidate.isPassword && !candidate.isSearchOrUrl && candidate.top < passwordTop
+      }
+      .maxByOrNull { (_, candidate) -> candidate.top }
+      ?.index
   }
 
   private fun inferPasswordField(

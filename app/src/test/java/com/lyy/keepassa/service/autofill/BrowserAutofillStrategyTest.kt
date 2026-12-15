@@ -251,6 +251,31 @@ class BrowserAutofillStrategyTest {
     assertTrue(strategy.isSearchOrUrlFieldToken("search"))
   }
 
+  @Test fun chromiumBrowsersRequireCredentialEvidenceOthersKeepLegacyFallback() {
+    listOf("com.android.chrome", "com.microsoft.emmx", "com.brave.browser").forEach { packageName ->
+      assertTrue(
+        "$packageName should require credential evidence",
+        BrowserAutofillStrategyRegistry.forPackage(packageName).requireCredentialEvidence
+      )
+    }
+
+    // 其它浏览器是逐个真机调出来的策略,这次不动
+    listOf(
+      "com.kiwibrowser.browser",
+      "com.mi.globalbrowser",
+      "com.UCMobile.intl",
+      "com.yandex.browser",
+      "org.mozilla.firefox",
+      "com.android.browser",
+      "com.example.unknown"
+    ).forEach { packageName ->
+      assertFalse(
+        "$packageName should keep legacy fallback",
+        BrowserAutofillStrategyRegistry.forPackage(packageName).requireCredentialEvidence
+      )
+    }
+  }
+
   private fun expectedConservativeEngine(packageName: String): BrowserAutofillEngine =
     when (packageName) {
       "org.torproject.torbrowser" -> BrowserAutofillEngine.GECKO

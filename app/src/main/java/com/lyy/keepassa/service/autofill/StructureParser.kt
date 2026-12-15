@@ -34,6 +34,8 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
   val passFields = ArrayList<ViewNode>()
   val totpFields = ArrayList<ViewNode>()
   val searchOrUrlAutoFillIds = HashSet<AutofillId>()
+  /** 带 HTML 属性描述的网页文本输入框(浏览器场景),见 [AutofillFocusedFieldPolicy] */
+  val webInputAutoFillIds = HashSet<AutofillId>()
   private val browserFormFieldCandidates = ArrayList<ViewNode>()
   var domainUrl = ""
   var pkgName = ""
@@ -45,6 +47,15 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
     private set
   private var authPromptFallbackIdFocused = false
   private var browserStrategy = BrowserAutofillStrategyRegistry.forPackage(null)
+
+  /**
+   * 是否允许没有任何凭证证据的网页字段走兜底识别 / 兜底弹窗。
+   *
+   * 手动请求(用户长按输入框主动触发)始终允许;浏览器策略没启用证据要求
+   * ([BrowserAutofillStrategy.requireCredentialEvidence])时也保持原有行为;原生 App
+   * 不涉及网页字段,恒为 true。
+   */
+  private var allowUnmarkedWebFields = true
 
   companion object {
     // 其它应用editText 可能设置的id名，如：R.id.email
@@ -104,6 +115,7 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
     passFields.clear()
     totpFields.clear()
     searchOrUrlAutoFillIds.clear()
+    webInputAutoFillIds.clear()
     browserFormFieldCandidates.clear()
     authPromptFallbackId = null
     authPromptFallbackRole = null
@@ -129,12 +141,16 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
   private fun parse(isManual: Boolean) {
     isW3c = false
     domainUrl = ""
+    allowUnmarkedWebFields = isManual ||
+      !browserStrategy.isBrowser ||
+      !browserStrategy.requireCredentialEvidence
     Timber.d("Parsing structure for ${autofillStructure.activityComponent}")
     val nodeSize = autofillStructure.windowNodeCount
     clear()
     for (i in 0 until nodeSize) {
       parseLocked(autofillStructure.getWindowNodeAt(i).rootViewNode)
     }
+    applyUsernameInferenceForKnownPassword()
     applyBrowserFallbackCredentialFields()
     applyTotpDisambiguation()
     // 如果密码为空，默认不弹出选择item，这是为了防止遇到editText就弹出item的情况
@@ -210,6 +226,7 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
       }
     }
     rememberBrowserAddressFieldDomain(viewNode)
+    rememberWebInput(viewNode)
     rememberAuthPromptFallbackId(viewNode)
     rememberBrowserFormFieldCandidate(viewNode)
 
@@ -254,6 +271,11 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
     val autofillId = viewNode.autofillId ?: return
     if (isLikelySearchOrUrlField(viewNode) || isBrowserChromeInput(viewNode)) {
       searchOrUrlAutoFillIds.add(autofillId)
+      return
+    }
+    // 证据策略的自动请求:没有凭证证据的字段不会被识别成凭证字段,也不能当解锁/搜索
+    // 弹窗的锚点,否则随便聚焦一个网页输入框都会弹。手动请求仍走下面的兜底。
+    if (!allowUnmarkedWebFields) {
       return
     }
     if (!isAuthPromptFallbackCandidate(viewNode)) {
@@ -358,21 +380,32 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
     browserFormFieldCandidates.add(viewNode)
   }
 
+  /**
+   * 记录带 HTML 属性描述的网页文本输入框。这类字段能被精确识别(type=password、
+   * autocomplete 等),所以"没被识别成凭证字段"是可信的结论,见
+   * [AutofillFocusedFieldPolicy.shouldIgnoreUnclassifiedWebInput]。
+   */
+  private fun rememberWebInput(viewNode: ViewNode) {
+    if (!browserStrategy.isBrowser || viewNode.htmlInfo == null) {
+      return
+    }
+    val autofillId = viewNode.autofillId ?: return
+    val tag = viewNode.htmlInfo?.tag
+    val isTextInput = tag.equals("input", ignoreCase = true) || tag.equals("textarea", ignoreCase = true)
+    if (isTextInput && viewNode.autofillType == View.AUTOFILL_TYPE_TEXT) {
+      webInputAutoFillIds.add(autofillId)
+    }
+  }
+
   private fun applyBrowserFallbackCredentialFields() {
     if (!browserStrategy.allowBrowserFormFieldInference || autoFillFields.autoFillIds.isNotEmpty()) {
       return
     }
-    val roles = AutofillBrowserFormFieldPolicy.inferCredentialRoles(
-      browserFormFieldCandidates.mapIndexed { index, node ->
-        BrowserFormFieldCandidate(
-          index = index,
-          top = node.top,
-          isFocused = node.isFocused || node.isAccessibilityFocused,
-          isPassword = isPassword(node),
-          isSearchOrUrl = isLikelySearchOrUrlField(node)
-        )
-      }
-    )
+    val candidates = toBrowserFormFieldCandidates()
+    if (!AutofillBrowserFormFieldPolicy.shouldInferByPosition(candidates, allowUnmarkedWebFields)) {
+      return
+    }
+    val roles = AutofillBrowserFormFieldPolicy.inferCredentialRoles(candidates)
     if (roles.isEmpty()) {
       return
     }
@@ -385,6 +418,41 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
       }
     }
     Timber.i("browser fallback credential fields inferred, count = ${roles.size}")
+  }
+
+  /**
+   * 已确认密码框、但没有任何带证据的账号框时,把密码框上方最近的无标记文本框推断为
+   * 账号框。账号框一点 name/id/placeholder 线索都没有的登录页(多见于非中英文站点)
+   * 原本靠"非密码即账号"的兜底蒙对,去掉兜底后由这里按登录表单的惯例布局补上。
+   */
+  private fun applyUsernameInferenceForKnownPassword() {
+    if (allowUnmarkedWebFields || !browserStrategy.allowBrowserFormFieldInference) {
+      return
+    }
+    if (passFields.isEmpty() || useFields.isNotEmpty()) {
+      return
+    }
+    val candidates = toBrowserFormFieldCandidates()
+    val index = AutofillBrowserFormFieldPolicy.inferUsernameAbovePassword(
+      passwordTop = passFields.first().top,
+      candidates = candidates
+    ) ?: return
+    val node = browserFormFieldCandidates.getOrNull(index) ?: return
+    Timber.i("username inferred above known password field, hint = ${node.hint}")
+    addUserField(node, force = true)
+  }
+
+  private fun toBrowserFormFieldCandidates(): List<BrowserFormFieldCandidate> {
+    return browserFormFieldCandidates.mapIndexed { index, node ->
+      BrowserFormFieldCandidate(
+        index = index,
+        top = node.top,
+        isFocused = node.isFocused || node.isAccessibilityFocused,
+        isPassword = isPassword(node),
+        isSearchOrUrl = isLikelySearchOrUrlField(node),
+        hasHtmlInfo = node.htmlInfo != null
+      )
+    }
   }
 
   private fun isLikelySearchOrUrlField(viewNode: ViewNode): Boolean {
@@ -402,6 +470,32 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
     return tokens.any {
       browserStrategy.isSearchOrUrlFieldToken(it)
     }
+  }
+
+  /**
+   * 网页字段身上可用于判断凭证证据的全部文本:autofillHints、resource id、placeholder,
+   * 以及 htmlInfo 的属性名和属性值。
+   */
+  private fun webFieldTokens(viewNode: ViewNode): List<String?> {
+    val tokens = ArrayList<String?>()
+    viewNode.autofillHints?.forEach(tokens::add)
+    viewNode.idEntry?.let(tokens::add)
+    viewNode.hint?.toString()?.let(tokens::add)
+    viewNode.htmlInfo?.attributes?.forEach {
+      tokens.add(it.first)
+      tokens.add(it.second)
+    }
+    return tokens
+  }
+
+  private fun hasWebUserNameEvidence(viewNode: ViewNode): Boolean {
+    return browserStrategy.isBrowser &&
+      AutofillWebCredentialEvidencePolicy.hasUserNameEvidence(webFieldTokens(viewNode))
+  }
+
+  private fun hasWebPasswordEvidence(viewNode: ViewNode): Boolean {
+    return browserStrategy.isBrowser &&
+      AutofillWebCredentialEvidencePolicy.hasPasswordEvidence(webFieldTokens(viewNode))
   }
 
   /**
@@ -471,14 +565,26 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
       addTotpField(viewNode)
       return
     }
-    if (W3cHints.isW3CUserByHints(viewNode)) {
+    // 证据策略下补上关键字证据:账号/密码框只靠 name、id、placeholder 也能认出来
+    val hasUserNameEvidence = W3cHints.isW3CUserByHints(viewNode) ||
+      (!allowUnmarkedWebFields && hasWebUserNameEvidence(viewNode))
+    val hasPasswordEvidence = W3cHints.isW3CPassByHints(viewNode) ||
+      (!allowUnmarkedWebFields && hasWebPasswordEvidence(viewNode))
+    // 两者都像时,证据策略下以密码为准(user_password 这种 name 更可能是密码框),
+    // 否则保持原有顺序
+    if (hasUserNameEvidence && (allowUnmarkedWebFields || !hasPasswordEvidence)) {
       Timber.i("addUser by hints")
       addUserField(viewNode)
       return
     }
-    if (W3cHints.isW3CPassByHints(viewNode)) {
+    if (hasPasswordEvidence) {
       Timber.i("addPassword by hints")
       addPassField(viewNode)
+      return
+    }
+    if (hasUserNameEvidence) {
+      Timber.i("addUser by hints")
+      addUserField(viewNode)
       return
     }
     Timber.d(
@@ -555,6 +661,11 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
    *    原生 EditText 时,HTML placeholder 会保留为 hint,而 URL bar 等 Chrome 内部
    *    EditText 通常 hint 为空,所以"有非空 hint"足以把 HTML input 区分出来。同时
    *    要求 hint 不含凭证关键字(账号/用户名/邮箱/密码 等),避免误吞登录页用户名框。
+   *
+   * 2、3 两条是兜底信号,只在 [allowUnmarkedWebFields] 为 true 时启用(手动请求,或没启用
+   * 证据要求的浏览器)。证据策略的自动请求只认第 1 条正向证据:第 2 条会把填了 4-8 位
+   * 数字的年份、邮编、数量框当成验证码框,第 3 条等于"任何带 placeholder 的聚焦输入框
+   * 都是验证码框",昵称、留言、站内搜索全会中招。
    */
   private fun isTotp(f: ViewNode): Boolean {
     if (isLikelySearchOrUrlField(f) || isPassword(f) || isBrowserChromeInput(f)) {
@@ -569,10 +680,12 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
     ) {
       return true
     }
-    if (browserStrategy.isBrowser && isLikelyTotpByContent(f)) {
+    if (browserStrategy.isBrowser && (f.htmlInfo == null || allowUnmarkedWebFields) &&
+      isLikelyTotpByContent(f)
+    ) {
       return true
     }
-    if (browserStrategy.isBrowser && isFocusedUnmarkedBrowserInput(f)) {
+    if (browserStrategy.isBrowser && allowUnmarkedWebFields && isFocusedUnmarkedBrowserInput(f)) {
       return true
     }
     return false
@@ -610,6 +723,7 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
    * 这个分支是有意的保守:只在"页面把 TOTP 字段渲染为唯一可见输入框,且 placeholder
    * 与凭证无关"的常见 2FA 场景下触发。如果某些登录页用户名框的 placeholder 也不含
    * 凭证词,这个分支会误识别;那种场景下用户需要在自动填充 UI 里手动切换为用户名。
+   * 证据策略的自动请求不再使用,见 [isTotp]。
    */
   private fun isFocusedUnmarkedBrowserInput(f: ViewNode): Boolean {
     if (f.htmlInfo != null) return false
@@ -691,10 +805,13 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
       usernameHints.any { uh -> uh.equals(hint, ignoreCase = true) }
     } == true
 
-    if (!isPassword(f)
+    // 第一项"不是密码框就是账号框"是原生 App 的兜底,网页字段在证据策略的自动请求下
+    // 不走它,只认 autofillHints / resource id / placeholder / HTML 属性里的账号证据
+    if ((allowUnmarkedWebFields && !isPassword(f))
       || hasUserHint
       || usernameHints.any { f.idEntry != null && f.idEntry!!.contains(it, ignoreCase = true) }
       || usernameHints.any { f.hint != null && f.hint!!.contains(it, ignoreCase = true) }
+      || (!allowUnmarkedWebFields && hasWebUserNameEvidence(f))
     ) {
 
       return true
@@ -724,6 +841,11 @@ internal class StructureParser(private val autofillStructure: AssistStructure) {
       || passHints.any { f.idEntry != null && f.idEntry!!.contains(it, ignoreCase = true) }
       || (f.autofillHints?.firstOrNull() == "passwordAuto")
     ) {
+      return true
+    }
+    // 证据策略下,网页字段没有 type=password / inputType 可看时(被剥光元数据的裸
+    // EditText、页面把密码框切成了明文),用密码关键字补齐密码证据
+    if (!allowUnmarkedWebFields && hasWebPasswordEvidence(f)) {
       return true
     }
     return false

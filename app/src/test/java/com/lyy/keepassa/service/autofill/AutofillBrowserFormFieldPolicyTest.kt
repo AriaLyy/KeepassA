@@ -9,6 +9,8 @@
 package com.lyy.keepassa.service.autofill
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -60,17 +62,75 @@ class AutofillBrowserFormFieldPolicyTest {
     assertTrue(roles.isEmpty())
   }
 
+  @Test fun strictEvidence_skipsPositionInferenceWhenEveryCandidateHasHtmlInfo() {
+    // 带完整 HTML 属性却一个凭证字段都没识别出来,说明页面上确实没有登录表单
+    assertFalse(
+      AutofillBrowserFormFieldPolicy.shouldInferByPosition(
+        candidates = listOf(candidate(index = 0, top = 100), candidate(index = 1, top = 180)),
+        allowUnmarkedWebFields = false
+      )
+    )
+  }
+
+  @Test fun strictEvidence_infersByPositionWhenBrowserStrippedHtmlInfo() {
+    assertTrue(
+      AutofillBrowserFormFieldPolicy.shouldInferByPosition(
+        candidates = listOf(candidate(index = 0, top = 100, hasHtmlInfo = false), candidate(index = 1, top = 180)),
+        allowUnmarkedWebFields = false
+      )
+    )
+  }
+
+  @Test fun legacyBehavior_infersByPosition() {
+    assertTrue(
+      AutofillBrowserFormFieldPolicy.shouldInferByPosition(
+        candidates = listOf(candidate(index = 0, top = 100), candidate(index = 1, top = 180)),
+        allowUnmarkedWebFields = true
+      )
+    )
+  }
+
+  @Test fun usernameAbovePassword_picksNearestUnmarkedFieldAbove() {
+    val index = AutofillBrowserFormFieldPolicy.inferUsernameAbovePassword(
+      passwordTop = 300,
+      candidates = listOf(
+        candidate(index = 0, top = 100),
+        candidate(index = 1, top = 220),
+        candidate(index = 2, top = 300, isPassword = true),
+        candidate(index = 3, top = 380)
+      )
+    )
+
+    assertEquals(1, index)
+  }
+
+  @Test fun usernameAbovePassword_ignoresSearchPasswordAndFieldsBelow() {
+    val index = AutofillBrowserFormFieldPolicy.inferUsernameAbovePassword(
+      passwordTop = 300,
+      candidates = listOf(
+        candidate(index = 0, top = 100, isSearchOrUrl = true),
+        candidate(index = 1, top = 200, isPassword = true),
+        candidate(index = 2, top = 300, isPassword = true),
+        candidate(index = 3, top = 380)
+      )
+    )
+
+    assertNull(index)
+  }
+
   private fun candidate(
     index: Int,
     top: Int,
     isFocused: Boolean = false,
     isPassword: Boolean = false,
-    isSearchOrUrl: Boolean = false
+    isSearchOrUrl: Boolean = false,
+    hasHtmlInfo: Boolean = true
   ) = BrowserFormFieldCandidate(
     index = index,
     top = top,
     isFocused = isFocused,
     isPassword = isPassword,
-    isSearchOrUrl = isSearchOrUrl
+    isSearchOrUrl = isSearchOrUrl,
+    hasHtmlInfo = hasHtmlInfo
   )
 }

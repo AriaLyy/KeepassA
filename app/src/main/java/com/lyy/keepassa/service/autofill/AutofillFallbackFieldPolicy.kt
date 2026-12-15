@@ -38,6 +38,20 @@ internal object AutofillFallbackFieldPolicy {
     return hasFocus || isHtmlInput || AutofillViewClassPolicy.isEditTextClassName(className)
   }
 
+  /**
+   * 是否允许在没有任何凭证证据的字段上兜底弹出填充/解锁 UI。
+   *
+   * 手动请求(用户长按输入框主动触发)始终允许;自动请求下,启用了证据要求的浏览器
+   * ([BrowserAutofillStrategy.requireCredentialEvidence])不允许,否则随便聚焦一个
+   * 网页输入框都会弹。
+   */
+  fun allowUnmarkedFieldPrompts(
+    isManualRequest: Boolean,
+    strategyRequiresCredentialEvidence: Boolean
+  ): Boolean {
+    return isManualRequest || !strategyRequiresCredentialEvidence
+  }
+
   fun canUseRequestFocusedId(
     hasRequestFocusedId: Boolean,
     requestFocusedIdIsSearchOrUrlField: Boolean,

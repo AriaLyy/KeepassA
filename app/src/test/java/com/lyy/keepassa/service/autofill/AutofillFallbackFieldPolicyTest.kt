@@ -165,4 +165,41 @@ class AutofillFallbackFieldPolicyTest {
 
     assertNull("URL/搜索栏聚焦时不应触发 auth prompt 锚点", fallbackId)
   }
+
+  @Test fun manualRequest_alwaysAllowsUnmarkedFieldPrompts() {
+    // 长按输入框手动触发:用户明确要用自动填充,没有证据也给兜底入口
+    assertTrue(
+      AutofillFallbackFieldPolicy.allowUnmarkedFieldPrompts(
+        isManualRequest = true,
+        strategyRequiresCredentialEvidence = true
+      )
+    )
+  }
+
+  @Test fun chromiumAutomaticRequest_doesNotAllowUnmarkedFieldPrompts() {
+    val strategy = BrowserAutofillStrategyRegistry.forPackage("com.android.chrome")
+
+    assertTrue(strategy.requireCredentialEvidence)
+    assertFalse(
+      AutofillFallbackFieldPolicy.allowUnmarkedFieldPrompts(
+        isManualRequest = false,
+        strategyRequiresCredentialEvidence = strategy.requireCredentialEvidence
+      )
+    )
+  }
+
+  @Test fun browsersWithoutEvidenceRequirement_keepUnmarkedFieldPrompts() {
+    listOf("com.kiwibrowser.browser", "com.mi.globalbrowser", "org.mozilla.firefox").forEach { pkgName ->
+      val strategy = BrowserAutofillStrategyRegistry.forPackage(pkgName)
+
+      assertFalse("$pkgName should not require evidence", strategy.requireCredentialEvidence)
+      assertTrue(
+        "$pkgName should keep unmarked field prompts",
+        AutofillFallbackFieldPolicy.allowUnmarkedFieldPrompts(
+          isManualRequest = false,
+          strategyRequiresCredentialEvidence = strategy.requireCredentialEvidence
+        )
+      )
+    }
+  }
 }

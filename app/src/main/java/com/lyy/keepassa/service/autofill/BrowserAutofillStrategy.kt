@@ -50,6 +50,12 @@ internal data class BrowserAutofillStrategy(
   val ignoreSearchOrUrlOnlyAutofillFields: Boolean = false,
   val allowBrowserFormFieldInference: Boolean,
   val allowSingleFieldAuthFallback: Boolean,
+  /**
+   * 网页输入框必须自带凭证证据才自动弹出。开启后自动请求不再把任意聚焦的文本框当成
+   * 解锁/搜索弹窗的锚点,也不再用"非密码即账号"之类的兜底去猜;没有证据的字段只响应
+   * 手动请求(长按输入框触发)。见 [AutofillWebCredentialEvidencePolicy]。
+   */
+  val requireCredentialEvidence: Boolean = false,
   private val searchOrUrlTokens: Set<String>
 ) {
 
@@ -318,6 +324,9 @@ internal object BrowserAutofillStrategyRegistry {
     allowRequestFocusedIdFallback = true,
     allowBrowserFormFieldInference = true,
     allowSingleFieldAuthFallback = true,
+    // 上面的兜底只服务手动请求。Chrome/Edge 会把网页里每个 input/textarea 都下发过来
+    // (昵称、留言、站内搜索…),自动请求下无条件兜底等于随便点个输入框就弹。
+    requireCredentialEvidence = true,
     searchOrUrlTokens = genericSearchOrUrlTokens
   )
 

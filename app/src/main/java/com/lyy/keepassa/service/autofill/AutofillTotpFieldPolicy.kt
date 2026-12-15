@@ -22,8 +22,12 @@ internal object AutofillTotpFieldPolicy {
     "auth",
     "authentication",
     "twofactor",
-    "secondfactor"
+    "secondfactor",
+    // "sms code" / "sms-code":短信验证码
+    "sms"
   )
+  // 邮编同样常带位数("6-digit postal code"),位数规则要把它排除
+  private val nonTotpCodeQualifiers = listOf("postal", "zip")
 
   fun isTotpField(
     autofillHints: Array<String>?,
@@ -56,6 +60,13 @@ internal object AutofillTotpFieldPolicy {
     if (strongNormalizedTokens.any { normalized == it || normalized.contains(it) }) {
       return true
     }
-    return normalized.contains("code") && codeQualifiers.any { normalized.contains(it) }
+    if (normalized.contains("code") && codeQualifiers.any { normalized.contains(it) }) {
+      return true
+    }
+    // "6-digit code" / "4 digit code":位数 + code 是验证码输入框最常见的 placeholder,
+    // 但上面的 qualifier 一个都不覆盖。
+    return normalized.contains("code") &&
+      normalized.contains("digit") &&
+      nonTotpCodeQualifiers.none { normalized.contains(it) }
   }
 }
